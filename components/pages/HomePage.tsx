@@ -7,11 +7,12 @@ import { About } from '@/components/sections/About';
 import { Proof } from '@/components/sections/Proof';
 import { Contact } from '@/components/sections/Contact';
 import { jsonLdScript, personJsonLd } from '@/lib/seo';
+import { ExperienceLoader } from '@/components/three/ExperienceLoader';
 import type { Lang } from '@/lib/i18n';
 
 export function HomePage({ lang }: { lang: Lang }) {
   return (
-    <Shell lang={lang} page={{ kind: 'home' }}>
+    <Shell lang={lang} page={{ kind: 'home' }} background={<ExperienceLoader />}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(personJsonLd())} />
       <Hero lang={lang} />
       <LevelUp lang={lang} />

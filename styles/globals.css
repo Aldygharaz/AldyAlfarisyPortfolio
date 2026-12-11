@@ -106,3 +106,25 @@ html.lenis body {
 @media (min-width: 1024px) {
   .demo-grid { contain-intrinsic-size: auto 1100px; }
 }
+
+/* Lapisan 3D: di belakang teks, tidak menangkap klik (PLAN 6.1, 13). */
+.three-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  animation: three-in 900ms ease-out both;
+}
+@keyframes three-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Saat 3D aktif, Bos dirender di scene; versi DOM tetap memegang tempat supaya layout tidak bergeser. */
+.has-3d .dom-portrait {
+  visibility: hidden;
+}
+.has-3d [data-levelup-lines] p,
+.has-3d #hero h1,
+.has-3d #hero p {
+  text-shadow: 0 2px 24px rgba(6, 11, 22, 0.85);
+}
