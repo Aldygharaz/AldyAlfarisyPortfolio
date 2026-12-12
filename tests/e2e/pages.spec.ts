@@ -60,10 +60,56 @@ test('unknown route renders level not found', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('Level not found');
 });
 
-test('no horizontal overflow', async ({ page }) => {
-  for (const route of ['/', '/id', '/work/accounting']) {
+test('no horizontal overflow at any width', async ({ page }) => {
+  for (const route of ['/?no3d', '/id?no3d', '/work/accounting', '/id/karya/sanctuary']) {
     await page.goto(route);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow, route).toBeLessThanOrEqual(0);
+    for (const width of [320, 360, 480, 640, 768, 900, 1024, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      const wide = await page.evaluate(() =>
+        [...document.querySelectorAll('h1, h2, h3, p, a, li')]
+          .filter((el) => !el.closest('.sr-only, .skip-link, [hidden]') && el.getBoundingClientRect().right > innerWidth + 1)
+          .map((el) => el.textContent?.slice(0, 40)),
+      );
+      expect(wide, `${route} ${width}`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${route} ${width}`).toBeLessThanOrEqual(0);
+    }
+  }
+});
+
+test('mobile menu opens, closes with Escape, and reaches every section', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'menu hanya ada di layar kecil');
+  await page.goto('/?no3d');
+  const button = page.getByRole('button', { name: 'Menu' });
+  await button.click();
+  await expect(page.locator('#mobile-menu')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#mobile-menu')).toBeHidden();
+  await expect(button).toBeFocused();
+  for (const id of ['work', 'how', 'about', 'contact']) {
+    await button.click();
+    await page.locator(`#mobile-menu a[href$="#${id}"]`).click();
+    await expect(page.locator('#mobile-menu')).toBeHidden();
+    await expect(page.locator(`#${id}`)).toBeInViewport();
+  }
+});
+
+test('tap targets in header, footer and cards are at least 44px', async ({ page }) => {
+  await page.goto('/?no3d');
+  const small = await page.evaluate(() =>
+    [...document.querySelectorAll('header a, header button, footer a, .demo-card p a, #hero a, #contact a, #about a')]
+      .filter((el) => (el as HTMLElement).offsetParent !== null || getComputedStyle(el).position === 'fixed')
+      .map((el) => ({ t: el.textContent, r: el.getBoundingClientRect() }))
+      .filter(({ r }) => r.width > 0 && (r.height < 44 || r.width < 44))
+      .map(({ t, r }) => `${t} ${Math.round(r.width)}x${Math.round(r.height)}`),
+  );
+  expect(small).toEqual([]);
+});
+
+test('share images exist', async ({ page, request }) => {
+  for (const route of ['/', '/id', ...SLUGS.map((s) => `/work/${s}`)]) {
+    await page.goto(route);
+    const url = await page.locator('meta[property="og:image"]').getAttribute('content');
+    const res = await request.get(new URL(url!).pathname);
+    expect(res.status(), url!).toBe(200);
   }
 });

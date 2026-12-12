@@ -4,37 +4,35 @@ import { SITE } from '@/content/site';
 import { STACK } from '@/content/stack';
 import { getDict, otherLang, pathFor, type Lang, type PageKey } from '@/lib/i18n';
 
+const SOCIAL = [
+  ['LinkedIn', SITE.social.linkedin],
+  ['YouTube', SITE.social.youtube],
+  ['GitHub', SITE.social.github],
+] as const;
+
 export function Footer({ lang, page }: { lang: Lang; page: PageKey }) {
   const t = getDict(lang);
   const alt = otherLang(lang);
   return (
-    <footer className="relative z-10 border-t border-grid/70 bg-bg/80 py-12 backdrop-blur">
-      <div className="container-page grid gap-10 md:grid-cols-[1.4fr_1fr]">
-        <div className="space-y-4">
-          <Logo className="h-6 w-auto" />
-          <p className="max-w-md text-sm text-muted">{t.footer.tagline}</p>
-          <div>
-            <h2 className="mb-2 font-mono text-xs uppercase tracking-widest text-muted">{t.footer.tools}</h2>
-            <ul className="flex flex-wrap gap-2" aria-label={t.footer.tools}>
-              {STACK.map((s) => (
-                <li key={s.name} className="rounded-md border border-grid px-2 py-1 font-mono text-[11px] text-muted">
-                  {s.name}
-                </li>
-              ))}
-            </ul>
-          </div>
+    <footer className="bg-ink py-10 text-white">
+      <div className="wrap flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-2xl">
+          <Logo />
+          <p className="mt-4">{t.footer.rights}</p>
+          <p className="mt-1 text-on-blue">
+            {t.footer.tools}: {STACK.map((s) => s.name).join(', ')}.
+          </p>
         </div>
-        <div className="flex flex-col gap-3 text-sm md:items-end">
-          <ul className="flex flex-wrap gap-4">
-            <li><a className="text-muted hover:text-text" href={SITE.social.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>
-            <li><a className="text-muted hover:text-text" href={SITE.social.youtube} rel="me noopener" target="_blank">YouTube</a></li>
-            <li><a className="text-muted hover:text-text" href={SITE.social.github} rel="me noopener" target="_blank">GitHub</a></li>
-          </ul>
-          <Link prefetch={false} href={pathFor(page, alt)} hrefLang={alt} lang={alt} className="text-muted underline-offset-4 hover:text-text hover:underline">
-            {t.nav.switchLang}
-          </Link>
-          <p className="text-xs text-muted">{t.footer.rights}</p>
-        </div>
+        <ul className="-mx-2 flex flex-wrap [&_a]:flex [&_a]:min-h-11 [&_a]:items-center [&_a]:px-2 [&_a]:font-semibold">
+          {SOCIAL.map(([name, href]) => (
+            <li key={name}>
+              <a className="link" href={href} rel="me noopener" target="_blank">{name}</a>
+            </li>
+          ))}
+          <li>
+            <Link className="link" prefetch={false} href={pathFor(page, alt)} hrefLang={alt} lang={alt}>{t.nav.switchLang}</Link>
+          </li>
+        </ul>
       </div>
     </footer>
   );

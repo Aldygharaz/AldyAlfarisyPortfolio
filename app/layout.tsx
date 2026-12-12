@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Analytics } from '@vercel/analytics/next';
 import { SITE } from '@/content/site';
-import { inter, mono } from '@/lib/fonts';
+import { archivo } from '@/lib/fonts';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
@@ -14,18 +14,23 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#060B16',
-  colorScheme: 'dark',
+  themeColor: '#ffffff',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 };
+
+// Tinggi cerita berbeda dengan dan tanpa 3D, jadi pilihannya dibuat sebelum paint supaya halaman tidak melompat.
+// ?3d memaksa 3D menyala (mengalahkan reduced motion dan hemat data), ?no3d mematikannya.
+const pick3d = `(function(){var q=new URLSearchParams(location.search),c=navigator.connection;if(!q.has('no3d')&&window.WebGL2RenderingContext&&(q.has('3d')||!(matchMedia('(prefers-reduced-motion: reduce)').matches||c&&c.saveData)))document.documentElement.classList.add('want-3d')})()`;
 
 // Satu root layout. Bahasa per halaman ditandai lewat atribut lang di Shell,
 // dan /id menyetel <html lang="id"> sebelum paint (app/id/layout.tsx).
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${mono.variable}`}>
-      <body className="bg-bg text-text antialiased">
+    <html lang="en" suppressHydrationWarning className={archivo.variable}>
+      <body className="antialiased">
+        <script dangerouslySetInnerHTML={{ __html: pick3d }} />
         {children}
         <Analytics />
       </body>

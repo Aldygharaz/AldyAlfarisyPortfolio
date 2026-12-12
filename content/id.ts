@@ -18,18 +18,19 @@ export const id: Dict = {
     switchLang: 'English',
     switchLangShort: 'EN',
     home: 'Beranda LVL1000AI',
+    main: 'Utama',
+    menu: 'Menu',
   },
   hero: {
-    eyebrow: 'LVL1000AI · AI TERAPAN UNTUK BISNIS NYATA',
     h1: 'Spreadsheet itu level 1. Sistem itu level 1000.',
-    sub: 'Spreadsheet berantakan yang menjalankan usaha Anda, saya ubah jadi aplikasi web sederhana, dengan AI yang mengerjakan bagian membosankannya.',
+    sub: 'Saya Aldy Alfarisy. Spreadsheet berantakan yang menjalankan usaha Anda, saya ubah jadi aplikasi web sederhana, dengan AI yang mengerjakan bagian membosankannya.',
     ctaPrimary: 'Kirim spreadsheet Anda',
     ctaSecondary: 'Coba demonya',
     mailSubject: 'Spreadsheet saya',
-    portraitAlt: 'Aldy Alfarisy',
+    portraitAlt: 'Siluet Aldy Alfarisy yang disusun dari sel spreadsheet',
   },
   levelUp: {
-    label: 'Naik level',
+    title: 'Dari sheet ke sistem',
     lines: [
       'Lima orang mengedit sheet yang sama. Ada yang merusak rumus. Tidak ada yang tahu kapan.',
       'Saya petakan alur kerja yang sebenarnya, lalu membangun aturan yang tidak pernah dimiliki sheet itu.',
@@ -37,16 +38,15 @@ export const id: Dict = {
     ],
   },
   work: {
-    label: 'Peta level',
     title: 'Tujuh sistem yang bisa Anda coba sekarang',
     note: 'Ketujuhnya demo yang saya bangun untuk menunjukkan cara kerja saya.',
-    demoBadge: 'Demo',
-    forWho: 'Untuk',
+    forWho: 'Demo untuk',
+    screen: '{name} di laptop',
+    phone: '{name} di HP',
     open: 'Baca studi kasusnya',
     tryDemo: 'Coba demonya',
   },
   how: {
-    label: 'Cara kerja',
     title: 'Cara saya bekerja',
     steps: [
       { title: 'Kirim contoh', body: 'Ngobrol singkat, lalu Anda kirim spreadsheet yang paling bikin pusing.' },
@@ -56,16 +56,14 @@ export const id: Dict = {
     ],
   },
   about: {
-    label: 'Tentang',
     title: 'Halo, saya Aldy',
     paragraphs: [
       'Saya Aldy. Saya kuliah ekonomi, pernah menjalankan usaha makanan kecil, dan merencanakan belanja stok dari sheet penjualan Excel saya sendiri. Setelah itu saya membuat dashboard untuk klien luar negeri sebagai analis freelance.',
       'Sekarang saya membangun software bisnis dengan mengarahkan AI coding agent. Saya menulis spesifikasinya, merancang datanya, dan menguji hasilnya. AI yang mengetik kodenya.',
     ],
-    photoAlt: 'Foto Aldy Alfarisy',
+    photoAlt: 'Siluet Aldy Alfarisy, sementara sampai fotonya siap',
   },
   proof: {
-    label: 'Bukti',
     title: 'Yang bisa saya tunjukkan',
     items: [
       '7 demo sistem yang live',
@@ -75,7 +73,6 @@ export const id: Dict = {
     checks: 'Setiap rilis menjalankan {n} pengecekan otomatis',
   },
   contact: {
-    label: 'Kontak',
     h2: 'Kirimkan satu pekerjaan yang paling menyita minggu Anda.',
     sub: 'Saya akan bilang terus terang apakah sistemnya layak dibuat.',
     email: 'Kirim email',
@@ -84,7 +81,6 @@ export const id: Dict = {
     whatsappText: 'Halo Aldy, ini pekerjaan yang paling menyita minggu saya:',
   },
   footer: {
-    tagline: 'AI terapan untuk bisnis nyata. Dari spreadsheet berantakan ke sistem yang jalan.',
     tools: 'Tools yang saya pakai',
     rights: 'Dibangun dan diuji oleh Aldy Alfarisy.',
   },
@@ -103,10 +99,8 @@ export const id: Dict = {
     openDemo: 'Buka demo live',
   },
   notFound: {
-    eyebrow: 'LVL 404',
     title: 'Level tidak ditemukan',
-    body: 'Halaman ini tidak ada. Petanya masih di sini.',
+    body: 'Halaman ini tidak ada.',
     home: 'Kembali ke level 1',
   },
-  xp: 'Progres level',
 };

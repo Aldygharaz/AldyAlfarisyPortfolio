@@ -78,6 +78,8 @@
 
 ## 4. Konsep visual dan cerita
 
+> **Diganti 12 Des 2026.** Arah visual dan scene 3D sekarang mengikuti `DESIGN.md` (audit: `anti-slop/audit-001-2026-12-12.md`). Bagian 4 dan 6 di bawah disimpan sebagai riwayat. Aturan di Bagian 2 tetap berlaku.
+
 ### 4.1 Ide besar: "From level 1 to level 1000"
 
 Di desktop, seluruh beranda adalah **satu perjalanan kamera yang menyambung**. Tidak ada potongan atau pergantian scene. Teks HTML lewat di atasnya seperti subtitle.

@@ -1,16 +1,15 @@
-/* Satu sumber token warna (PLAN 4.2). Material 3D membaca nilai yang sama lewat lib/tokens.ts. */
+/* Satu sumber token. Alasan tiap warna ada di DESIGN.md. Salinan untuk 3D: lib/tokens.ts. */
 :root {
-  --bg: #060b16;
-  --surface: #0d1628;
-  --surface-2: #13203a;
-  --text: #eaf1ff;
-  --muted: #8c9bb5;
-  --primary: #2f6bff;
-  --primary-strong: #2558e8; /* latar tombol: teks putih kontras 5,8:1 */
-  --accent: #4fd1ff;
-  --grid: #1c2b47;
-  --warn: #f5c451;
+  --blue: #1141e4;
+  --blue-deep: #0a2fb3;
+  --ink: #0b1437;
+  --ink-2: #47506e;
+  --paper: #ffffff;
+  --head: #dde6ff;
+  --line: #b9c6ee;
+  --mark: #ffd84a;
+  --on-blue: #dde6ff;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jbmono), ui-monospace, 'SFMono-Regular', monospace;
+  --font-sans: var(--font-archivo), Arial, sans-serif;
+  --header-h: 3.5rem;
 }

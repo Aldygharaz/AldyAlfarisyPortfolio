@@ -1,36 +1,31 @@
-// Screenshot scene 3D di beberapa posisi scroll: node scripts/scenes.cjs <prefix> [desktop|mobile]
+// Screenshot cerita 3D per keadaan: BASE=http://localhost:3000 node scripts/scenes.cjs <prefix> [desktop|mobile] [s,s,...]
 const { chromium } = require('playwright');
-const STOPS = [
-  ['1-hero', 'hero', 0],
-  ['2-reach', 'hero', 0.55],
-  ['3-tiles', 'levelup', 0.25],
-  ['4-lock', 'levelup', 0.7],
-  ['5-city', 'work', 0.05],
-  ['6-work', 'work', 0.5],
-  ['7-about', 'about', 0],
-  ['8-contact', 'contact', 0.3],
-];
 (async () => {
-  const [, , prefix = 'scene', only] = process.argv;
-  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  for (const [name, vp, mobile] of [['desktop', { width: 1440, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
-    if (only && only !== name) continue;
-    const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
-    const p = await ctx.newPage();
+  const [, , prefix = 'scene', only, list] = process.argv;
+  const stops = (list ? list.split(',').map(Number) : [0, 0.5, 1, 1.5, 2, 2.5, 3]);
+  const b = await chromium.launch({ channel: 'chromium', args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
+  for (const [name, o] of [
+    ['desktop', { viewport: { width: 1440, height: 900 } }],
+    ['mobile', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }],
+  ]) {
+    if (only && only !== 'all' && only !== name) continue;
+    const p = await (await b.newContext(o)).newPage();
     p.on('pageerror', (e) => console.log('pageerror', e.message));
-    await p.goto('http://localhost:4173/', { waitUntil: 'networkidle' });
-    await p.waitForFunction(() => document.documentElement.classList.contains('has-3d'), null, { timeout: 20000 });
-    await p.waitForTimeout(1500);
-    for (const [label, id, frac] of STOPS) {
-      await p.evaluate(([id, frac]) => {
-        const el = document.getElementById(id);
-        const y = el.getBoundingClientRect().top + scrollY + el.offsetHeight * frac;
-        window.scrollTo(0, y);
-      }, [id, frac]);
-      await p.waitForTimeout(Number(process.env.WAIT || 2600));
-      await p.screenshot({ path: `docs/screens/${prefix}-${name}-${label}.png` });
+    p.on('console', (m) => m.type() === 'error' && console.log('console', m.text()));
+    await p.goto((process.env.BASE || 'http://localhost:4173') + '/?3d');
+    await p.waitForFunction(() => document.documentElement.classList.contains('has-3d'), null, { timeout: 30000 });
+    await p.waitForTimeout(2200);
+    for (const s of stops) {
+      await p.evaluate((s) => {
+        const top = (el) => el.getBoundingClientRect().top + scrollY;
+        const at = innerWidth >= 900 ? 0.5 : 0.8;
+        const ys = [0, ...[...document.querySelectorAll('.step-cell')].map((c) => top(c) + c.offsetHeight / 2 - innerHeight * at)];
+        const i = Math.min(ys.length - 2, Math.floor(s));
+        scrollTo({ top: ys[i] + (ys[i + 1] - ys[i]) * (s - i), behavior: 'instant' });
+      }, s);
+      await p.waitForTimeout(1300);
+      await p.screenshot({ path: `docs/screens/${prefix}-${name}-s${s}.png` });
     }
-    await ctx.close();
   }
   await b.close();
 })();

@@ -1,26 +1,22 @@
 import { getDict, type Lang } from '@/lib/i18n';
 
+// Tiap langkah sedikit lebih lebar dari sebelumnya, mengikuti motif huruf di DESIGN.md.
+const WIDTH = ['62%', '82%', '102%', '125%'];
+
 export function HowIWork({ lang }: { lang: Lang }) {
   const t = getDict(lang).how;
   return (
-    <section id="how" data-act="6" aria-labelledby="how-title" className="relative scroll-mt-20 py-24 md:py-32">
-      <div className="container-page">
-        <p className="eyebrow">{t.label}</p>
-        <h2 id="how-title" className="mt-4 text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-tight tracking-[-0.02em]">
-          {t.title}
-        </h2>
-        <ol className="mt-12 grid gap-4 md:grid-cols-4">
+    <section id="how" aria-labelledby="how-title" className="bg-head py-16 md:py-28">
+      <div className="wrap">
+        <h2 id="how-title" className="title">{t.title}</h2>
+        <ol className="mt-10 border-2 border-ink bg-paper md:mt-16">
           {t.steps.map((s, i) => (
-            <li key={s.title} className="rounded-2xl border border-grid bg-surface/80 p-6 backdrop-blur">
-              <div className="flex items-center justify-between font-mono text-xs text-muted">
-                <span className="text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <span>LVL {[1, 250, 500, 1000][i]}</span>
+            <li key={s.title} className="grid grid-cols-[2.75rem_1fr] border-b-2 border-ink last:border-b-0 md:grid-cols-[4.5rem_1fr]">
+              <span aria-hidden="true" className="flex items-center justify-center border-r-2 border-ink bg-ink text-lg font-bold text-white">{i + 1}</span>
+              <div className="px-4 py-6 md:grid md:grid-cols-[1.25fr_1fr] md:items-center md:gap-10 md:px-8 md:py-8">
+                <h3 className="text-[clamp(1.6rem,3.4vw,3rem)]" style={{ fontStretch: WIDTH[i] }}>{s.title}</h3>
+                <p className="mt-2 max-w-[38ch] text-lg leading-snug md:mt-0 md:text-xl">{s.body}</p>
               </div>
-              <div className="mt-3 h-1 overflow-hidden rounded-full bg-grid" aria-hidden="true">
-                <div className="h-full rounded-full bg-accent" style={{ width: `${(i + 1) * 25}%` }} />
-              </div>
-              <h3 className="mt-5 text-lg font-semibold">{s.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted">{s.body}</p>
             </li>
           ))}
         </ol>

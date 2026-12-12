@@ -1,22 +1,10 @@
-/** Wordmark LVL1000 monospace + badge AI (PLAN 4.2). Bos bisa mengganti public/logo.svg nanti. */
-export function Logo({ className }: { className?: string }) {
+/** Nama merek sebagai teks (PLAN 4.2). "1000" melebar, sama seperti di judul hero. */
+export function Logo({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 132 24" role="img" aria-label="LVL1000AI" className={className}>
-      <text
-        x="0"
-        y="18"
-        fill="var(--text)"
-        fontFamily="var(--font-mono)"
-        fontSize="18"
-        fontWeight="700"
-        letterSpacing="0.5"
-      >
-        LVL1000
-      </text>
-      <rect x="92" y="2" width="30" height="20" rx="4" fill="var(--primary)" />
-      <text x="107" y="17" textAnchor="middle" fill="#fff" fontFamily="var(--font-mono)" fontSize="13" fontWeight="700">
-        AI
-      </text>
-    </svg>
+    <span className={`inline-flex items-baseline text-[1.35rem] font-extrabold leading-none tracking-tight ${className}`}>
+      <span className="w-narrow">LVL</span>
+      <span className="w-wide">1000</span>
+      <span className="w-narrow">AI</span>
+    </span>
   );
 }

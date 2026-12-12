@@ -14,7 +14,7 @@ export function caseStudyMetadata(lang: Lang, slug: string): Metadata {
   return buildMetadata({
     lang,
     page: { kind: 'work', slug },
-    title: `${d.name} (${t.work.demoBadge}) · ${d.headline[lang]} · Aldy Alfarisy`,
+    title: `${d.name} (${'Demo'}) · ${d.headline[lang]} · Aldy Alfarisy`,
     description: d.metaDescription[lang],
     ogImage: `/og/${slug}.jpg`,
     ogLocale: t.meta.ogLocale,

@@ -16,18 +16,19 @@ export const en = {
     switchLang: 'Bahasa Indonesia',
     switchLangShort: 'ID',
     home: 'LVL1000AI home',
+    main: 'Main',
+    menu: 'Menu',
   },
   hero: {
-    eyebrow: 'LVL1000AI · APPLIED AI FOR REAL BUSINESSES',
     h1: 'Spreadsheets are level 1. Systems are level 1000.',
-    sub: 'I turn the messy spreadsheets your business runs on into simple web apps, with AI doing the boring parts.',
+    sub: "I'm Aldy Alfarisy. I turn the messy spreadsheets your business runs on into simple web apps, with AI doing the boring parts.",
     ctaPrimary: 'Send me your spreadsheet',
     ctaSecondary: 'Try the demos',
     mailSubject: 'My spreadsheet',
-    portraitAlt: 'Aldy Alfarisy',
+    portraitAlt: 'Silhouette of Aldy Alfarisy built from spreadsheet cells',
   },
   levelUp: {
-    label: 'The level up',
+    title: 'From sheet to system',
     lines: [
       'Five people edit the same sheet. Someone breaks a formula. Nobody knows when.',
       'I map how the work actually flows, then build the rules the sheet never had.',
@@ -35,16 +36,15 @@ export const en = {
     ],
   },
   work: {
-    label: 'Level map',
     title: 'Seven systems you can try right now',
     note: 'All seven are demos I built to show how I work.',
-    demoBadge: 'Demo',
-    forWho: 'For',
+    forWho: 'Demo for',
+    screen: '{name} on a laptop',
+    phone: '{name} on a phone',
     open: 'Read the case study',
     tryDemo: 'Try the demo',
   },
   how: {
-    label: 'How I work',
     title: 'How I work',
     steps: [
       { title: 'Send a sample', body: 'A short call, and you share the spreadsheet that hurts most.' },
@@ -54,16 +54,14 @@ export const en = {
     ],
   },
   about: {
-    label: 'About',
     title: "Hi, I'm Aldy",
     paragraphs: [
       "I'm Aldy. I studied economics, ran a small food business, and planned what to buy from my own Excel sales sheet. Later I built dashboards for overseas clients as a freelance analyst.",
       'Now I build business software by directing AI coding agents. I write the spec, design the data and test the result. The AI types the code.',
     ],
-    photoAlt: 'Portrait of Aldy Alfarisy',
+    photoAlt: 'Silhouette of Aldy Alfarisy, a placeholder until his photo is ready',
   },
   proof: {
-    label: 'Proof',
     title: 'What I can show you',
     items: [
       '7 live demo systems',
@@ -74,7 +72,6 @@ export const en = {
     checks: 'Every release runs {n} automated checks',
   },
   contact: {
-    label: 'Contact',
     h2: 'Send me the one task that eats most of your week.',
     sub: "I'll tell you honestly whether a system is worth it.",
     email: 'Email me',
@@ -83,7 +80,6 @@ export const en = {
     whatsappText: 'Hi Aldy, here is the task that eats most of my week:',
   },
   footer: {
-    tagline: 'Applied AI for real businesses. From messy spreadsheets to systems that work.',
     tools: 'Tools I build with',
     rights: 'Built and tested by Aldy Alfarisy.',
   },
@@ -102,12 +98,10 @@ export const en = {
     openDemo: 'Open the live demo',
   },
   notFound: {
-    eyebrow: 'LVL 404',
     title: 'Level not found',
-    body: 'This page does not exist. The map is still here.',
+    body: 'This page does not exist.',
     home: 'Back to level 1',
   },
-  xp: 'Level progress',
 } as const;
 
 export type Dict = {

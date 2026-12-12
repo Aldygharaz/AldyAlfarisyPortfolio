@@ -20,15 +20,22 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 ## Perintah
 - `npm run build`: static export ke `out/`, lalu `scripts/postbuild.mjs` (salinan payload prefetch Next 16.5) dan `scripts/check-copy.mjs` (aturan teks).
 - `npm test`: Playwright (desktop 1440 dan HP 390), termasuk axe. Butuh `out/` terbaru.
-- Screenshot laporan: `MSYS_NO_PATHCONV=1 node scripts/shot.cjs <prefix> / /work/hrms` (server `npx serve out -l 4173` harus jalan). `FULL=0` untuk viewport saja.
+- Screenshot laporan: `MSYS_NO_PATHCONV=1 node scripts/shot.cjs <prefix> / /work/hrms` (server `npx serve out -l 4173` harus jalan). `FULL=0` untuk viewport saja, `W=768,1024` untuk lebar tambahan. Cerita 3D: `node scripts/scenes.cjs <prefix>`. FPS: `node scripts/fps.cjs`.
+- Lighthouse ringkas: `MSYS_NO_PATHCONV=1 node scripts/lh.cjs "/?3d"` (`REAL=1` throttling sungguhan, `PRESET=desktop`, `TASKS=1`).
 - Lighthouse: `CHROME_PATH=<chromium playwright> npx lighthouse@12 http://localhost:4173/ --chrome-flags=--headless=new`.
+
+## Desain (antislop)
+- Arah visual: `DESIGN.md`. Baca dulu sebelum mengubah UI, teks, atau scene. `DESIGN.md` mengalahkan PLAN 4 dan 6 (orbit, kota, dan tema gelap sudah tidak dipakai).
+- Filter: skill di `.claude/skills/antislop*` (dari github.com/miqdadbadjuber/anti-slop, v4.1.0, MIT). Audit disimpan di `anti-slop/`.
+- Tidak ada: gradasi, glow, blur, bayangan, sudut membulat, monospace, label kapital di atas judul, panah di tombol.
 
 ## Catatan teknis
 - Satu sumber: teks di `content/en.ts` dan `content/id.ts`, demo di `content/demos.ts`, fakta di `content/site.ts`, token warna di `styles/tokens.css`, rute EN/ID di `lib/i18n.ts`.
+- Scene 3D: `components/story/sheet-scene.ts` (three.js langsung, satu InstancedMesh 1.920 sel). Posisi scene dihitung dari letak `.step-cell` di DOM, jadi mengubah tinggi bagian tidak merusak urutannya. Scene berhenti menggambar kalau tidak ada gulir atau kursor.
+- `want-3d` dipasang skrip di `app/layout.tsx` sebelum paint, `has-3d` setelah frame pertama. Tanpa `want-3d`, gambar diam di `public/story/` yang tampil. `?3d` memaksa 3D, `?no3d` mematikannya.
+- Mengubah scene, sosok, atau judul: build, `node scripts/stills.cjs` (memotret ulang `public/story` dan `public/og`), lalu build lagi.
+- Sosok Aldy: `content/portrait-cells.json`, dibuat `scripts/portrait-cells.mjs`. Sekarang baru garis luar (siluet). Untuk foto asli pakai `--photo`.
 - Root layout tunggal (`<html lang="en">`); `/id` menyetel `lang="id"` lewat skrip kecil di `app/id/layout.tsx`, dan `Shell` memberi atribut `lang` per halaman.
-- Tombol memakai `--primary-strong` (#2558E8) karena putih di atas `--primary` hanya 4,50:1.
-- Font self-hosted lewat `next/font/local` (Inter `display: optional` + preload, JetBrains Mono `swap`).
-- `.demo-grid` memakai `content-visibility: auto` supaya poster tidak dimuat sebelum LCP.
+- Font: Archivo variabel (lebar dan tebal) lewat `next/font/local`.
 - Proof "[N] automated checks" diisi lewat `SITE.automatedChecks` setelah Fase 5. Selama `null`, barisnya tidak tampil.
-- Foto Bos: siluet placeholder (`components/ui/Silhouette.tsx`) sampai Bos mengirim foto atau video.
-- Blender: belum terpasang per 12 Des 2026. Catat lokasi `blender.exe` di sini saat Fase 4b.
+- Blender: belum terpasang per 12 Des 2026, dan desain sekarang tidak membutuhkannya.
