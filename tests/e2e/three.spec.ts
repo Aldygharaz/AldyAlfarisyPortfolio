@@ -36,6 +36,10 @@ test.describe('reduced motion', () => {
     await expect(page.locator('canvas')).toHaveCount(0);
     await expect(page.locator('h1')).toBeVisible();
   });
+  test('loads 3D only when asked with ?3d', async ({ page }) => {
+    await page.goto('/?3d');
+    await expect(page.locator('canvas')).toHaveCount(1, { timeout: 15000 });
+  });
 });
 
 test('case study pages do not load 3D', async ({ page }) => {

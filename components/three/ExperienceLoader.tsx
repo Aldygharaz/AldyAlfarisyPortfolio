@@ -7,10 +7,14 @@ const Experience = dynamic(() => import('./Experience'), { ssr: false });
 
 /** Kapan 3D boleh jalan. Selain itu, situs tetap utuh dengan versi DOM (PLAN 2.5, 6.4 "Tanpa 3D"). */
 function canRun3D() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
-  if (nav.connection?.saveData) return false;
-  if (new URLSearchParams(location.search).has('no3d')) return false;
+  const query = new URLSearchParams(location.search);
+  if (query.has('no3d')) return false;
+  // ?3d = pengunjung meminta 3D secara eksplisit, mengalahkan reduced motion dan hemat data
+  if (!query.has('3d')) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (nav.connection?.saveData) return false;
+  }
   try {
     const c = document.createElement('canvas');
     return !!c.getContext('webgl2');

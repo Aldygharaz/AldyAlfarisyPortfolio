@@ -33,12 +33,12 @@ export function XpBar({ label }: { label: string }) {
   }, []);
 
   return (
-    <div aria-hidden="true" title={label} className="pointer-events-none fixed bottom-6 left-3 top-24 z-30 hidden w-8 flex-col items-center gap-2 sm:flex md:left-5">
-      <span className="font-mono text-[10px] tracking-widest text-accent">LVL</span>
+    <div aria-hidden="true" title={label} className="pointer-events-none fixed inset-y-0 left-0 z-30 flex w-[3px] flex-col items-center gap-2 xl:bottom-6 xl:left-5 xl:top-24 xl:w-8">
+      <span className="hidden font-mono text-[10px] tracking-widest text-accent xl:block">LVL</span>
       <div className="relative w-[3px] flex-1 overflow-hidden rounded-full bg-grid">
         <div ref={fill} className="absolute inset-0 origin-top bg-accent shadow-[0_0_12px_var(--accent)]" style={{ transform: 'scaleY(0)' }} />
       </div>
-      <span ref={num} className="font-mono text-[11px] tabular-nums text-text">
+      <span ref={num} className="hidden font-mono text-[11px] tabular-nums text-text xl:block">
         1
       </span>
     </div>
