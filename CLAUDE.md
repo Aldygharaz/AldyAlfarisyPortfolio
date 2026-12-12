@@ -20,7 +20,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 ## Perintah
 - `npm run build`: static export ke `out/`, lalu `scripts/postbuild.mjs` (salinan payload prefetch Next 16.5) dan `scripts/check-copy.mjs` (aturan teks).
 - `npm test`: Playwright (desktop 1440 dan HP 390), termasuk axe. Butuh `out/` terbaru.
-- Screenshot laporan: `MSYS_NO_PATHCONV=1 node scripts/shot.cjs <prefix> / /work/hrms` (server `npx serve out -l 4173` harus jalan). `FULL=0` untuk viewport saja, `W=768,1024` untuk lebar tambahan. Cerita 3D: `node scripts/scenes.cjs <prefix>`. FPS: `node scripts/fps.cjs`.
+- Screenshot laporan: `MSYS_NO_PATHCONV=1 node scripts/shot.cjs <prefix> / /work/hrms` (server `npx serve out -l 4173` harus jalan). `FULL=0` untuk viewport saja, `W=768,1024` untuk lebar tambahan. Cerita 3D: `node scripts/scenes.cjs <prefix> [1440,390] [0,1,2.5]`. FPS: `node scripts/fps.cjs`.
 - Lighthouse ringkas: `MSYS_NO_PATHCONV=1 node scripts/lh.cjs "/?3d"` (`REAL=1` throttling sungguhan, `PRESET=desktop`, `TASKS=1`).
 - Lighthouse: `CHROME_PATH=<chromium playwright> npx lighthouse@12 http://localhost:4173/ --chrome-flags=--headless=new`.
 
@@ -31,7 +31,10 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 
 ## Catatan teknis
 - Satu sumber: teks di `content/en.ts` dan `content/id.ts`, demo di `content/demos.ts`, fakta di `content/site.ts`, token warna di `styles/tokens.css`, rute EN/ID di `lib/i18n.ts`.
-- Scene 3D: `components/story/sheet-scene.ts` (three.js langsung, satu InstancedMesh 1.920 sel). Posisi scene dihitung dari letak `.step-cell` di DOM, jadi mengubah tinggi bagian tidak merusak urutannya. Scene berhenti menggambar kalau tidak ada gulir atau kursor.
+- Scene 3D (`components/story/`): `states.ts` = isi tiap keadaan per sel, `timeline.ts` = urutan, tempat, dan arah kamera per pemberhentian, `shaders.ts` = perpindahan di GPU, `sheet-scene.ts` = mesin. Satu kanvas untuk seluruh beranda.
+- Pemberhentian = elemen dengan `data-stop` di DOM. Kuncinya harus ada di `STOPS` (`timeline.ts`). Posisi dibaca dari `data-text`, jadi mengubah tinggi bagian tidak merusak urutan. Titik gulirnya ditulis ke `data-stops` di `.journey` untuk skrip dan tes.
+- Menambah keadaan: tambah entri di `DEFS` (`states.ts`). Teks tidak boleh berbagi tempat dengan sel; jalankan `npx playwright test contrast`.
+- Scene berhenti menggambar kalau tidak ada gulir atau kursor.
 - `want-3d` dipasang skrip di `app/layout.tsx` sebelum paint, `has-3d` setelah frame pertama. Tanpa `want-3d`, gambar diam di `public/story/` yang tampil. `?3d` memaksa 3D, `?no3d` mematikannya.
 - Mengubah scene, sosok, atau judul: build, `node scripts/stills.cjs` (memotret ulang `public/story` dan `public/og`), lalu build lagi.
 - Sosok Aldy: `content/portrait-cells.json`, dibuat `scripts/portrait-cells.mjs`. Sekarang baru garis luar (siluet). Untuk foto asli pakai `--photo`.
@@ -39,3 +42,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - Font: Archivo variabel (lebar dan tebal) lewat `next/font/local`.
 - Proof "[N] automated checks" diisi lewat `SITE.automatedChecks` setelah Fase 5. Selama `null`, barisnya tidak tampil.
 - Blender: belum terpasang per 12 Des 2026, dan desain sekarang tidak membutuhkannya.
+
+## Git
+- Repo privat `Aldygharaz/lvl1000ai-web`. `main` = versi yang sudah disetujui Bos. Kerjakan di branch, lalu PR. Merge dan deploy menunggu Bos.
+- CI (`.github/workflows/ci.yml`): build, aturan teks, tipe, Playwright.

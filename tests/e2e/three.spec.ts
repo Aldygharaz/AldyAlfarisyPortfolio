@@ -11,7 +11,7 @@ async function ready(page: Page, path = '/') {
 
 test('3D layer never blocks clicks on content', async ({ page }) => {
   await ready(page);
-  for (const sel of ['#hero a[href^="mailto:"]', 'article.demo-card h3 a', '#contact a[href^="mailto:"]']) {
+  for (const sel of ['#hero a[href^="mailto:"]', '.demo-card .btn', '[data-tabs] a', '#contact a[href^="mailto:"]']) {
     const el = page.locator(sel).first();
     await el.scrollIntoViewIfNeeded();
     const hit = await el.evaluate((node) => {
@@ -113,4 +113,25 @@ test('case study pages do not load 3D', async ({ page }) => {
   await page.goto('/work/crm');
   await page.waitForTimeout(1500);
   await expect(page.locator('canvas')).toHaveCount(0);
+});
+
+test('sheet tabs jump to their demo and mark it', async ({ page }) => {
+  await ready(page);
+  for (const [name, id] of [['CRM', 'crm'], ['POS EVO', 'pos-evo'], ['KAVANA', 'kavana']]) {
+    const tab = page.getByRole('navigation', { name: 'Demos' }).getByRole('link', { name });
+    if (id === 'crm') await page.locator('#work').scrollIntoViewIfNeeded();
+    await tab.focus();
+    await page.keyboard.press('Enter');
+    await expect(tab).toHaveAttribute('aria-current', 'true', { timeout: 8000 });
+    await expect(page.locator(`#demo-${id} .btn`)).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test('menu links land on a finished scene with its heading visible', async ({ page }) => {
+  await ready(page);
+  for (const id of ['work', 'how', 'about', 'contact']) {
+    await page.evaluate((h) => (location.hash = h), id);
+    await page.waitForTimeout(2500);
+    await expect(page.locator(`#${id}-title`), id).toBeInViewport({ ratio: 0.9 });
+  }
 });

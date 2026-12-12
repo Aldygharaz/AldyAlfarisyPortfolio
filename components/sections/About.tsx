@@ -13,12 +13,12 @@ export function About({ lang }: { lang: Lang }) {
   if (SITE.automatedChecks !== null) facts.splice(1, 0, { text: fill(proof.checks, { n: SITE.automatedChecks }) });
 
   return (
-    <section id="about" aria-labelledby="about-title" className="bg-paper">
-      <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="relative h-[20rem] overflow-hidden bg-blue sm:h-[26rem] lg:h-auto">
+    <section id="about" aria-labelledby="about-title" data-stop="about" className="about bg-paper">
+      <div className="about-grid">
+        <div className="about-figure">
           <PortraitCells title={about.photoAlt} className="absolute inset-0 h-full w-full" />
         </div>
-        <div className="px-[clamp(1.125rem,4vw,5rem)] py-14 lg:py-28">
+        <div className="band" data-text>
           <h2 id="about-title" className="title">{about.title}</h2>
           <div className="mt-7 max-w-[60ch] space-y-5 text-lg md:text-xl md:leading-normal">
             {about.paragraphs.map((p) => (
@@ -26,9 +26,9 @@ export function About({ lang }: { lang: Lang }) {
             ))}
           </div>
           <h3 className="mt-14 text-2xl">{proof.title}</h3>
-          <ul className="mt-4 max-w-[60ch] border-t-2 border-ink">
+          <ul className="proof mt-4 max-w-[60ch]">
             {facts.map((f) => (
-              <li key={f.text} className="border-b border-line">
+              <li key={f.text}>
                 {f.href ? (
                   <a
                     href={f.href}

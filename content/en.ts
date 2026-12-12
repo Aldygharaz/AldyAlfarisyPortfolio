@@ -43,6 +43,7 @@ export const en = {
     phone: '{name} on a phone',
     open: 'Read the case study',
     tryDemo: 'Try the demo',
+    tabs: 'Demos',
   },
   how: {
     title: 'How I work',

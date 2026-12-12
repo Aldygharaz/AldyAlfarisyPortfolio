@@ -45,6 +45,7 @@ export const id: Dict = {
     phone: '{name} di HP',
     open: 'Baca studi kasusnya',
     tryDemo: 'Coba demonya',
+    tabs: 'Daftar demo',
   },
   how: {
     title: 'Cara saya bekerja',

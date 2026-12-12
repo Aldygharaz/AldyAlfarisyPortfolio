@@ -262,8 +262,11 @@
   padding-block: 5rem 3.5rem;
 }
 .step-cell {
-  background: #fff;
-  color: var(--ink);
+  /* gelap dengan garis putih: terpisah jelas dari sel putih, sel kuning, dan bidang biru */
+  background: var(--ink);
+  color: #fff;
+  --sel: #fff;
+  --sel-gap: var(--ink);
   max-width: 29rem;
   padding: clamp(1.25rem, 2.4vw, 2.25rem);
   font-size: clamp(1.4rem, 2.5vw, 2.3rem);
@@ -306,47 +309,324 @@
   }
 }
 
-/* ---------- Karya ---------- */
+/* ---------- Dinding menemani seluruh beranda ----------
+   Urutan lapis: latar bagian, lalu kanvas (1), lalu teks (2). Teks tidak pernah berbagi tempat dengan sel:
+   di layar lebar teks dan dinding bersebelahan, di layar kecil teks duduk di bidang rata (.band). */
+.journey {
+  position: relative;
+}
+.journey .stage {
+  z-index: 1;
+}
+.hero-copy,
+.step > .wrap,
+.scene > *,
+.how-title,
+.about-grid,
+.contact > .wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.scene {
+  --gutter: max(clamp(1.125rem, 4vw, 3.5rem), calc((100% - 84rem) / 2 + 3.5rem));
+  padding-inline: var(--gutter);
+}
+.band {
+  padding-block: 2rem;
+}
+.demo-name {
+  font-size: clamp(2.3rem, 11vw, 3.4rem);
+  font-stretch: 112%;
+  line-height: 0.98;
+}
+.demo-shot {
+  border: 1px solid var(--line);
+  background: var(--head);
+}
+.demo-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.demo-shot-phone {
+  max-width: 18rem;
+  border: 6px solid var(--ink);
+}
+
+/* Tanpa 3D: gambar diam di samping teks */
+.tour .scene {
+  padding-block: clamp(2rem, 6vw, 5rem);
+}
+@media (min-width: 900px) {
+  html:not(.want-3d) .tour li.scene {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: 4rem;
+  }
+  html:not(.want-3d) .tour li.scene .band {
+    order: -1;
+  }
+  .tour li.scene .demo-shot-phone {
+    justify-self: center;
+  }
+}
+.how {
+  padding-block: 4rem;
+}
+.how-title {
+  padding-inline: max(clamp(1.125rem, 4vw, 3.5rem), calc((100% - 84rem) / 2 + 3.5rem));
+  padding-bottom: 1.5rem;
+}
+.how .band {
+  padding-block: 0.75rem;
+}
+.step-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+}
+.step-no {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.about-figure {
+  position: relative;
+  height: 20rem;
+  overflow: hidden;
+  background: var(--blue);
+}
+.about .band {
+  padding: 3.5rem clamp(1.125rem, 4vw, 5rem);
+}
+@media (min-width: 900px) {
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .about-figure {
+    order: 2;
+    height: auto;
+  }
+  .about .band {
+    padding-block: 7rem;
+    padding-left: max(clamp(1.125rem, 4vw, 3.5rem), calc((100vw - 84rem) / 2 + 3.5rem));
+  }
+}
+.proof li {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.proof li:first-child {
+  border-top: 2px solid var(--ink);
+}
+.proof li::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 3px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@supports (animation-timeline: view()) {
+  .proof li::after {
+    animation: fill-row linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 45%;
+  }
+}
+@keyframes fill-row {
+  to {
+    transform: scaleX(1);
+  }
+}
+.contact {
+  padding-block: 5rem;
+}
+@media (min-width: 900px) {
+  .contact {
+    padding-block: 9rem;
+  }
+}
+
+/* Dengan 3D: satu layar gulir per adegan, gambar diam digantikan dinding */
+.want-3d .demo-shot,
+.want-3d .about-figure {
+  display: none;
+}
+.want-3d .scene {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 150svh;
+  padding: 0;
+}
+.want-3d .scene .band,
+.want-3d .about .band {
+  padding: 1.75rem var(--gutter) 2rem;
+}
+.want-3d .about {
+  --gutter: clamp(1.125rem, 4vw, 3.5rem);
+  padding-top: 90svh;
+}
+.want-3d .tour .band {
+  background: var(--blue);
+}
+.want-3d .how {
+  padding-block: 0;
+}
+.want-3d .how .band {
+  background: var(--head);
+}
+.want-3d .how-title {
+  padding-block: 2.5rem;
+  background: var(--head);
+}
+.want-3d .about .band {
+  background: var(--paper);
+}
+.want-3d .contact {
+  padding-block: 85svh 6rem;
+}
+/* Tautan menu dan tab mendarat tepat saat dinding selesai membentuk adegannya */
+.want-3d .tour,
+.want-3d .tour li.scene {
+  scroll-margin-top: calc(-50svh - var(--header-h) - 3.4rem);
+}
+.want-3d .about {
+  scroll-margin-top: -44svh;
+}
+.want-3d .contact {
+  scroll-margin-top: -55svh;
+}
+.want-3d .step-row {
+  transition: outline-color 200ms linear;
+  outline: 4px solid transparent;
+}
+.want-3d [data-on] .step-row {
+  outline-color: var(--blue);
+}
+.step-row::after {
+  content: '';
+  position: absolute;
+  right: -11px;
+  bottom: -11px;
+  width: 17px;
+  height: 17px;
+  background: var(--blue);
+  border: 2px solid var(--head);
+  opacity: 0;
+}
+.want-3d [data-on] .step-row::after {
+  opacity: 1;
+}
+@media (min-width: 900px) {
+  .want-3d .tour,
+  .want-3d .tour li.scene {
+    scroll-margin-top: -16svh;
+  }
+  .want-3d .how {
+    scroll-margin-top: -24svh;
+  }
+  .want-3d .about {
+    scroll-margin-top: -78svh;
+  }
+  .want-3d .scene {
+    justify-content: center;
+    min-height: 130svh;
+  }
+  .want-3d .scene .band {
+    width: 44%;
+    padding: 0 0 0 var(--gutter);
+    background: none;
+  }
+  .want-3d .scene-right .band {
+    width: 46%;
+    margin-left: auto;
+    padding: 0 var(--gutter) 0 0;
+  }
+  .want-3d .tour .demo-name {
+    font-size: clamp(3rem, 5.6vw, 6rem);
+  }
+  .want-3d .how {
+    padding-top: 45svh;
+  }
+  .want-3d .how-title {
+    width: 46%;
+    margin-left: auto;
+    padding: 0;
+    background: none;
+    margin-bottom: -42svh;
+  }
+  .want-3d .about {
+    padding-block: 95svh 30svh;
+  }
+  .want-3d .about-grid {
+    display: block;
+  }
+  .want-3d .about .band {
+    width: 52%;
+    padding: 0 0 0 max(var(--gutter), calc((100vw - 84rem) / 2 + 3.5rem));
+    background: none;
+  }
+  .want-3d .contact {
+    padding-block: 70svh 9rem;
+  }
+}
+
+/* ---------- Tab sheet ---------- */
+.sheet-tabs {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: var(--head);
+  border-top: 2px solid var(--ink);
+}
+.sheet-tabs ul {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sheet-tabs li {
+  flex: 1 0 auto;
+}
+.sheet-tabs a {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.1rem;
+  border-right: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sheet-tabs a:hover {
+  background: var(--paper);
+}
+.sheet-tabs a[aria-current] {
+  background: var(--ink);
+  color: #fff;
+}
+.sheet-tabs a:focus-visible {
+  outline-color: var(--blue);
+  outline-offset: -5px;
+}
+
+/* Kepala studi kasus */
 .shot {
   position: relative;
   overflow: hidden;
   background: var(--head);
   border: 1px solid var(--line);
-}
-.demo-card .frame {
-  position: relative;
-}
-.demo-card:hover .frame,
-.demo-card:has(h3 a:focus-visible) .frame {
-  outline: 4px solid var(--blue);
-  outline-offset: 4px;
-}
-.demo-card .frame::after {
-  content: '';
-  position: absolute;
-  right: -15px;
-  bottom: -15px;
-  width: 17px;
-  height: 17px;
-  background: var(--blue);
-  border: 2px solid #fff;
-  opacity: 0;
-}
-.demo-card:hover .frame::after,
-.demo-card:has(h3 a:focus-visible) .frame::after {
-  opacity: 1;
-}
-.phone-tile {
-  display: grid;
-  justify-items: center;
-  align-items: start;
-  padding: 2.25rem 0.75rem 0;
-}
-.phone-tile img {
-  width: min(80%, 17.5rem);
-  height: auto;
-  border: 6px solid var(--ink);
-  border-bottom: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

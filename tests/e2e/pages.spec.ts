@@ -67,7 +67,7 @@ test('no horizontal overflow at any width', async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       const wide = await page.evaluate(() =>
         [...document.querySelectorAll('h1, h2, h3, p, a, li')]
-          .filter((el) => !el.closest('.sr-only, .skip-link, [hidden]') && el.getBoundingClientRect().right > innerWidth + 1)
+          .filter((el) => !el.closest('.sr-only, .skip-link, [hidden], [data-tabs]') && el.getBoundingClientRect().right > innerWidth + 1)
           .map((el) => el.textContent?.slice(0, 40)),
       );
       expect(wide, `${route} ${width}`).toEqual([]);
@@ -96,7 +96,7 @@ test('mobile menu opens, closes with Escape, and reaches every section', async (
 test('tap targets in header, footer and cards are at least 44px', async ({ page }) => {
   await page.goto('/?no3d');
   const small = await page.evaluate(() =>
-    [...document.querySelectorAll('header a, header button, footer a, .demo-card p a, #hero a, #contact a, #about a')]
+    [...document.querySelectorAll('header a, header button, footer a, .demo-card p a, [data-tabs] a, #hero a, #contact a, #about a')]
       .filter((el) => (el as HTMLElement).offsetParent !== null || getComputedStyle(el).position === 'fixed')
       .map((el) => ({ t: el.textContent, r: el.getBoundingClientRect() }))
       .filter(({ r }) => r.width > 0 && (r.height < 44 || r.width < 44))
