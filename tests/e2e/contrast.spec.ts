@@ -91,3 +91,21 @@ for (const path of ['/?3d', '/id?3d']) {
     expect(bad).toEqual([]);
   });
 }
+
+// Tes di atas bergantung pada waktu animasi. Ini versi pastinya: huruf tidak boleh menonjol keluar dari bidang di belakangnya.
+for (const path of ['/?no3d', '/id?no3d']) {
+  test(`teks demo muat di dalam bidangnya ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const out = await page.evaluate(() => {
+      const bad: string[] = [];
+      for (const box of document.querySelectorAll('.demo-top, .demo-end, .tour .moment figcaption')) {
+        const b = box.getBoundingClientRect();
+        const r = document.createRange();
+        r.selectNodeContents(box);
+        for (const q of r.getClientRects()) if (q.top < b.top - 0.5 || q.bottom > b.bottom + 0.5) bad.push(box.textContent!.slice(0, 30));
+      }
+      return bad;
+    });
+    expect(out).toEqual([]);
+  });
+}

@@ -363,8 +363,10 @@
   text-wrap: balance;
 }
 /* bidang rata sampai tepi layar, supaya dinding yang lewat tidak mengintip di sela teks */
+/* huruf besar menonjol 3px di atas kotaknya, jadi bidangnya dilebihkan ke atas tanpa menggeser isi */
 .demo-top {
-  padding-bottom: 1.75rem;
+  margin-top: -0.75rem;
+  padding-block: 0.75rem 1.75rem;
 }
 .demo-end {
   padding-top: 1.75rem;
