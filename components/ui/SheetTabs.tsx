@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /** Tab sheet di dasar layar, seperti di spreadsheet. Tanpa JavaScript tetap berupa daftar tautan ke tiap demo. */
-export function SheetTabs({ label, tabs }: { label: string; tabs: { id: string; name: string }[] }) {
+export function SheetTabs({ label, pick, tabs }: { label: string; pick: string; tabs: { id: string; name: string }[] }) {
   const [active, setActive] = useState('');
   const bar = useRef<HTMLUListElement>(null);
 
@@ -38,6 +38,7 @@ export function SheetTabs({ label, tabs }: { label: string; tabs: { id: string; 
 
   return (
     <nav aria-label={label} data-tabs className="sheet-tabs">
+      <span className="sheet-pick" aria-hidden="true">{pick}</span>
       <ul ref={bar}>
         {tabs.map((t) => (
           <li key={t.id}>

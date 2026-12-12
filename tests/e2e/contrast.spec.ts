@@ -19,7 +19,7 @@ async function audit(page: Page) {
       const s = getComputedStyle(el);
       for (const r of range.getClientRects()) {
         const y0 = Math.max(r.top, 58);
-        const y1 = Math.min(r.bottom, innerHeight, ...bars.filter((b) => b.top > 100).map((b) => b.top));
+        const y1 = Math.min(r.bottom, innerHeight, ...bars.filter((b) => b.top > 100).map((b) => b.top - 1));
         if (y1 - y0 < 6 || r.width < 6 || r.right > innerWidth || r.left < 0) continue;
         if (bars.some((b) => b.top > 100 && b.bottom < innerHeight && r.bottom > b.top && r.top < b.bottom)) continue;
         const size = parseFloat(s.fontSize);

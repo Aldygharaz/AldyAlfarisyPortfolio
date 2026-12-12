@@ -24,6 +24,11 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - Lighthouse ringkas: `MSYS_NO_PATHCONV=1 node scripts/lh.cjs "/?3d"` (`REAL=1` throttling sungguhan, `PRESET=desktop`, `TASKS=1`).
 - Lighthouse: `CHROME_PATH=<chromium playwright> npx lighthouse@12 http://localhost:4173/ --chrome-flags=--headless=new`.
 
+## Demo
+- `node scripts/check-demos.cjs [slug]`: menjalankan langkah "Try it" di demo live. Jalankan sebelum mengirim tautan ke klien. Langkahnya di `scripts/demo-flows.cjs`, dan harus sama dengan `tryIt` di `content/demos.ts`.
+- `node scripts/demo-shots.cjs [slug]`: memotret ulang momen penting tiga demo utama dari demo live. Menulis `public/demos/*/moment-*.webp` dan `content/shots.json` (posisi sorotan). Label EN untuk HRMS dan POS diterjemahkan di skrip ini.
+- `down: true` di `content/demos.ts` menyembunyikan langkah dan tombol demo yang rusak. Hapus setelah `check-demos` bilang OK.
+
 ## Desain (antislop)
 - Arah visual: `DESIGN.md`. Baca dulu sebelum mengubah UI, teks, atau scene. `DESIGN.md` mengalahkan PLAN 4 dan 6 (orbit, kota, dan tema gelap sudah tidak dipakai).
 - Filter: skill di `.claude/skills/antislop*` (dari github.com/miqdadbadjuber/anti-slop, v4.1.0, MIT). Audit disimpan di `anti-slop/`.
@@ -34,6 +39,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - Scene 3D (`components/story/`): `states.ts` = isi tiap keadaan per sel, `timeline.ts` = urutan, tempat, dan arah kamera per pemberhentian, `shaders.ts` = perpindahan di GPU, `sheet-scene.ts` = mesin. Satu kanvas untuk seluruh beranda.
 - Pemberhentian = elemen dengan `data-stop` di DOM. Kuncinya harus ada di `STOPS` (`timeline.ts`). Posisi dibaca dari `data-text`, jadi mengubah tinggi bagian tidak merusak urutan. Titik gulirnya ditulis ke `data-stops` di `.journey` untuk skrip dan tes.
 - Menambah keadaan: tambah entri di `DEFS` (`states.ts`). Teks tidak boleh berbagi tempat dengan sel; jalankan `npx playwright test contrast`.
+- Demo utama: dinding mendarat di `[data-screen]` (`components/ui/Moment.tsx`), lalu scene memasang `data-landed` dan gambar HTML-nya tampil. Tanpa 3D, gambar, sorotan, dan kalimatnya langsung ada.
 - Scene berhenti menggambar kalau tidak ada gulir atau kursor.
 - `want-3d` dipasang skrip di `app/layout.tsx` sebelum paint, `has-3d` setelah frame pertama. Tanpa `want-3d`, gambar diam di `public/story/` yang tampil. `?3d` memaksa 3D, `?no3d` mematikannya.
 - Mengubah scene, sosok, atau judul: build, `node scripts/stills.cjs` (memotret ulang `public/story` dan `public/og`), lalu build lagi.

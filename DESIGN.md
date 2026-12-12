@@ -9,10 +9,18 @@ Satu sheet berubah jadi satu sistem. Objeknya cuma satu dari awal sampai akhir: 
 
 1. **Hero.** Sel-sel menonjol membentuk sosok Aldy.
 2. **Tiga kalimat.** Sheet berantakan, sheet rapi, lalu tiap sel berbalik jadi Sokara POS EVO.
-3. **Tujuh demo.** Dinding berpindah dari satu demo ke demo berikutnya. Geraknya adalah masalah yang diselesaikan demo itu: sel padam saat internet putus, dua buku yang tidak cocok, baris roster yang bertukar, dua booking di satu tempat, kolom yang digeser, jawaban yang jatuh lalu kembali, dan paket yang dibuka.
+3. **Demo.** Tiga demo utama, satu per layar. Dinding memperagakan masalahnya (dua booking berebut satu tempat, baris roster bertukar, sel padam saat internet putus), lalu mendarat rata tepat di tempat tangkapan layar dan berganti jadi gambar HTML biasa. Sesudah itu diam. Empat demo lain berupa tabel tanpa 3D.
 4. **Cara kerja.** Contoh sheet, lembar spesifikasi, aplikasi yang sedang disusun, aplikasi jadi.
 5. **About.** Sosok yang sama, kali ini biru di atas putih.
 6. **Kontak.** Semua sel menjadi satu baris, lalu masuk ke satu sel: alamat email.
+
+## Cara demo dijelaskan
+Ukurannya: dalam 5 detik, orang yang belum tahu apa-apa bisa menjawab ini untuk siapa, apa gunanya, dan klik ke mana.
+- Urutan baca selalu sama: hasil (judul terbesar), untuk siapa, bukti di layar, satu tombol. Nama produk hanya keterangan kecil.
+- Gambar selalu datar dan berisi satu momen saat masalahnya beres, bukan dashboard. Satu kotak sorotan, satu kalimat di bawahnya.
+- Tombolnya satu, menuju tiga langkah dengan nama tombol asli di demo beserta artinya.
+- Label yang diterjemahkan selalu diberi keterangan di bawah gambar.
+- Demo yang rusak tidak ditautkan. Halamannya bilang apa adanya.
 
 ## Teks dan dinding
 Teks tidak pernah berbagi tempat dengan sel.
@@ -32,7 +40,8 @@ Teks tidak pernah berbagi tempat dengan sel.
 | Sudut siku | Sel tidak membulat. |
 | Sel terpilih (garis biru dan gagang kotak di pojok kanan bawah) untuk hover, fokus, level di header, dan alamat email | Motif identitas: gestur yang dikenal semua orang yang pernah memakai spreadsheet. |
 | Tanpa bayangan, blur, gradasi, glow | Kedalaman hanya ada di sel 3D. Permukaan lain datar. |
-| Tab sheet di dasar layar selama tur demo | Cara pindah sheet yang sudah dikenal semua pemakai spreadsheet, sekaligus penanda posisi. |
+| Tab sheet di dasar layar selama tur demo | Cara pindah sheet yang sudah dikenal semua pemakai spreadsheet, sekaligus penanda posisi. Isinya masalah, bukan nama produk. |
+| Level di header hilang selama demo dibaca | Empat dari empat pembaca baru mengira angka itu bug atau skor permainan. Di luar demo ia tetap ada. |
 | Latar berganti per bagian: biru, kepala kolom, putih, biru | Ritme. Pergantian terjadi di batas bagian, jadi warna teks tidak berubah di tengah kalimat. |
 | Nomor baris 1 sampai 4 di cara kerja | Urutannya nyata, dan nomor baris adalah bagian dari sheet. |
 | 3D bergerak hanya karena scroll atau kursor | Geraknya menjelaskan kalimat di sebelahnya. Kalau tidak ada yang berubah, ia diam. |

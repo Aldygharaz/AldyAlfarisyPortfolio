@@ -24,13 +24,12 @@ import {
 import { getDemo } from '@/content/demos';
 import { C } from '@/lib/tokens';
 import { fragmentShader, vertexShader } from './shaders';
-import { buildStates, CELL_W, clamp01, INDEX, INFO, LABELS, mix, N, rgb, ROW_COUNT, ROWS, STATE_IDS, type TexId } from './states';
-import { buildMoves, placeView, STOPS, type Frame, type Move, type View } from './timeline';
+import { buildStates, CELL_W, clamp01, INDEX, INFO, LABELS, mix, N, rgb, ROW_COUNT, ROWS, STATE_IDS, WALL_W, type TexId } from './states';
+import { buildMoves, LANDED, placeView, STOPS, type Frame, type Move, type View } from './timeline';
 
 const FOV = 28;
 const TAN = Math.tan((FOV * Math.PI) / 360);
 const ATLAS = 8; // 8 x 8 kotak
-const PHONE_TEX: TexId[] = ['hrms', 'sanctuary', 'kavana'];
 
 function labelAtlas(anisotropy: number, size: number) {
   const px = (size / 2048) * 78;
@@ -139,14 +138,20 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
     return;
   }
 
+  const root = canvas.closest<HTMLElement>('[data-journey]')!;
+  // layar demo di halaman: dinding mendarat di sini, lalu gambar HTML-nya yang dibaca
+  const screens = new Map([...root.querySelectorAll<HTMLElement>('[data-stop]')].flatMap((el) => {
+    const screen = el.querySelector<HTMLElement>('[data-screen]');
+    return screen ? [[el.dataset.stop as TexId, screen] as const] : [];
+  }));
+
   // ---------- gambar demo, dimuat satu langkah di depan ----------
   const asked = new Set<TexId>();
   let gone = false;
   const load = async (id: TexId | undefined) => {
     if (!id || asked.has(id)) return;
     asked.add(id);
-    const d = getDemo(id)!;
-    const url = PHONE_TEX.includes(id) ? d.phone : small ? d.poster800 : d.poster;
+    const url = id === 'app' ? getDemo('pos-evo')![small ? 'poster800' : 'poster'] : screens.get(id)!.dataset[small ? 'small' : 'large']!;
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`${url} ${res.status}`);
@@ -165,7 +170,6 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
   };
 
   // ---------- keadaan ----------
-  const root = canvas.closest<HTMLElement>('[data-journey]')!;
   const figure = root.querySelector<HTMLElement>('[data-figure]')!;
   const mail = root.querySelector<HTMLElement>('[data-mail]')!;
   const marks = [...root.querySelectorAll<HTMLElement>('[data-stop]')];
@@ -216,6 +220,9 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
       const y = r.top + sy;
       if (key === 'hero') return top;
       if (key.startsWith('line-')) return y + r.height / 2 - vh * (wide ? 0.5 : 0.8);
+      const screen = screens.get(key as TexId)?.getBoundingClientRect();
+      // mendarat begitu layarnya terlihat utuh, sebelum pengunjung mulai membaca
+      if (screen) return screen.bottom + sy - (vh - tabs) + Math.min(24, vh * 0.03);
       if (key === 'contact') return mail.getBoundingClientRect().bottom + sy - vh * (wide ? 0.62 : 0.6);
       if (wide) return y + Math.min(r.height, vh * 0.7) / 2 - (vh + header - tabs) / 2;
       // layar kecil: teks duduk di bawah, dinding di ruang kosong di atasnya
@@ -230,21 +237,26 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
     hero.cy = fy + fig.height - (ROWS / 2 - 1.2) * hero.k;
     const m = mail.getBoundingClientRect();
     const strip: View = { k: m.height / 12, cx: m.left, cy: m.top + sy + m.height / 2, yaw: 0, pitch: 0, x: 0, y: 0, pinned: true };
+    const onScreen = (el: HTMLElement): View => {
+      const r = el.getBoundingClientRect();
+      return { k: r.width / WALL_W, cx: r.left + r.width / 2, cy: r.top + sy + r.height / 2, yaw: 0, pitch: 0, x: 0, y: 0, pinned: true };
+    };
     const side = Math.min(1.2, vw / vh);
     const views = keys.map((key, i): View => {
       const place = STOPS[key].place;
+      const screen = screens.get(key as TexId);
+      if (screen) return onScreen(screen);
       if (key === 'hero') return hero;
       if (key === 'line-1') return { k: wide ? vh / 17 : vw / 15, cx: vw * (wide ? 0.62 : 0.5), cy: vh * (wide ? 0.5 : 0.36), yaw: 0.42, pitch: 0.5, x: 3, y: 2 };
       if (key === 'line-2') return { k: wide ? vh / 25 : vw / 21, cx: vw * (wide ? 0.62 : 0.5), cy: vh * (wide ? 0.5 : 0.36), yaw: -0.3, pitch: 0.16, x: -4, y: 7 };
       if (key === 'line-3')
         return { k: wide ? Math.min((vw * 0.58) / 64, (vh * 0.8) / ROWS) : (vw * 0.94) / 64, cx: vw * (wide ? 0.685 : 0.5), cy: vh * (wide ? 0.53 : 0.4), yaw: wide ? -0.2 * side : 0, pitch: wide ? 0.05 : 0, x: 0, y: 0 };
       if (!place) return strip;
-      const inTour = !!marks[i].closest('[data-tour]');
       const clear = texts[i].top + sy - stops[i];
-      const f: Frame = { w: vw, h: vh, wide, header, tabs: inTour ? tabs : 0, clear: Math.max(header + 160, clear) };
+      const f: Frame = { w: vw, h: vh, wide, header, tabs: 0, clear: Math.max(header + 160, clear) };
       return placeView(place, f);
     });
-    moves = buildMoves(keys, views, strip);
+    moves = buildMoves(keys, views, strip, vh);
     cardBoxes = cards.map((el) => {
       if (!el) return null;
       const r = el.getBoundingClientRect();
@@ -301,6 +313,11 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
       }
     }
     aim(m.va, m.vb, t * t * (3 - 2 * t));
+
+    // sekali mendarat, gambar HTML tetap di tempatnya; dinding berangkat lagi dari baliknya
+    screens.forEach((el, key) => {
+      if (!el.dataset.landed && s >= keys.indexOf(key) - 1 + LANDED) el.dataset.landed = '';
+    });
 
     // kalimat yang sedang tampil: sel di sekitarnya dikosongkan
     const n = cardBoxes[Math.round(s)] ?? cardBoxes[Math.ceil(s)] ?? cardBoxes[Math.floor(s)];

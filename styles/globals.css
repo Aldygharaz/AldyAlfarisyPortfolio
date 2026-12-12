@@ -321,6 +321,8 @@
 .hero-copy,
 .step > .wrap,
 .scene > *,
+.tour-head,
+.demo-card,
 .how-title,
 .about-grid,
 .contact > .wrap {
@@ -335,41 +337,187 @@
 .band {
   padding-block: 2rem;
 }
-.demo-name {
-  font-size: clamp(2.3rem, 11vw, 3.4rem);
-  font-stretch: 112%;
-  line-height: 0.98;
+
+/* ---------- Demo utama: hasil, untuk siapa, bukti di layar, satu tombol ----------
+   Susunannya sama dengan dan tanpa 3D. Dinding hanya mengantar gambarnya. */
+.tour {
+  position: relative;
 }
-.demo-shot {
-  border: 1px solid var(--line);
-  background: var(--head);
+/* Judul sengaja pendek: tombol "Try the demos" mendarat di sini, dan demo pertama harus langsung terlihat utuh */
+.tour-head {
+  padding-block: 2rem 0;
 }
-.demo-shot img {
+.tour-head h2 {
+  font-size: clamp(1.75rem, 2.9vw, 2.9rem);
+}
+.demo {
+  padding-block: 3.5rem;
+}
+.demo:first-child {
+  padding-top: 2rem;
+}
+.demo-title {
+  font-size: clamp(2.1rem, 9.2vw, 3rem);
+  font-stretch: 108%;
+  line-height: 1;
+  text-wrap: balance;
+}
+/* bidang rata sampai tepi layar, supaya dinding yang lewat tidak mengintip di sela teks */
+.demo-top {
+  padding-bottom: 1.75rem;
+}
+.demo-end {
+  padding-top: 1.75rem;
+}
+.demo-top,
+.demo-end,
+.tour .moment figcaption {
+  background: var(--blue);
+}
+@media (max-width: 899px) {
+  .tour-head {
+    background: var(--blue);
+  }
+  .demo-top,
+  .demo-end,
+  .tour .moment-pic[data-landed],
+  .tour .moment figcaption {
+    box-shadow: -2rem 0 var(--blue), 2rem 0 var(--blue);
+  }
+}
+.moment-pic {
+  position: relative;
+  aspect-ratio: 1.6;
+  outline: 2px solid #fff;
+}
+.moment-pic img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
-.demo-shot-phone {
-  max-width: 18rem;
-  border: 6px solid var(--ink);
+.mark {
+  position: absolute;
+  border: 4px solid var(--blue);
+  outline: 2px solid #fff;
 }
-
-/* Tanpa 3D: gambar diam di samping teks */
-.tour .scene {
-  padding-block: clamp(2rem, 6vw, 5rem);
+.mark::after {
+  content: '';
+  position: absolute;
+  right: -9px;
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  background: var(--blue);
+  border: 2px solid #fff;
+}
+.callout {
+  background: var(--ink);
+  color: #fff;
+  padding: 0.9rem 1.1rem;
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  outline: 2px solid #fff;
+}
+.moment-note {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
 }
 @media (min-width: 900px) {
-  html:not(.want-3d) .tour li.scene {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  .tour-head {
+    padding-block: 2.5rem 0;
+  }
+  .tour-head > * {
+    max-width: 36%;
+  }
+  .demo {
+    display: flex;
+    min-height: calc(100svh - var(--header-h));
     align-items: center;
-    gap: 4rem;
+    padding-block: 3rem 5.5rem;
   }
-  html:not(.want-3d) .tour li.scene .band {
-    order: -1;
+  .demo:first-child {
+    min-height: 0;
+    padding-top: 2.5rem;
   }
-  .tour li.scene .demo-shot-phone {
-    justify-self: center;
+  .demo-card {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 4.5rem;
+  }
+  .demo-card .moment {
+    grid-area: 1 / 2 / 3 / 3;
+    /* layar pendek: gambar mengecil supaya kalimatnya tetap terlihat */
+    width: min(100%, calc((100svh - var(--header-h) - 17rem) * 1.6));
+    justify-self: end;
+  }
+  .demo-title {
+    font-size: clamp(2.5rem, 3.9vw, 4.1rem);
+  }
+}
+.more {
+  position: relative;
+  z-index: 2;
+  padding-block: 4rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.more-list {
+  margin-top: 2rem;
+  border-top: 2px solid var(--ink);
+}
+.more-row {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.more-link {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--blue);
+  font-weight: 700;
+}
+@media (min-width: 900px) {
+  .more {
+    padding-block: 7rem;
+  }
+  .more-row {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 2rem;
+    padding-block: 1.75rem;
+  }
+}
+
+/* Dengan 3D: bingkai kosong menunggu, dinding mendarat, gambarnya muncul, lalu sorotannya */
+.has-3d .tour .moment-pic img,
+.has-3d .tour .mark,
+.has-3d .tour .callout {
+  transition: opacity 160ms linear;
+}
+.has-3d .tour .moment-pic:not([data-landed]) img,
+.has-3d .tour .moment-pic:not([data-landed]) .mark,
+.has-3d .tour .moment-pic:not([data-landed]) + figcaption .callout {
+  opacity: 0;
+}
+.has-3d .tour .moment-pic[data-landed] .mark {
+  animation: draw 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms both;
+}
+.has-3d .tour .moment-pic[data-landed] + figcaption .callout {
+  transition-delay: 460ms;
+}
+@keyframes draw {
+  from {
+    clip-path: inset(-12px 100% 100% -12px);
+  }
+  to {
+    clip-path: inset(-12px);
   }
 }
 .how {
@@ -458,7 +606,6 @@
 }
 
 /* Dengan 3D: satu layar gulir per adegan, gambar diam digantikan dinding */
-.want-3d .demo-shot,
 .want-3d .about-figure {
   display: none;
 }
@@ -477,9 +624,6 @@
   --gutter: clamp(1.125rem, 4vw, 3.5rem);
   padding-top: 90svh;
 }
-.want-3d .tour .band {
-  background: var(--blue);
-}
 .want-3d .how {
   padding-block: 0;
 }
@@ -497,10 +641,6 @@
   padding-block: 85svh 6rem;
 }
 /* Tautan menu dan tab mendarat tepat saat dinding selesai membentuk adegannya */
-.want-3d .tour,
-.want-3d .tour li.scene {
-  scroll-margin-top: calc(-50svh - var(--header-h) - 3.4rem);
-}
 .want-3d .about {
   scroll-margin-top: -44svh;
 }
@@ -529,10 +669,6 @@
   opacity: 1;
 }
 @media (min-width: 900px) {
-  .want-3d .tour,
-  .want-3d .tour li.scene {
-    scroll-margin-top: -16svh;
-  }
   .want-3d .how {
     scroll-margin-top: -24svh;
   }
@@ -552,9 +688,6 @@
     width: 46%;
     margin-left: auto;
     padding: 0 var(--gutter) 0 0;
-  }
-  .want-3d .tour .demo-name {
-    font-size: clamp(3rem, 5.6vw, 6rem);
   }
   .want-3d .how {
     padding-top: 45svh;
@@ -590,8 +723,25 @@
   background: var(--head);
   border-top: 2px solid var(--ink);
 }
+.sheet-pick {
+  display: none;
+}
+@media (min-width: 900px) {
+  .sheet-tabs {
+    display: flex;
+  }
+  .sheet-pick {
+    display: flex;
+    flex: none;
+    align-items: center;
+    color: var(--ink);
+    padding-inline: max(1.5rem, calc((100vw - 77rem) / 2)) 1.5rem;
+  }
+}
 .sheet-tabs ul {
   display: flex;
+  flex: 1;
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
 }
