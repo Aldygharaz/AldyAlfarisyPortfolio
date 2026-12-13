@@ -44,9 +44,6 @@ const FLOWS = {
     url: 'https://pos.aldyalfarisy.my.id/',
     async run(p) {
       await p.getByRole('button', { name: /Masuk sebagai Demo/ }).click();
-      await wait(p, 600);
-      const enter = p.getByRole('button', { name: /^Masuk$/ });
-      if (await enter.count()) await enter.click();
       await p.getByText(/Kasir \(POS\)/).first().click();
       await wait(p, 1500);
       const start = p.getByRole('button', { name: 'Mulai Berjualan' });
@@ -125,11 +122,19 @@ const FLOWS = {
     url: 'https://lms.aldyalfarisy.my.id/',
     async run(p) {
       await p.getByText(/Buka Dashboard Andi/).click();
+      await p.waitForURL('**/siswa');
+      await p.getByRole('link', { name: /Ujian & Kuis/ }).first().click();
+      await p.getByRole('button', { name: 'Mulai Kerjakan' }).first().click();
+      await p.getByRole('button', { name: /^B\s/ }).click();
+      await p.getByRole('button', { name: 'Selanjutnya' }).click();
+      await p.getByRole('button', { name: /^B\s/ }).click();
+      await p.getByText('2 dari 5 terjawab').waitFor();
+      // service worker harus selesai menyimpan halamannya sebelum internet diputus
+      await p.evaluate(() => navigator.serviceWorker.ready);
       await wait(p, 4000);
-      must(!(await p.getByText('Terjadi Kendala Sistem').count()), 'halaman siswa error');
-      await p.goto('https://lms.aldyalfarisy.my.id/siswa/ujian', { waitUntil: 'domcontentloaded' });
-      await wait(p, 6000);
-      must(!/^\s*memuat/i.test(await p.innerText('body')), 'halaman ujian tidak selesai dimuat');
+      await p.context().setOffline(true);
+      await p.reload();
+      await p.getByText('2 dari 5 terjawab').waitFor();
     },
   },
 };

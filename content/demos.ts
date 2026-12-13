@@ -90,12 +90,12 @@ export const DEMOS: readonly Demo[] = [
     },
     tryIt: {
       en: [
-        'Press "Masuk sebagai Demo" (demo login), then "Masuk" (log in). Open "Kasir (POS)" and press "Mulai Berjualan" (start selling).',
+        'Press "Masuk sebagai Demo" (demo login). Open "Kasir (POS)" and press "Mulai Berjualan" (start selling).',
         'Tap a few products, then turn off your internet.',
         'Press "Bayar" (pay), "Uang Pas" (exact cash), then "Konfirmasi Pembayaran" (confirm). The receipt still comes out.',
       ],
       id: [
-        'Tekan "Masuk sebagai Demo", lalu "Masuk". Buka "Kasir (POS)" dan tekan "Mulai Berjualan".',
+        'Tekan "Masuk sebagai Demo". Buka "Kasir (POS)" dan tekan "Mulai Berjualan".',
         'Pilih beberapa barang, lalu matikan internet Anda.',
         'Tekan "Bayar", "Uang Pas", lalu "Konfirmasi Pembayaran". Struknya tetap keluar.',
       ],
@@ -382,7 +382,6 @@ export const DEMOS: readonly Demo[] = [
     },
     forWho: { en: 'Schools and course centers', id: 'Sekolah dan tempat kursus' },
     speaks: 'id',
-    down: true,
     situation: {
       en: "During an online exam or quiz, a student's connection drops halfway and every answer is gone. Students panic, and teachers scramble to redo the exam.",
       id: 'Saat ujian atau kuis online, koneksi siswa putus di tengah jalan dan semua jawaban hilang. Siswa panik, guru kerepotan mengulang ujian.',
@@ -405,14 +404,14 @@ export const DEMOS: readonly Demo[] = [
     },
     tryIt: {
       en: [
-        'Open the student portal.',
-        'Start an exam and choose a few answers.',
-        'Reload the page. Your answers are still there.',
+        'Click "Buka Dashboard Andi" (open Andi\'s student page).',
+        'Open "Ujian & Kuis CBT" (exams), press "Mulai Kerjakan" (start) and answer two questions.',
+        'Turn off your internet and reload. Both answers are still there.',
       ],
       id: [
-        'Buka portal siswa.',
-        'Mulai ujian dan pilih beberapa jawaban.',
-        'Muat ulang halamannya. Jawaban Anda masih ada.',
+        'Klik "Buka Dashboard Andi".',
+        'Buka "Ujian & Kuis CBT", tekan "Mulai Kerjakan", lalu jawab dua soal.',
+        'Matikan internet, lalu muat ulang. Kedua jawaban masih ada.',
       ],
     },
     builtWith: ['React', 'TypeScript', 'PWA', 'tRPC', 'Tailwind CSS'],
