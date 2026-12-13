@@ -74,7 +74,8 @@ async function audit(page: Page) {
 
 for (const path of ['/?3d', '/id?3d']) {
   test(`teks terbaca di seluruh guliran ${path}`, async ({ page }) => {
-    test.setTimeout(180_000);
+    // 61 potret. Tanpa kartu grafis (CI) satu potret bisa makan beberapa detik.
+    test.setTimeout(480_000);
     await page.goto(path);
     const ok = await page
       .waitForFunction(() => document.documentElement.classList.contains('has-3d'), null, { timeout: 20_000 })
