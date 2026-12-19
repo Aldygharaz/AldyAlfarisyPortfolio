@@ -6,7 +6,7 @@ export const id: Dict = {
   meta: {
     title: 'Aldy Alfarisy · LVL1000AI · Aplikasi sederhana untuk usaha kecil',
     description:
-      'Spreadsheet yang menjalankan usaha Anda saya ubah jadi aplikasi web sederhana yang benar-benar dipakai tim, dengan AI di bagian yang memang menghemat waktu. Tujuh demo, masing-masing dibuat untuk satu masalah sehari-hari.',
+      'Saya membuat aplikasi web kecil untuk usaha yang sudah kewalahan dengan spreadsheet-nya. Versi pertama dalam 3 hari, scope tertulis dan tetap, perbaikan bug gratis 30 hari. Tujuh demo untuk dicoba.',
     ogLocale: 'id_ID',
   },
   nav: {
@@ -23,7 +23,9 @@ export const id: Dict = {
   },
   hero: {
     h1: 'Spreadsheet Anda saya ubah jadi aplikasi sederhana yang benar-benar dipakai tim.',
-    sub: 'Saya Aldy Alfarisy. Saya bekerja jarak jauh dari Indonesia, dalam bahasa Indonesia atau Inggris, untuk usaha kecil yang sudah kewalahan dengan spreadsheet-nya.',
+    sub: 'Saya Aldy Alfarisy. Saya membuat aplikasi web kecil untuk usaha yang sudah kewalahan dengan spreadsheet-nya. Jarak jauh dari Indonesia, dalam bahasa Indonesia atau Inggris.',
+    promises: ['Versi pertama dalam 3 hari', 'Scope tertulis dan tetap', 'Perbaikan bug gratis 30 hari'],
+    figureNote: 'Tiga dari tujuh demo saya. Coba di bawah.',
     ctaPrimary: 'Chat di WhatsApp',
     ctaSecondary: 'Coba demonya',
     whatsappText: 'Halo Aldy, saya mau ngobrol soal spreadsheet saya.',
@@ -58,18 +60,25 @@ export const id: Dict = {
     steps: [
       { title: 'Panggilan gratis 30 menit', body: 'Anda tunjukkan spreadsheet yang paling bikin pusing.' },
       { title: 'Lingkup tertulis yang pasti', body: 'Satu sampai dua halaman, disepakati sebelum pekerjaan dimulai.' },
-      { title: 'Update tiap minggu', body: 'Video singkat tiap minggu. Semuanya diuji sebelum Anda lihat.' },
-      { title: 'Serah terima', body: 'Dua putaran revisi, panduan singkat, dan sistemnya jadi milik Anda.' },
+      { title: 'Versi pertama dalam 3 hari', body: 'Anda mencoba versi yang sudah jalan, lalu saya kirim update setiap hari sampai selesai.' },
+      { title: 'Aman, teruji, milik Anda', body: 'Login, akses per orang, dan backup harian dicek sebelum Anda terima. Bug di 30 hari pertama diperbaiki gratis.' },
     ],
   },
   about: {
-    title: 'Halo, saya Aldy',
+    title: 'Siapa yang Anda ajak kerja',
     paragraphs: [
-      'Saya kuliah ekonomi dan pernah menjalankan usaha makanan kecil, dengan rencana belanja stok dari sheet Excel saya sendiri. Setelah itu saya membuat dashboard untuk klien luar negeri sebagai analis freelance. Saya tahu rasanya kalau seluruh usaha hidup di satu file.',
+      'Saya kuliah ekonomi dan pernah menjalankan usaha makanan kecil dengan sheet Excel saya sendiri, lalu membuat dashboard untuk klien luar negeri sebagai analis freelance. Saya tahu rasanya kalau seluruh usaha hidup di satu file.',
       'Sekarang saya menulis spesifikasi, merancang data, dan menguji setiap layar. AI coding agent yang mengetik kodenya, lalu saya periksa dan perbaiki sebelum Anda lihat.',
     ],
+    trustTitle: 'Yang bisa Anda pegang',
+    trust: [
+      { title: 'Satu orang dari awal sampai akhir.', body: 'Yang Anda ajak bicara adalah yang membangun dan merawatnya.' },
+      { title: 'Semuanya milik Anda.', body: 'Kode, data, dan akunnya atas nama Anda.' },
+      { title: 'Bahasa sehari-hari.', body: 'Tanpa istilah teknis. Anda melihat layar yang jalan, bukan laporan.' },
+      { title: 'Berani bilang tidak.', body: 'Kalau spreadsheet yang lebih rapi sudah cukup, saya akan bilang.' },
+    ],
     factsTitle: 'Cara kerja sama',
-    facts: ['Berbasis di Indonesia', 'Bahasa Indonesia atau Inggris', 'Ngobrol lewat WhatsApp'],
+    facts: ['Berbasis di Indonesia (GMT+7)', 'Bahasa Indonesia atau Inggris', 'Ngobrol lewat WhatsApp', 'Dibalas di hari yang sama, hari kerja'],
     photoAlt: 'Aldy Alfarisy berjas gelap, mengulurkan tangan',
   },
   proof: {

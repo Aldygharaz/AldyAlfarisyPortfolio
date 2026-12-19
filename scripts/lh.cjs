@@ -1,4 +1,5 @@
 // Lighthouse ringkas: node scripts/lh.cjs "/" "/id?no3d" (server di port 4173). PRESET=desktop untuk desktop.
+require('./low-priority.cjs');
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const os = require('os');

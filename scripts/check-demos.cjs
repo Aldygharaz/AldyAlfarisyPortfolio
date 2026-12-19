@@ -1,5 +1,6 @@
 // Menjalankan langkah "Try it" di tiap demo live. Pakai sebelum mengirim tautan ke calon klien.
 // node scripts/check-demos.cjs [slug ...]
+require('./low-priority.cjs');
 const { chromium } = require('@playwright/test');
 const { FLOWS } = require('./demo-flows.cjs');
 

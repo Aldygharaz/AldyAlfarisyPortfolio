@@ -7,11 +7,11 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3
 ## Ide
 Satu sheet berubah jadi satu sistem. Objeknya satu: dinding 1.920 sel. Orangnya selalu foto asli, tidak pernah sel, dan hanya di About.
 
-1. **Hero.** Kalimat polos di tengah, di bawahnya satu folder dari sel. Dari dalamnya menyembul tangkapan layar tiga demo utama (Sanctuary, HRMS, POS EVO), sedikit dikipas dan berlapis. Sisi depan punya lekuk di tengah, bibir terang, dan tepi bawah gelap supaya terlihat tebal. Begitu mulai digulir, folder meledak jadi sheet berantakan: satu-satunya gerak besar di halaman. Tanpa 3D, folder yang sama tampil sebagai SVG (`components/ui/FolderCells.tsx`, bentuknya dari `components/story/folder.ts`).
+1. **Hero.** Kalimat polos di tengah, di bawahnya satu folder dari sel. Dari dalamnya menyembul tangkapan layar tiga demo utama (Sanctuary, HRMS, POS EVO), sedikit dikipas dan berlapis. Sisi depan punya lekuk di tengah, bibir terang, dan tepi bawah gelap supaya terlihat tebal. Begitu mulai digulir, folder meledak jadi sheet berantakan: satu-satunya gerak besar di halaman. Tanpa 3D, folder yang sama tampil sebagai SVG (`components/ui/FolderCells.tsx`, bentuknya dari `components/story/folder.ts`). Di bawah tombol, tiga janji pendek (versi pertama 3 hari, scope tertulis, bug gratis 30 hari) diawali sel kecil biru. Di bawah folder, tautan kecil ke demo.
 2. **Tiga kalimat.** Sheet berantakan, sheet rapi, lalu sel berganti jadi layar Sokara POS EVO dalam satu gelombang.
 3. **Demo.** Tiga demo utama, satu per layar. Layar demo datang sebagai satu bidang utuh yang sedikit miring, lalu mendarat rata tepat di tempat tangkapan layar dan berganti jadi gambar HTML biasa. Sesudah itu diam. Empat demo lain berupa tabel tanpa 3D.
-4. **Cara kerja.** Contoh sheet, lembar spesifikasi, aplikasi yang sedang disusun, aplikasi jadi.
-5. **About.** Foto setengah badan dengan tangan terulur. Saat masuk layar, kisi sel putih di atasnya membuka dalam gelombang (sekali, sekitar 0,9 s), lalu garis sel terpilih muncul. Dinding mengecil di tempatnya.
+4. **Cara kerja.** Contoh sheet, lembar spesifikasi, aplikasi yang sedang disusun, aplikasi jadi. Empat langkah: panggilan gratis, scope tertulis, versi pertama dalam 3 hari dengan update harian, lalu diuji, diamankan, dan diserahkan dengan perbaikan bug 30 hari. Tidak pernah menyebut hitungan minggu (dijaga `check-copy`).
+5. **About.** Foto setengah badan dengan tangan terulur. Saat masuk layar, kisi sel putih di atasnya membuka dalam gelombang (sekali, sekitar 0,9 s), lalu garis sel terpilih muncul. Dinding mengecil di tempatnya. Isinya: cerita singkat, cara kerja dengan AI, empat janji "What you can count on" sebagai baris tabel bergaris 1px, fakta praktis (GMT+7, balas di hari yang sama), lalu bukti.
 6. **Kontak.** Semua sel menjadi satu baris, lalu masuk ke satu sel: Chat on WhatsApp. Email hanya tautan kecil.
 
 ## Cara demo dijelaskan

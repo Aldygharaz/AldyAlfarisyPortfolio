@@ -37,6 +37,14 @@ export function About({ lang }: { lang: Lang }) {
               <p key={p}>{p}</p>
             ))}
           </div>
+          <h3 className="mt-10 text-2xl">{about.trustTitle}</h3>
+          <ul className="trust mt-4 max-w-[60ch]">
+            {about.trust.map((x) => (
+              <li key={x.title}>
+                <strong>{x.title}</strong> {x.body}
+              </li>
+            ))}
+          </ul>
           <h3 className="mt-10 text-2xl">{about.factsTitle}</h3>
           <ul className="facts mt-4">
             {about.facts.map((f) => (

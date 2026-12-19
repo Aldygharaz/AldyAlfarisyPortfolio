@@ -1,5 +1,6 @@
 // Gambar diam untuk versi tanpa 3D (public/story) dan gambar bagikan (public/og), dipotret dari situs itu sendiri.
 // Jalankan setelah build, lalu build sekali lagi: node scripts/stills.cjs
+require('./low-priority.cjs');
 const http = require('http');
 const handler = require('serve-handler');
 const sharp = require('sharp');

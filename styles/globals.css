@@ -219,7 +219,7 @@
   position: relative;
   display: grid;
   min-height: 100svh;
-  grid-template-rows: auto minmax(14rem, 1fr);
+  grid-template-rows: auto minmax(14rem, 1fr) auto;
   padding-top: var(--header-h);
 }
 .hero-copy {
@@ -251,6 +251,35 @@
   gap: 0.75rem 1.75rem;
   margin-top: 1.75rem;
 }
+/* tiga janji pendek di bawah tombol: tiap baris diawali satu sel kecil */
+.hero-promises {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.hero-promises li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hero-promises li::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--cell);
+}
+.hero-note {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
 .hero-figure {
   position: relative;
   margin: 1.5rem clamp(1.125rem, 4vw, 3.5rem) 2rem;
@@ -270,7 +299,7 @@
 
 @media (min-width: 900px) {
   .hero {
-    grid-template-rows: auto minmax(20rem, 1fr);
+    grid-template-rows: auto minmax(20rem, 1fr) auto;
   }
   .hero h1 {
     font-size: clamp(3rem, 4.6vw, 4.75rem);
@@ -278,6 +307,17 @@
   }
   .hero-sub {
     font-size: 1.35rem;
+  }
+}
+/* HP: tiga janji jadi satu blok rata kiri di tengah, supaya sel kecilnya sejajar */
+@media (max-width: 899px) {
+  .hero-promises {
+    display: grid;
+    justify-content: center;
+    justify-items: start;
+    gap: 0.3rem;
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
   }
 }
 
@@ -631,6 +671,14 @@
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+.trust li {
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.45;
+}
+.trust li:last-child {
+  border-bottom: 1px solid var(--line);
+}
 .facts li {
   padding: 0.45rem 0.8rem;
   background: var(--head);
@@ -713,6 +761,11 @@
   background: var(--head);
 }
 /* teks About punya bidang sendiri: dinding yang menuju kontak bisa lewat di belakangnya */
+.want-3d .hero-copy,
+.want-3d .hero-note a {
+  /* sel yang meledak lewat di belakang teks hero, tidak di atasnya */
+  background: var(--sky);
+}
 .want-3d .about .band {
   background: var(--paper);
 }

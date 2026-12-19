@@ -16,11 +16,19 @@ export function Story({ lang }: { lang: Lang }) {
               <a className="btn" href={whatsappUrl(t.hero.whatsappText)} target="_blank" rel="noopener">{t.hero.ctaPrimary}</a>
               <a className="link inline-flex min-h-11 items-center font-bold" href="#work">{t.hero.ctaSecondary}</a>
             </div>
+            <ul className="hero-promises">
+              {t.hero.promises.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
           </div>
         </div>
         <div className="hero-figure" data-figure>
           <FolderCells className="hero-folder" />
         </div>
+        <p className="hero-note">
+          <a className="link inline-flex min-h-11 items-center" href="#work">{t.hero.figureNote}</a>
+        </p>
       </section>
 
       <section id="levelup" aria-labelledby="levelup-title">

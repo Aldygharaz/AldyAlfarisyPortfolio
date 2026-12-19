@@ -1,5 +1,6 @@
 // Screenshot laporan: BASE=http://localhost:4173 node scripts/shot.cjs <prefix> [path...]
 // FULL=0 untuk viewport saja, W=768,1024 untuk lebar tambahan.
+require('./low-priority.cjs');
 const { chromium } = require('playwright');
 (async () => {
   const [, , prefix = 'shot', ...paths] = process.argv;

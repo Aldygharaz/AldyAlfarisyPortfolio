@@ -33,6 +33,20 @@ test('home shows three main demos and four more, each labeled demo', async ({ pa
   for (let i = 0; i < 7; i++) await expect(cards.nth(i)).toContainText('Demo');
 });
 
+test('hero promises, and how I work never counts in weeks', async ({ page }) => {
+  for (const [route, promises] of [
+    ['/?no3d', ['First version in 3 days', 'Fixed scope in writing', '30 days of free bug fixes']],
+    ['/id?no3d', ['Versi pertama dalam 3 hari', 'Scope tertulis dan tetap', 'Perbaikan bug gratis 30 hari']],
+  ] as const) {
+    await page.goto(route);
+    const items = page.locator('#hero .hero-promises li');
+    await expect(items).toHaveText([...promises]);
+    await expect(page.locator('#hero .hero-note a')).toHaveAttribute('href', '#work');
+    await expect(page.locator('#how')).not.toContainText(/week|minggu/i);
+    await expect(page.locator('#about .trust li')).toHaveCount(4);
+  }
+});
+
 test('language switch keeps the same case study', async ({ page }) => {
   await page.goto('/work/hrms');
   await page.locator('header a[hreflang="id"]').click();

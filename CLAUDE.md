@@ -21,6 +21,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - `npm run build`: static export ke `out/`, lalu `scripts/postbuild.mjs` (salinan payload prefetch Next 16.5) dan `scripts/check-copy.mjs` (aturan teks).
 - `npm test`: Playwright (desktop 1440 dan HP 390), termasuk axe. Butuh `out/` terbaru.
 - Screenshot laporan: `MSYS_NO_PATHCONV=1 node scripts/shot.cjs <prefix> / /work/hrms` (server `npx serve out -l 4173` harus jalan). `FULL=0` untuk viewport saja, `W=768,1024` untuk lebar tambahan. Cerita 3D: `node scripts/scenes.cjs <prefix> [1440,390] [0,1,2.5]`. FPS: `node scripts/fps.cjs`.
+- Headless Chrome paling banyak setengah CPU: Playwright 4 worker dengan prioritas rendah (`playwright.config.ts`), skrip memanggil `scripts/low-priority.cjs`. Jangan jalankan Lighthouse dan Playwright bersamaan.
 - Lighthouse ringkas: `MSYS_NO_PATHCONV=1 node scripts/lh.cjs "/?3d"` (`REAL=1` throttling sungguhan, `PRESET=desktop`, `TASKS=1`).
 - Lighthouse: `CHROME_PATH=<chromium playwright> npx lighthouse@12 http://localhost:4173/ --chrome-flags=--headless=new`.
 
