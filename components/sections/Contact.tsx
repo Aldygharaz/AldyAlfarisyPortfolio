@@ -8,6 +8,7 @@ export function Contact({ lang }: { lang: Lang }) {
       <div className="wrap relative">
         <h2 id="contact-title" className="max-w-[16ch] text-[clamp(2.3rem,6.6vw,6rem)]" style={{ fontStretch: '112%' }}>{t.h2}</h2>
         <p className="mt-6 max-w-[40ch] text-xl md:text-2xl">{t.sub}</p>
+        <p className="mt-3 max-w-[40ch] text-lg md:text-xl">{t.privacy}</p>
         {/* Sel terakhir di sheet: alamat email, terpilih dan siap diklik. */}
         <a
           href={mailtoUrl(t.mailSubject)}

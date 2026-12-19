@@ -5,13 +5,13 @@ Design Read: situs portofolio sekaligus penawaran jasa, untuk pemilik usaha keci
 Dial: ENERGY 3 / RHYTHM 3 / MOTION 3
 
 ## Ide
-Satu sheet berubah jadi satu sistem. Objeknya cuma satu dari awal sampai akhir: dinding 1.920 sel.
+Satu sheet berubah jadi satu sistem. Objeknya satu: dinding 1.920 sel. Orangnya selalu foto asli, tidak pernah sel.
 
-1. **Hero.** Sel-sel menonjol membentuk sosok Aldy.
+1. **Hero.** Foto asli Aldy (green screen diganti biru merek) dan satu kalimat polos. Dinding belum tampak.
 2. **Tiga kalimat.** Sheet berantakan, sheet rapi, lalu tiap sel berbalik jadi Sokara POS EVO.
-3. **Demo.** Tiga demo utama, satu per layar. Dinding memperagakan masalahnya (dua booking berebut satu tempat, baris roster bertukar, sel padam saat internet putus), lalu mendarat rata tepat di tempat tangkapan layar dan berganti jadi gambar HTML biasa. Sesudah itu diam. Empat demo lain berupa tabel tanpa 3D.
+3. **Demo.** Tiga demo utama, satu per layar. Layar demo datang sebagai satu bidang utuh yang sedikit miring, lalu mendarat rata tepat di tempat tangkapan layar dan berganti jadi gambar HTML biasa. Sesudah itu diam. Empat demo lain berupa tabel tanpa 3D.
 4. **Cara kerja.** Contoh sheet, lembar spesifikasi, aplikasi yang sedang disusun, aplikasi jadi.
-5. **About.** Sosok yang sama, kali ini biru di atas putih.
+5. **About.** Foto wajah biasa. Dinding mengecil di tempatnya.
 6. **Kontak.** Semua sel menjadi satu baris, lalu masuk ke satu sel: alamat email.
 
 ## Cara demo dijelaskan
@@ -41,10 +41,11 @@ Teks tidak pernah berbagi tempat dengan sel.
 | Sel terpilih (garis biru dan gagang kotak di pojok kanan bawah) untuk hover, fokus, level di header, dan alamat email | Motif identitas: gestur yang dikenal semua orang yang pernah memakai spreadsheet. |
 | Tanpa bayangan, blur, gradasi, glow | Kedalaman hanya ada di sel 3D. Permukaan lain datar. |
 | Tab sheet di dasar layar selama tur demo | Cara pindah sheet yang sudah dikenal semua pemakai spreadsheet, sekaligus penanda posisi. Isinya masalah, bukan nama produk. |
-| Level di header hilang selama demo dibaca | Empat dari empat pembaca baru mengira angka itu bug atau skor permainan. Di luar demo ia tetap ada. |
+| Tanpa angka level di header | Empat dari empat pembaca baru mengira angka itu bug atau skor permainan. Dihapus 19 Des 2026. |
 | Latar berganti per bagian: biru, kepala kolom, putih, biru | Ritme. Pergantian terjadi di batas bagian, jadi warna teks tidak berubah di tengah kalimat. |
 | Nomor baris 1 sampai 4 di cara kerja | Urutannya nyata, dan nomor baris adalah bagian dari sheet. |
-| 3D bergerak hanya karena scroll atau kursor | Geraknya menjelaskan kalimat di sebelahnya. Kalau tidak ada yang berubah, ia diam. |
+| 3D bergerak hanya karena scroll | Geraknya menjelaskan kalimat di sebelahnya. Kalau tidak ada yang berubah, ia diam. |
+| Gerak yang tenang | Sel kosong selama bergerak, teks muncul setelah sel tiba. Sel berangkat sebagai satu gelombang dari kiri ke kanan, bukan acak. Lengkungan paling tinggi 1,5. Dinding mengikuti gulir dengan lembut. Kursor hanya memiringkan sedikit, tidak menonjolkan sel. Kata error hanya di kalimat pertama. |
 
 ## Token
 Sumber: `styles/tokens.css`. Salinan untuk 3D: `lib/tokens.ts`.
@@ -58,5 +59,5 @@ Sumber: `styles/tokens.css`. Salinan untuk 3D: `lib/tokens.ts`.
 | `--ink-2` | `#47506E` | Teks kedua di atas putih dan `--head` |
 | `--mark` | `#FFD84A` | Sel bermasalah, seleksi teks |
 
-## Placeholder
-Siluet di hero dan About memakai garis luar potongan foto Bos dari situs lama, tanpa wajahnya. Saat foto asli datang: `node scripts/portrait-cells.mjs <foto-tanpa-latar.png> --photo`, lalu `npm run build` dan `node scripts/stills.cjs`.
+## Foto
+Sumber: `photo/foto_formal_4x5.jpg` (green screen, tidak di-commit). `node scripts/photo.mjs` membuang latarnya dan menulis `public/photo/aldy-{800,520}.webp` (tanpa latar, untuk hero yang sudah biru) dan `aldy-face.webp` (wajah di atas biru, untuk About). Foto selalu gambar HTML biasa, dengan atau tanpa 3D. Tangan yang terulur mengarah ke tombol "Send me your spreadsheet".

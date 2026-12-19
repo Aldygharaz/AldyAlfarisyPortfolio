@@ -74,7 +74,7 @@
     background: var(--blue);
     color: #fff;
   }
-  /* Lebar huruf: sempit untuk "level 1", lebar untuk "level 1000". */
+  /* Lebar huruf: sempit dan lebar, dipakai logo dan judul studi kasus */
   .w-narrow {
     font-stretch: 62%;
   }
@@ -198,16 +198,10 @@
   padding-top: clamp(1.75rem, 5vh, 4rem);
 }
 .hero h1 {
-  font-size: clamp(2.7rem, 12.4vw, 4.4rem);
-  line-height: 0.98;
-}
-.hero h1 span {
-  display: block;
-}
-.hero h1 .w-wide {
-  font-size: 0.74em;
-  margin-top: 0.16em;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.15rem, 9.4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 .hero-figure {
   position: relative;
@@ -215,18 +209,14 @@
   overflow: hidden;
   container-type: size;
 }
-.hero-figure .dom-portrait {
+.hero-photo {
   position: absolute;
   bottom: 0;
   left: 50%;
   width: auto;
   max-width: none;
-  height: min(100cqh, 119cqw); /* sama dengan ukuran sosok di sheet-scene.ts */
+  height: min(100cqh, 106cqw);
   transform: translateX(-50%);
-  transition: opacity 400ms linear;
-}
-.has-3d .hero-figure .dom-portrait {
-  opacity: 0;
 }
 
 @media (min-width: 900px) {
@@ -238,8 +228,8 @@
     padding-block: 2rem 4rem;
   }
   .hero h1 {
-    font-size: clamp(3.6rem, 7.3vw, 7rem);
-    line-height: 0.94;
+    font-size: clamp(3rem, 5.4vw, 5.6rem);
+    line-height: 0.98;
   }
   .hero-figure {
     position: absolute;
@@ -249,8 +239,8 @@
     width: 50%;
     margin: 0;
   }
-  .hero-figure .dom-portrait {
-    left: 52%;
+  .hero-photo {
+    left: 54%;
   }
 }
 
@@ -549,9 +539,17 @@
 }
 .about-figure {
   position: relative;
-  height: 20rem;
+  height: 22rem;
   overflow: hidden;
   background: var(--blue);
+}
+.about-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
 }
 .about .band {
   padding: 3.5rem clamp(1.125rem, 4vw, 5rem);
@@ -608,9 +606,6 @@
 }
 
 /* Dengan 3D: satu layar gulir per adegan, gambar diam digantikan dinding */
-.want-3d .about-figure {
-  display: none;
-}
 .want-3d .scene {
   display: flex;
   flex-direction: column;
@@ -618,13 +613,8 @@
   min-height: 150svh;
   padding: 0;
 }
-.want-3d .scene .band,
-.want-3d .about .band {
+.want-3d .scene .band {
   padding: 1.75rem var(--gutter) 2rem;
-}
-.want-3d .about {
-  --gutter: clamp(1.125rem, 4vw, 3.5rem);
-  padding-top: 90svh;
 }
 .want-3d .how {
   padding-block: 0;
@@ -636,16 +626,10 @@
   padding-block: 2.5rem;
   background: var(--head);
 }
-.want-3d .about .band {
-  background: var(--paper);
-}
 .want-3d .contact {
   padding-block: 85svh 6rem;
 }
 /* Tautan menu dan tab mendarat tepat saat dinding selesai membentuk adegannya */
-.want-3d .about {
-  scroll-margin-top: -44svh;
-}
 .want-3d .contact {
   scroll-margin-top: -55svh;
 }
@@ -674,9 +658,6 @@
   .want-3d .how {
     scroll-margin-top: -24svh;
   }
-  .want-3d .about {
-    scroll-margin-top: -78svh;
-  }
   .want-3d .scene {
     justify-content: center;
     min-height: 130svh;
@@ -700,17 +681,6 @@
     padding: 0;
     background: none;
     margin-bottom: -42svh;
-  }
-  .want-3d .about {
-    padding-block: 95svh 30svh;
-  }
-  .want-3d .about-grid {
-    display: block;
-  }
-  .want-3d .about .band {
-    width: 52%;
-    padding: 0 0 0 max(var(--gutter), calc((100vw - 84rem) / 2 + 3.5rem));
-    background: none;
   }
   .want-3d .contact {
     padding-block: 70svh 9rem;

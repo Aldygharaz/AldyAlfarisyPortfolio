@@ -4,9 +4,9 @@ import type { Dict } from './en';
 
 export const id: Dict = {
   meta: {
-    title: 'Aldy Alfarisy · LVL1000AI · AI terapan untuk bisnis nyata',
+    title: 'Aldy Alfarisy · LVL1000AI · Aplikasi sederhana untuk usaha kecil',
     description:
-      'Spreadsheet berantakan yang menjalankan usaha Anda, saya ubah jadi aplikasi web sederhana, dengan AI yang mengerjakan bagian membosankannya. Tujuh demo, masing-masing dibuat untuk satu masalah sehari-hari.',
+      'Spreadsheet yang menjalankan usaha Anda saya ubah jadi aplikasi web sederhana yang benar-benar dipakai tim, dengan AI di bagian yang memang menghemat waktu. Tujuh demo, masing-masing dibuat untuk satu masalah sehari-hari.',
     ogLocale: 'id_ID',
   },
   nav: {
@@ -22,19 +22,19 @@ export const id: Dict = {
     menu: 'Menu',
   },
   hero: {
-    h1: 'Spreadsheet itu level 1. Sistem itu level 1000.',
-    sub: 'Saya Aldy Alfarisy. Spreadsheet berantakan yang menjalankan usaha Anda, saya ubah jadi aplikasi web sederhana, dengan AI yang mengerjakan bagian membosankannya.',
+    h1: 'Spreadsheet Anda saya ubah jadi aplikasi sederhana yang benar-benar dipakai tim.',
+    sub: 'Saya Aldy Alfarisy. Saya bekerja jarak jauh dari Indonesia, dalam bahasa Indonesia atau Inggris, untuk usaha kecil yang sudah kewalahan dengan spreadsheet-nya.',
     ctaPrimary: 'Kirim spreadsheet Anda',
     ctaSecondary: 'Coba demonya',
     mailSubject: 'Spreadsheet saya',
-    portraitAlt: 'Siluet Aldy Alfarisy yang disusun dari sel spreadsheet',
+    portraitAlt: 'Aldy Alfarisy berjas gelap, mengulurkan tangan',
   },
   levelUp: {
     title: 'Dari sheet ke sistem',
     lines: [
       'Lima orang mengedit sheet yang sama. Ada yang merusak rumus. Tidak ada yang tahu kapan.',
       'Saya petakan alur kerja yang sebenarnya, lalu membangun aturan yang tidak pernah dimiliki sheet itu.',
-      'Hasilnya aplikasi kecil yang dibuka tim Anda tiap pagi, dan ringkasan mingguan yang ditulis AI.',
+      'Hasilnya aplikasi kecil yang dibuka tim Anda tiap pagi.',
     ],
   },
   work: {
@@ -57,9 +57,9 @@ export const id: Dict = {
   how: {
     title: 'Cara saya bekerja',
     steps: [
-      { title: 'Kirim contoh', body: 'Ngobrol singkat, lalu Anda kirim spreadsheet yang paling bikin pusing.' },
-      { title: 'Terima spesifikasi tertulis', body: 'Satu sampai dua halaman dan penawaran yang jelas sebelum pekerjaan dimulai.' },
-      { title: 'Lihat prosesnya', body: 'Update video tiap minggu. Semuanya diuji sebelum Anda lihat.' },
+      { title: 'Panggilan gratis 30 menit', body: 'Anda tunjukkan spreadsheet yang paling bikin pusing.' },
+      { title: 'Lingkup tertulis yang pasti', body: 'Satu sampai dua halaman, disepakati sebelum pekerjaan dimulai.' },
+      { title: 'Update tiap minggu', body: 'Video singkat tiap minggu. Semuanya diuji sebelum Anda lihat.' },
       { title: 'Serah terima', body: 'Dua putaran revisi, panduan singkat, dan sistemnya jadi milik Anda.' },
     ],
   },
@@ -69,7 +69,7 @@ export const id: Dict = {
       'Saya Aldy. Saya kuliah ekonomi, pernah menjalankan usaha makanan kecil, dan merencanakan belanja stok dari sheet penjualan Excel saya sendiri. Setelah itu saya membuat dashboard untuk klien luar negeri sebagai analis freelance.',
       'Sekarang saya membangun software bisnis dengan mengarahkan AI coding agent. Saya menulis spesifikasinya, merancang datanya, dan menguji hasilnya. AI yang mengetik kodenya.',
     ],
-    photoAlt: 'Siluet Aldy Alfarisy, sementara sampai fotonya siap',
+    photoAlt: 'Foto Aldy Alfarisy',
   },
   proof: {
     title: 'Yang bisa saya tunjukkan',
@@ -83,6 +83,7 @@ export const id: Dict = {
   contact: {
     h2: 'Kirimkan satu pekerjaan yang paling menyita minggu Anda.',
     sub: 'Saya akan bilang terus terang apakah sistemnya layak dibuat.',
+    privacy: 'Salinan dengan data palsu juga boleh. Saya bersedia menandatangani NDA.',
     email: 'Kirim email',
     whatsapp: 'WhatsApp',
     mailSubject: 'Pekerjaan yang menyita minggu saya',
@@ -111,8 +112,8 @@ export const id: Dict = {
     openDemo: 'Buka demonya',
   },
   notFound: {
-    title: 'Level tidak ditemukan',
+    title: 'Halaman tidak ditemukan',
     body: 'Halaman ini tidak ada.',
-    home: 'Kembali ke level 1',
+    home: 'Kembali ke beranda',
   },
 };

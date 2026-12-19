@@ -1,20 +1,15 @@
-import { PortraitCells } from '@/components/ui/PortraitCells';
 import { mailtoUrl } from '@/content/site';
 import { getDict, type Lang } from '@/lib/i18n';
 
-/** Hero dan tiga kalimat berbagi satu objek: dinding sel yang berubah dari sosok Aldy jadi sheet, lalu jadi aplikasi. */
+/** Hero dengan foto asli, lalu tiga kalimat tempat dinding sel tumbuh dari sheet berantakan jadi aplikasi. */
 export function Story({ lang }: { lang: Lang }) {
   const t = getDict(lang);
-  const [first, second] = t.hero.h1.split(/(?<=\.) /);
   return (
     <div className="story on-blue">
       <section id="hero" data-stop="hero" className="hero" aria-labelledby="hero-title">
         <div className="wrap">
           <div className="hero-copy min-[900px]:max-w-[54%]">
-            <h1 id="hero-title">
-              <span className="w-narrow">{first} </span>
-              <span className="w-wide">{second}</span>
-            </h1>
+            <h1 id="hero-title">{t.hero.h1}</h1>
             <p className="mt-6 max-w-[34rem] min-[900px]:max-w-[min(34rem,44vw)] text-lg leading-snug md:text-[1.35rem]">{t.hero.sub}</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
               <a className="btn" href={mailtoUrl(t.hero.mailSubject)}>{t.hero.ctaPrimary}</a>
@@ -23,14 +18,18 @@ export function Story({ lang }: { lang: Lang }) {
           </div>
         </div>
         <div className="hero-figure" data-figure>
-          {/* Layar kecil: SVG yang sudah ada di HTML, tanpa unduhan. Layar lebar: potret scene yang sama persis dengan frame pertama 3D. */}
-          <PortraitCells title={t.hero.portraitAlt} className="dom-portrait min-[900px]:hidden" />
-          <picture className="hidden min-[900px]:block">
-            {/* GIF 1 piksel: layar kecil tidak mengunduh gambar besar ini */}
-            <source media="(max-width: 899px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="dom-portrait" src="/story/hero.webp" alt={t.hero.portraitAlt} width={1080} height={1080} fetchPriority="high" />
-          </picture>
+          {/* Foto selalu HTML biasa: tajam, dan sama dengan atau tanpa 3D */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="hero-photo"
+            src="/photo/aldy-800.webp"
+            srcSet="/photo/aldy-520.webp 520w, /photo/aldy-800.webp 800w"
+            sizes="(min-width: 900px) 46vw, 280px"
+            alt={t.hero.portraitAlt}
+            width={800}
+            height={850}
+            fetchPriority="high"
+          />
         </div>
       </section>
 

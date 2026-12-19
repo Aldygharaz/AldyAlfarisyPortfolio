@@ -26,10 +26,8 @@ export const rgb = (hex: string): RGB => {
   const n = parseInt(hex.slice(1), 16);
   return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 };
-const tint = (a: RGB, b: RGB, t: number): RGB => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 
 const BLUE = rgb(C.blue);
-const DEEP = rgb(C.blueDeep);
 const PAPER = rgb(C.paper);
 const HEAD = rgb(C.head);
 const LINE = rgb(C.line);
@@ -129,7 +127,9 @@ export interface StateInfo {
   uv: [number, number];
 }
 
-const wallDelay = (k: Cell) => ((k.c + k.r) / (COLS + ROWS)) * 0.9 + k.rnd[7] * 0.1;
+// Sel berangkat sebagai satu gelombang yang rapi. Acaknya kecil saja, supaya tidak terlihat pecah.
+const wallDelay = (k: Cell) => ((k.c + k.r) / (COLS + ROWS)) * 0.95 + k.rnd[7] * 0.05;
+const wave = (k: Cell) => (k.c / COLS) * 0.95 + k.rnd[7] * 0.05;
 
 // --- dasar yang dipakai beberapa keadaan ---
 const screen = (k: Cell): Partial<Look> => ({ tex: 1, line: 0, ink: 0, sx: 1.002, sy: 1.002, u: (k.c + 0.5) / COLS, v: 1 - (k.r + 0.5) / ROWS, delay: wallDelay(k) });
@@ -141,12 +141,13 @@ const sheet = (k: Cell): Partial<Look> => {
     text: k.r === 0 ? (k.c > 0 && k.c <= HEADS.length ? NEAT.length + MESSY.length + k.c - 1 : BLANK) : k.rnd[5] < 0.72 ? k.num : BLANK,
     ink: 0.42,
     depth: 0.12,
-    delay: (k.c / COLS) * 0.85 + k.rnd[7] * 0.15,
+    delay: wave(k),
   };
 };
 
 const messy = (k: Cell, much = 1): Partial<Look> => {
-  const j = (k.rnd[1] < 0.28 ? 1 : 0.12) * much;
+  // sebagian kecil sel miring, sisanya hampir rata: berantakan, tapi masih terbaca sebagai sheet
+  const j = (k.rnd[1] < 0.2 ? 0.6 : 0.1) * much;
   const r = k.rnd;
   return {
     x: k.x + (r[1] - 0.5) * 1.6 * j,
@@ -158,7 +159,7 @@ const messy = (k: Cell, much = 1): Partial<Look> => {
     color: k.bad ? MARK : PAPER,
     text: k.mess,
     ink: 0.8,
-    delay: r[7],
+    delay: wave(k),
   };
 };
 
@@ -178,53 +179,19 @@ type Make = (k: Cell) => Partial<Look>;
 const uvScreen: [number, number] = [1 / COLS, 1 / ROWS];
 
 const DEFS = {
-  me: {
-    uv: uvScreen,
-    make: (k) => ({
-      z: k.h * RELIEF,
-      depth: 8,
-      color: tint(BLUE, [1, 1, 1], k.h ? 0.5 + k.tone * 0.5 : 0),
-      shade: k.shade * 0.85,
-      text: k.h ? k.num : BLANK,
-      ink: 0.26,
-      line: k.h ? 1 : k.near * 0.4,
-      sx: k.h ? 0.97 : 1,
-      sy: k.h ? 0.97 : 1,
-      delay: k.rnd[7],
-    }),
-  },
+  // Hero memakai foto asli. Dinding belum tampak, lalu tumbuh di tempat sheet berantakan.
+  me: { uv: uvScreen, make: (k) => ({ ...messy(k), sx: 0, sy: 0, depth: 0.1, text: BLANK }) },
   messy: { uv: uvScreen, make: (k) => ({ ...messy(k), sx: 0.97, sy: 0.97 }) },
   sheet: { uv: uvScreen, make: sheet },
 
   pos: { tex: 'app', uv: uvScreen, make: screen },
 
-  // ---------- tiga demo utama: "-in" memperagakan masalahnya, lalu sel mendarat jadi layar demo ----------
-  // dua booking berebut satu tempat
-  'sanctuary-in': {
-    tex: 'sanctuary',
-    uv: uvScreen,
-    make: (k) => {
-      const side = k.r < ROWS / 2 ? 1 : -1;
-      return { ...screen(k), x: k.x + side * 4, y: k.y - side * 8.5, z: side > 0 ? 7 : 0, rz: side * 0.05 };
-    },
-  },
+  // ---------- tiga demo utama: "-in" = layar demo utuh yang sedikit miring, lalu mendarat rata ----------
+  'sanctuary-in': { tex: 'sanctuary', uv: uvScreen, make: screen },
   sanctuary: { tex: 'sanctuary', uv: uvScreen, make: screen },
-  // baris jadwal bertukar tempat
-  'hrms-in': {
-    tex: 'hrms',
-    uv: uvScreen,
-    make: (k) => {
-      const band = Math.floor(k.r / 5);
-      return { ...screen(k), x: k.x + (band % 2 ? 1 : -1) * (3 + (band % 3) * 2), z: band % 2 ? 4 : 0 };
-    },
-  },
+  'hrms-in': { tex: 'hrms', uv: uvScreen, make: screen },
   hrms: { tex: 'hrms', uv: uvScreen, make: screen },
-  // internet putus: sebagian sel padam
-  'pos-evo-in': {
-    tex: 'pos-evo',
-    uv: uvScreen,
-    make: (k) => (rand(Math.floor(k.c / 3) + 7, Math.floor(k.r / 2) + 3) < 0.42 ? { ...screen(k), tex: 0, color: DEEP, z: -2.2, line: 0.5 } : screen(k)),
-  },
+  'pos-evo-in': { tex: 'pos-evo', uv: uvScreen, make: screen },
   'pos-evo': { tex: 'pos-evo', uv: uvScreen, make: screen },
 
   // ---------- cara kerja ----------
@@ -232,7 +199,8 @@ const DEFS = {
   sample: {
     uv: uvScreen,
     make: (k) => {
-      const m = messy(k, 1.2);
+      // sheet contoh yang Anda kirim: angka biasa, kata error hanya ada di kalimat pertama
+      const m = { ...messy(k, 0.6), text: k.rnd[5] < 0.55 ? k.num : BLANK, ink: 0.6 };
       if (k.c % 2 || k.r % 2) return { ...m, sx: 0, sy: 0, z: -1 };
       return { ...m, x: (m.x ?? 0) + CELL_W / 2, y: (m.y ?? 0) - 0.5, sx: 1.94, sy: 1.94, depth: 0.7, delay: wallDelay(k) };
     },
@@ -264,29 +232,22 @@ const DEFS = {
     uv: uvScreen,
     make: (k) => {
       const done = k.c / COLS + (k.rnd[1] - 0.5) * 0.35 < 0.55;
-      if (done) return { ...app(k), delay: (k.c / COLS) * 0.8 };
-      const r = k.rnd;
-      return { ...app(k), x: k.x + 3 + r[2] * 5, y: k.y + (r[3] - 0.5) * 8, z: 4 + r[4] * 12, rx: (r[5] - 0.5) * 2, ry: (r[6] - 0.5) * 2, sx: 0.8, sy: 0.8, delay: k.rnd[7] };
+      // bagian yang belum jadi: sel kosong di tempatnya, tidak beterbangan
+      return done ? { ...app(k), delay: wave(k) } : { color: PAPER, text: BLANK, line: 0.5, sx: 0.86, sy: 0.86, delay: wave(k) };
     },
   },
   done: { uv: uvScreen, make: (k) => ({ ...app(k), delay: (k.c / COLS) * 0.8 }) },
 
   // ---------- penutup ----------
-  // sosok yang sama, kali ini biru di atas putih
-  about: {
-    uv: uvScreen,
-    make: (k) =>
-      k.h
-        ? { z: k.h * RELIEF * 1.25, depth: 6, color: tint(DEEP, [0.36, 0.5, 1], k.tone), shade: 0, text: BLANK, line: 1, sx: 0.96, sy: 0.96, delay: k.rnd[7] }
-        : { sx: 0, sy: 0, depth: 0.1, color: BLUE, text: BLANK, delay: k.rnd[7] * 0.5 },
-  },
+  // About memakai foto asli: dinding mengecil di tempatnya, lalu tumbuh lagi jadi baris di kontak
+  about: { uv: uvScreen, make: (k) => ({ ...app(k), sx: 0, sy: 0, depth: 0.1, text: BLANK, delay: wave(k) }) },
   // satu baris panjang yang berakhir di sel email
   strip: {
     uv: uvScreen,
     make: (k) => {
       const c = k.i % STRIP.cols;
       const r = Math.floor(k.i / STRIP.cols);
-      return { x: (c + 0.5) * CELL_W, y: (STRIP.rows - 1) / 2 - r, depth: 0.1, text: k.rnd[5] < 0.6 ? k.num : BLANK, ink: 0.42, delay: k.rnd[7] };
+      return { x: (c + 0.5) * CELL_W, y: (STRIP.rows - 1) / 2 - r, depth: 0.1, text: k.rnd[5] < 0.6 ? k.num : BLANK, ink: 0.42, delay: c / STRIP.cols };
     },
   },
   one: {

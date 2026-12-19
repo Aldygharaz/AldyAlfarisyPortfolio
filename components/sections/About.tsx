@@ -1,4 +1,3 @@
-import { PortraitCells } from '@/components/ui/PortraitCells';
 import { SITE } from '@/content/site';
 import { fill, getDict, type Lang } from '@/lib/i18n';
 
@@ -16,7 +15,8 @@ export function About({ lang }: { lang: Lang }) {
     <section id="about" aria-labelledby="about-title" data-stop="about" className="about bg-paper">
       <div className="about-grid">
         <div className="about-figure">
-          <PortraitCells title={about.photoAlt} className="absolute inset-0 h-full w-full" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="about-photo" src="/photo/aldy-face.webp" alt={about.photoAlt} width={720} height={720} loading="lazy" decoding="async" />
         </div>
         <div className="band" data-text>
           <h2 id="about-title" className="title">{about.title}</h2>

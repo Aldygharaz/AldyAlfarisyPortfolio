@@ -65,7 +65,7 @@ test('every case study gives three steps and the demo, unless the demo is down',
 test('unknown route renders level not found', async ({ page }) => {
   const res = await page.goto('/does-not-exist');
   expect(res?.status()).toBe(404);
-  await expect(page.locator('h1')).toHaveText('Level not found');
+  await expect(page.locator('h1')).toHaveText('Page not found');
 });
 
 test('no horizontal overflow at any width', async ({ page }) => {

@@ -27,16 +27,7 @@ const HIDE = 'header.fixed,.hero-copy,.step-cell{visibility:hidden!important}';
     console.log(file, `${info.width}x${info.height}`, `${Math.round(info.size / 1024)} KB`);
   };
 
-  // sosok di hero: persegi setinggi tempat gambarnya
-  let p = await open3d({ viewport: { width: 2000, height: 956 }, deviceScaleFactor: 1.2 });
-  const clip = await p.evaluate(() => {
-    const r = document.querySelector('[data-figure]').getBoundingClientRect();
-    return { x: r.left + r.width * 0.52 - r.height / 2, y: r.top, width: r.height, height: r.height };
-  });
-  await p.addStyleTag({ content: HIDE });
-  const hero = await p.screenshot({ clip });
-  await save(await sharp(hero).resize(1080, 1080, { fit: 'fill' }).toBuffer(), 'public/story/hero.webp', 80);
-
+  let p;
   for (const [suffix, opts] of [
     ['', { viewport: { width: 1600, height: 1000 } }],
     ['-m', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }],

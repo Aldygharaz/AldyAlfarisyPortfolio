@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { LevelCell } from './LevelCell';
 import { Logo } from './Logo';
 import { MobileMenu } from './MobileMenu';
 import { getDict, otherLang, pathFor, routes, type Lang, type PageKey } from '@/lib/i18n';
@@ -21,7 +20,6 @@ export function Header({ lang, page }: { lang: Lang; page: PageKey }) {
         <Link prefetch={false} href={routes.home(lang)} aria-label={t.nav.home} className="flex h-full items-center">
           <Logo />
         </Link>
-        {page.kind === 'home' && <span className="hidden min-[375px]:block"><LevelCell /></span>}
         <nav aria-label={t.nav.main} className="ml-auto flex h-full items-center">
           <ul className="hidden h-full items-center md:flex">
             {links.map((l) => (

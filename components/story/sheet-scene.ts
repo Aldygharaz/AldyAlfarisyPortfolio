@@ -10,8 +10,6 @@ import {
   NearestFilter,
   NoColorSpace,
   PerspectiveCamera,
-  Plane,
-  Raycaster,
   RGBAFormat,
   Scene,
   ShaderMaterial,
@@ -274,8 +272,8 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
     const k = a.k * Math.pow(b.k / a.k, t);
     const dist = vh / k / (2 * TAN);
     const live = a.pinned && b.pinned ? 0 : b.pinned ? 1 - t : 1;
-    const yaw = mix(a.yaw, b.yaw, t) + tilt.x * 0.07 * live;
-    const pitch = mix(a.pitch, b.pitch, t) - tilt.y * 0.05 * live;
+    const yaw = mix(a.yaw, b.yaw, t) + tilt.x * 0.035 * live;
+    const pitch = mix(a.pitch, b.pitch, t) - tilt.y * 0.025 * live;
     const x = mix(a.x, b.x, t);
     const y = mix(a.y, b.y, t);
     const cy = mix(a.cy - (a.pinned ? sy : 0), b.cy - (b.pinned ? sy : 0), t);
@@ -325,21 +323,13 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
     u.uCardGap.value = Math.min(110, vw * 0.12) * ratio;
   };
 
-  const ray = new Raycaster();
-  const wall = new Plane(new Vector3(0, 0, 1), 0);
-  const hit = new Vector3();
-  const point = () => {
-    ray.setFromCamera(pointer, camera);
-    if (!ray.ray.intersectPlane(wall, hit)) return;
-    hover.tx = hit.x;
-    hover.ty = hit.y;
-  };
 
   const frame = (now: number) => {
     raf = 0;
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
-    s += (target - s) * (1 - Math.exp(-dt * 7));
+    // mengikuti gulir dengan lembut, supaya gerak dinding tidak terasa menyentak
+    s += (target - s) * (1 - Math.exp(-dt * 3.5));
     if (Math.abs(target - s) < 0.0004) s = target;
     if (ready && pulse < 1) pulse = Math.min(1, pulse + dt / 1.5);
     hover.on += (hover.want - hover.on) * (1 - Math.exp(-dt * 6));
@@ -374,7 +364,6 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
   // ---------- masukan ----------
   const onScroll = () => {
     target = progress();
-    if (hover.want) point();
     wake();
   };
   const onMove = (ev: PointerEvent) => {
@@ -384,12 +373,7 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
       tilt.tx = pointer.x;
       tilt.ty = pointer.y;
     }
-    point();
-    hover.want = 1;
-    if (hover.on === 0) {
-      hover.x = hover.tx;
-      hover.y = hover.ty;
-    }
+    // sel tidak lagi menonjol di bawah kursor: hanya dinding yang sedikit miring
     wake();
   };
   const onLeave = () => {

@@ -86,7 +86,12 @@ test('without 3D all content and pictures stay', async ({ page }) => {
   await page.goto('/?no3d');
   await page.waitForTimeout(1500);
   await expect(page.locator('html')).not.toHaveClass(/want-3d|has-3d/);
-  await expect(page.locator('.dom-portrait:visible')).toHaveCount(1);
+  // foto asli di hero dan About, sama dengan atau tanpa 3D
+  for (const img of await page.locator('.hero-photo, .about-photo').all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect(img).toBeVisible();
+    await expect.poll(() => img.evaluate((n: HTMLImageElement) => n.naturalWidth)).toBeGreaterThan(0);
+  }
   await expect(page.locator('.step-still img')).toHaveCount(3);
   for (const img of await page.locator('.step-still img').all()) {
     await img.scrollIntoViewIfNeeded();

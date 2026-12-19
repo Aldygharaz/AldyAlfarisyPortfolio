@@ -1,6 +1,6 @@
 # LVL1000AI Web
 
-Situs portofolio LVL1000AI · Applied AI (Aldy Alfarisy). Rencana lengkap: `docs/PLAN.md`. Kerjakan **satu fase, satu laporan**.
+Situs portofolio LVL1000AI (Aldy Alfarisy). Tidak lagi memakai label "Applied AI": demo belum punya AI. Rencana lengkap: `docs/PLAN.md`. Kerjakan **satu fase, satu laporan**.
 
 ## Aturan yang tidak boleh dilanggar (PLAN 2)
 1. Tanpa harga di mana pun.
@@ -43,7 +43,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - Scene berhenti menggambar kalau tidak ada gulir atau kursor.
 - `want-3d` dipasang skrip di `app/layout.tsx` sebelum paint, `has-3d` setelah frame pertama. Tanpa `want-3d`, gambar diam di `public/story/` yang tampil. `?3d` memaksa 3D, `?no3d` mematikannya.
 - Mengubah scene, sosok, atau judul: build, `node scripts/stills.cjs` (memotret ulang `public/story` dan `public/og`), lalu build lagi.
-- Sosok Aldy: `content/portrait-cells.json`, dibuat `scripts/portrait-cells.mjs`. Sekarang baru garis luar (siluet). Untuk foto asli pakai `--photo`.
+- Foto Aldy: `node scripts/photo.mjs` (dari `photo/`, tidak di-commit) menulis `public/photo/*.webp`. `content/portrait-cells.json` tinggal dipakai untuk ukuran grid sel (48 x 40). Kotak level di header sudah dihapus.
 - Root layout tunggal (`<html lang="en">`); `/id` menyetel `lang="id"` lewat skrip kecil di `app/id/layout.tsx`, dan `Shell` memberi atribut `lang` per halaman.
 - Font: Archivo variabel (lebar dan tebal) lewat `next/font/local`.
 - Proof "[N] automated checks" diisi lewat `SITE.automatedChecks` setelah Fase 5. Selama `null`, barisnya tidak tampil.

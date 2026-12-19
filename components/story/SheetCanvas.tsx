@@ -24,11 +24,18 @@ export function SheetCanvas() {
         })
         .catch(() => root.classList.remove('want-3d', 'has-3d'));
     };
-    if (document.readyState === 'complete') start();
-    else window.addEventListener('load', start, { once: true });
+    // foto hero digambar dulu, baru 3D disiapkan: menyiapkan scene adalah tugas panjang yang menunda gambar pertama
+    const photo = document.querySelector<HTMLImageElement>('.hero-photo');
+    const later = () => {
+      const go = () => requestAnimationFrame(() => requestAnimationFrame(() => !gone && start()));
+      if (photo) photo.decode().then(go, go);
+      else go();
+    };
+    if (document.readyState === 'complete') later();
+    else window.addEventListener('load', later, { once: true });
     return () => {
       gone = true;
-      window.removeEventListener('load', start);
+      window.removeEventListener('load', later);
       dispose?.();
       root.classList.remove('has-3d');
     };
