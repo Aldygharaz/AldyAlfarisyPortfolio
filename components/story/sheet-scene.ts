@@ -22,7 +22,7 @@ import {
 import { getDemo } from '@/content/demos';
 import { C } from '@/lib/tokens';
 import { fragmentShader, vertexShader } from './shaders';
-import { FOLDER } from './folder';
+import { FOLDER, FOLDER_DEMOS } from './folder';
 import { buildStates, CELL_W, clamp01, INDEX, INFO, LABELS, mix, N, rgb, ROW_COUNT, ROWS, STATE_IDS, WALL_W, type TexId } from './states';
 import { buildMoves, LANDED, placeView, STOPS, type Frame, type Move, type View } from './timeline';
 
@@ -150,7 +150,8 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
   const load = async (id: TexId | undefined) => {
     if (!id || asked.has(id)) return;
     asked.add(id);
-    const url = id === 'app' ? getDemo('pos-evo')![small ? 'poster800' : 'poster'] : screens.get(id)!.dataset[small ? 'small' : 'large']!;
+    const url =
+      id === 'app' ? getDemo('pos-evo')![small ? 'poster800' : 'poster'] : id === 'folder' ? FOLDER_DEMOS : screens.get(id)!.dataset[small ? 'small' : 'large']!;
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`${url} ${res.status}`);

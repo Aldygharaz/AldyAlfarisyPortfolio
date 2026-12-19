@@ -44,7 +44,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - 3D baru disiapkan setelah font siap dan LCP tercatat (`SheetCanvas.tsx`), supaya elemen LCP tetap H1.
 - `want-3d` dipasang skrip di `app/layout.tsx` sebelum paint, `has-3d` setelah frame pertama. Tanpa `want-3d`, gambar diam di `public/story/` yang tampil. `?3d` memaksa 3D, `?no3d` mematikannya.
 - Mengubah scene, sosok, atau judul: build, `node scripts/stills.cjs` (memotret ulang `public/story` dan `public/og`), lalu build lagi.
-- Foto Aldy: `node scripts/photo.mjs` (dari `photo/`, tidak di-commit) menulis `public/photo/*.webp`, hanya dipakai di About. Hero memakai folder dari sel (`components/story/folder.ts`). `content/portrait-cells.json` tinggal dipakai untuk ukuran grid sel (48 x 40). Kotak level di header sudah dihapus.
+- Foto Aldy: `node scripts/photo.mjs` (dari `photo/`, tidak di-commit) menulis `public/photo/*.webp`, hanya dipakai di About. Hero memakai folder dari sel (`components/story/folder.ts`) berisi tangkapan layar demo dari `public/story/folder-demos.webp` (`node scripts/folder-demos.mjs` setelah poster demo berubah). Gambarnya baru dimuat setelah `load`, supaya LCP tetap H1. `content/portrait-cells.json` tinggal dipakai untuk ukuran grid sel (48 x 40). Kotak level di header sudah dihapus.
 - Root layout tunggal (`<html lang="en">`); `/id` menyetel `lang="id"` lewat skrip kecil di `app/id/layout.tsx`, dan `Shell` memberi atribut `lang` per halaman.
 - Font: Archivo variabel (lebar dan tebal) lewat `next/font/local`.
 - Proof "[N] automated checks" diisi lewat `SITE.automatedChecks` setelah Fase 5. Selama `null`, barisnya tidak tampil.

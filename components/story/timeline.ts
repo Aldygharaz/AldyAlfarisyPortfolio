@@ -108,8 +108,8 @@ export function buildMoves(keys: string[], views: View[], strip: View, vh: numbe
     const flip = s.flip ?? 0;
     const arc = s.arc ?? 0;
     if (keys[i] === 'line-1') {
-      // sosok bertahan sampai teks hero lewat dari layar
-      moves.push({ a, b: s.state, from: base + 0.6, to: base + 0.97, flip, arc, va, vb });
+      // folder meledak begitu pengunjung mulai menggulir, dan sheet sudah utuh sebelum kalimat pertama terbaca
+      moves.push({ a, b: s.state, from: base + 0.02, to: base + 0.6, flip, arc, va, vb });
     } else if (keys[i] === 'contact') {
       moves.push({ a, b: 'strip', from: base + 0.2, to: base + 0.74, flip, arc, va, vb: strip });
       moves.push({ a: 'strip', b: 'one', from: base + 0.84, to: base + 0.99, flip: 0, arc: 0, va: strip, vb: strip });

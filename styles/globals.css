@@ -258,10 +258,10 @@
 /* folder SVG mengisi tempat yang sama dengan folder 3D; setelah 3D tampil, kanvas yang menggambarnya */
 .hero-folder {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 7%;
+  /* 86% kotaknya, sama dengan ukuran folder 3D di sheet-scene.ts */
+  inset: 7%;
+  width: 86%;
+  height: 86%;
   transition: opacity 400ms linear;
 }
 .has-3d .hero-folder {

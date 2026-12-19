@@ -1,6 +1,6 @@
 import grid from '@/content/portrait-cells.json';
 import { C } from '@/lib/tokens';
-import { FOLDER, folderPart } from './folder';
+import { FOLDER, folderPart, folderScreen, SCREEN_H, SCREEN_W, SCREENS } from './folder';
 
 /*
  * Isi tiap keadaan dinding. Satu sel = 5 baris data (lihat shaders.ts):
@@ -121,8 +121,8 @@ interface Look {
   delay: number;
 }
 
-/** 'app' = dashboard POS di kalimat ketiga. Sisanya momen penting tiap demo utama. */
-export type TexId = 'app' | 'sanctuary' | 'hrms' | 'pos-evo';
+/** 'app' = dashboard POS di kalimat ketiga, 'folder' = tiga tangkapan layar demo di dalam folder hero. Sisanya momen penting tiap demo utama. */
+export type TexId = 'app' | 'folder' | 'sanctuary' | 'hrms' | 'pos-evo';
 export interface StateInfo {
   tex?: TexId;
   /** ukuran satu sel di gambar */
@@ -185,12 +185,15 @@ const uvScreen: [number, number] = [1 / COLS, 1 / ROWS];
 
 const DEFS = {
   // Hero: satu folder spreadsheet. Sel di luar bentuknya menunggu di dalam folder, jadi semua sel keluar dari sana.
+  // gambarnya public/story/folder-demos.webp: tiga tangkapan layar berjajar, dibuat scripts/folder-demos.mjs
   folder: {
-    uv: uvScreen,
+    tex: 'folder',
+    uv: [1 / (SCREENS.length * SCREEN_W), 1 / SCREEN_H],
     make: (k) => {
       const part = folderPart(k.c, k.r);
       if (!part) return { x: FOLDER_MID.x, y: FOLDER_MID.y, z: -1, sx: 0, sy: 0, depth: 0.1, color: BLUE, text: BLANK, delay: burst(k) };
-      if (part === 'paper') return { z: -1.2, depth: 0.3, color: PAPER, text: BLANK, line: 1, delay: burst(k) };
+      const shot = part === 'screen' && folderScreen(k.c, k.r);
+      if (shot) return { z: -0.8, depth: 0.3, tex: 1, line: 0, ink: 0, text: BLANK, sx: 1.002, sy: 1.002, u: (shot.i + shot.u) / SCREENS.length, v: 1 - shot.v, delay: burst(k) };
       const tone = part === 'lip' ? 0.35 : part === 'tab' ? -0.3 : 0;
       const color: RGB = tone >= 0 ? [mix(BLUE[0], 1, tone), mix(BLUE[1], 1, tone), mix(BLUE[2], 1, tone)] : [BLUE[0] * 0.7, BLUE[1] * 0.7, BLUE[2] * 0.78];
       // dinding belakang sedikit ke belakang, supaya folder terlihat punya isi
