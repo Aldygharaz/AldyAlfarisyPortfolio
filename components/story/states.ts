@@ -193,12 +193,37 @@ const DEFS = {
       const part = folderPart(k.c, k.r);
       if (!part) return { x: FOLDER_MID.x, y: FOLDER_MID.y, z: -1, sx: 0, sy: 0, depth: 0.1, color: BLUE, text: BLANK, delay: burst(k) };
       const shot = part === 'screen' && folderScreen(k.c, k.r);
-      if (shot) return { z: -0.8, depth: 0.3, tex: 1, line: 0, ink: 0, text: BLANK, sx: 1.002, sy: 1.002, u: (shot.i + shot.u) / SCREENS.length, v: 1 - shot.v, delay: burst(k) };
-      const tone = part === 'lip' ? 0.35 : part === 'tab' ? -0.3 : 0;
-      const color: RGB = tone >= 0 ? [mix(BLUE[0], 1, tone), mix(BLUE[1], 1, tone), mix(BLUE[2], 1, tone)] : [BLUE[0] * 0.7, BLUE[1] * 0.7, BLUE[2] * 0.78];
+      if (shot) {
+        // satu bidang utuh yang dimiringkan di sekitar pusatnya, bukan tiap sel sendiri
+        const s = SCREENS[shot.i];
+        const cx = (s.c + (SCREEN_W - 1) / 2 - (COLS - 1) / 2) * CELL_W;
+        const cy = (ROWS - 1) / 2 - (s.r + (SCREEN_H - 1) / 2);
+        const dx = k.x - cx;
+        const dy = k.y - cy;
+        const cos = Math.cos(s.a);
+        const sin = Math.sin(s.a);
+        return {
+          x: cx + dx * cos - dy * sin,
+          y: cy + dx * sin + dy * cos,
+          rz: s.a,
+          z: s.z,
+          depth: 0.3,
+          tex: 1,
+          line: 0,
+          ink: 0,
+          text: BLANK,
+          sx: 1.002,
+          sy: 1.002,
+          u: (shot.i + shot.u) / SCREENS.length,
+          v: 1 - shot.v,
+          delay: burst(k),
+        };
+      }
+      const tone = part === 'lip' ? 0.6 : part === 'body' ? 0.1 : part === 'edge' ? -0.2 : -0.3;
+      const color: RGB = tone >= 0 ? [mix(BLUE[0], 1, tone), mix(BLUE[1], 1, tone), mix(BLUE[2], 1, tone)] : [BLUE[0] * (1 + tone), BLUE[1] * (1 + tone), BLUE[2] * (1 + tone * 0.75)];
       // dinding belakang sedikit ke belakang, supaya folder terlihat punya isi
       if (part === 'tab') return { z: -1.6, depth: 0.8, color, text: BLANK, line: 0.4, sx: 1.002, sy: 1.002, delay: burst(k) };
-      return { z: 0, depth: 2.4, color, text: BLANK, line: 0.55, sx: 1.002, sy: 1.002, delay: burst(k) };
+      return { z: 0, depth: 2.4, color, text: BLANK, line: part === 'lip' ? 0.5 : 0.3, sx: 1.002, sy: 1.002, delay: burst(k) };
     },
   },
   messy: { uv: uvScreen, make: (k) => ({ ...messy(k), sx: 0.97, sy: 0.97 }) },

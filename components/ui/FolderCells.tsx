@@ -5,17 +5,20 @@ import { FOLDER, FOLDER_DEMOS, folderPart, SCREEN_H, SCREEN_W, SCREENS, type Fol
 // Tiga tangkapan layar demo diambil dari satu gambar gabungan (public/story/folder-demos.webp).
 const CW = 4;
 const CH = 3;
-const parts = ['tab', 'body', 'lip'] as const;
-const paths = Object.fromEntries(parts.map((p) => [p, ''])) as Record<(typeof parts)[number], string>;
+const parts = ['tab', 'body', 'lip', 'edge'] as const;
+type Drawn = (typeof parts)[number];
+const paths = Object.fromEntries(parts.map((p) => [p, ''])) as Record<Drawn, string>;
 for (let r = FOLDER.r0; r <= FOLDER.r1; r++)
   for (let c = FOLDER.c0; c <= FOLDER.c1; c++) {
     const p = folderPart(c, r) as FolderPart | null;
-    if (p && p !== 'screen') paths[p] += `M${(c - FOLDER.c0) * CW} ${(r - FOLDER.r0) * CH}h3.7v2.7h-3.7z`;
+    if (p && p !== 'screen') paths[p] += `M${(c - FOLDER.c0) * CW} ${(r - FOLDER.r0) * CH}h3.82v2.82h-3.82z`;
   }
-const FILL = {
-  tab: 'color-mix(in srgb, var(--cell) 70%, var(--ink))',
-  body: 'var(--cell)',
-  lip: 'color-mix(in srgb, var(--cell) 65%, #fff)',
+// warna sama dengan nada di states.ts: bibir 60% putih, badan 10% putih, tepi 20% gelap, dinding belakang 30% gelap
+const FILL: Record<Drawn, string> = {
+  tab: 'color-mix(in srgb, var(--cell) 70%, #000)',
+  body: 'color-mix(in srgb, var(--cell) 90%, #fff)',
+  lip: 'color-mix(in srgb, var(--cell) 40%, #fff)',
+  edge: 'color-mix(in srgb, var(--cell) 80%, #000)',
 };
 const W = (FOLDER.c1 - FOLDER.c0 + 1) * CW;
 const H = (FOLDER.r1 - FOLDER.r0 + 1) * CH;
@@ -32,8 +35,10 @@ export function FolderCells({ className }: { className?: string }) {
         const y = (s.r - FOLDER.r0) * CH;
         const w = SCREEN_W * CW - 0.3;
         const h = SCREEN_H * CH - 0.3;
+        // di SVG sumbu y ke bawah, jadi arah miringnya dibalik
+        const deg = (-s.a * 180) / Math.PI;
         return (
-          <g key={s.slug}>
+          <g key={s.slug} transform={`rotate(${deg.toFixed(2)} ${x + w / 2} ${y + h / 2})`}>
             <rect x={x} y={y} width={w} height={h} fill="#fff" />
             <svg x={x} y={y} width={w} height={h} viewBox={`${i * TILE_W} 0 ${TILE_W} ${TILE_H}`} preserveAspectRatio="xMidYMin slice">
               <FolderShot href={FOLDER_DEMOS} width={TILE_W * SCREENS.length} height={TILE_H} />
@@ -44,6 +49,7 @@ export function FolderCells({ className }: { className?: string }) {
       })}
       <path d={paths.body} fill={FILL.body} />
       <path d={paths.lip} fill={FILL.lip} />
+      <path d={paths.edge} fill={FILL.edge} />
     </svg>
   );
 }

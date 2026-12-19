@@ -7,7 +7,7 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3
 ## Ide
 Satu sheet berubah jadi satu sistem. Objeknya satu: dinding 1.920 sel. Orangnya selalu foto asli, tidak pernah sel, dan hanya di About.
 
-1. **Hero.** Kalimat polos di tengah, di bawahnya satu folder dari sel. Dari dalamnya menyembul tangkapan layar tiga demo utama (Sanctuary, HRMS, POS EVO). Begitu mulai digulir, folder meledak jadi sheet berantakan: satu-satunya gerak besar di halaman. Tanpa 3D, folder yang sama tampil sebagai SVG (`components/ui/FolderCells.tsx`, bentuknya dari `components/story/folder.ts`).
+1. **Hero.** Kalimat polos di tengah, di bawahnya satu folder dari sel. Dari dalamnya menyembul tangkapan layar tiga demo utama (Sanctuary, HRMS, POS EVO), sedikit dikipas dan berlapis. Sisi depan punya lekuk di tengah, bibir terang, dan tepi bawah gelap supaya terlihat tebal. Begitu mulai digulir, folder meledak jadi sheet berantakan: satu-satunya gerak besar di halaman. Tanpa 3D, folder yang sama tampil sebagai SVG (`components/ui/FolderCells.tsx`, bentuknya dari `components/story/folder.ts`).
 2. **Tiga kalimat.** Sheet berantakan, sheet rapi, lalu sel berganti jadi layar Sokara POS EVO dalam satu gelombang.
 3. **Demo.** Tiga demo utama, satu per layar. Layar demo datang sebagai satu bidang utuh yang sedikit miring, lalu mendarat rata tepat di tempat tangkapan layar dan berganti jadi gambar HTML biasa. Sesudah itu diam. Empat demo lain berupa tabel tanpa 3D.
 4. **Cara kerja.** Contoh sheet, lembar spesifikasi, aplikasi yang sedang disusun, aplikasi jadi.
