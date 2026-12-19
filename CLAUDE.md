@@ -32,7 +32,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 ## Desain (antislop)
 - Arah visual: `DESIGN.md`. Baca dulu sebelum mengubah UI, teks, atau scene. `DESIGN.md` mengalahkan PLAN 4 dan 6 (orbit, kota, dan tema gelap sudah tidak dipakai).
 - Filter: skill di `.claude/skills/antislop*` (dari github.com/miqdadbadjuber/anti-slop, v4.1.0, MIT). Audit disimpan di `anti-slop/`.
-- Tidak ada: gradasi, glow, blur, bayangan, sudut membulat, monospace, label kapital di atas judul, panah di tombol.
+- Tidak ada: gradasi, glow, blur, bayangan, sudut membulat (kecuali navbar kapsul, keputusan Bos 19 Des 2026), monospace, label kapital di atas judul, panah di tombol.
 
 ## Catatan teknis
 - Satu sumber: teks di `content/en.ts` dan `content/id.ts`, demo di `content/demos.ts`, fakta di `content/site.ts`, token warna di `styles/tokens.css`, rute EN/ID di `lib/i18n.ts`.
@@ -41,9 +41,10 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - Menambah keadaan: tambah entri di `DEFS` (`states.ts`). Teks tidak boleh berbagi tempat dengan sel; jalankan `npx playwright test contrast`.
 - Demo utama: dinding mendarat di `[data-screen]` (`components/ui/Moment.tsx`), lalu scene memasang `data-landed` dan gambar HTML-nya tampil. Tanpa 3D, gambar, sorotan, dan kalimatnya langsung ada.
 - Scene berhenti menggambar kalau tidak ada gulir atau kursor.
+- 3D baru disiapkan setelah font siap dan LCP tercatat (`SheetCanvas.tsx`), supaya elemen LCP tetap H1.
 - `want-3d` dipasang skrip di `app/layout.tsx` sebelum paint, `has-3d` setelah frame pertama. Tanpa `want-3d`, gambar diam di `public/story/` yang tampil. `?3d` memaksa 3D, `?no3d` mematikannya.
 - Mengubah scene, sosok, atau judul: build, `node scripts/stills.cjs` (memotret ulang `public/story` dan `public/og`), lalu build lagi.
-- Foto Aldy: `node scripts/photo.mjs` (dari `photo/`, tidak di-commit) menulis `public/photo/*.webp`. `content/portrait-cells.json` tinggal dipakai untuk ukuran grid sel (48 x 40). Kotak level di header sudah dihapus.
+- Foto Aldy: `node scripts/photo.mjs` (dari `photo/`, tidak di-commit) menulis `public/photo/*.webp`, hanya dipakai di About. Hero memakai folder dari sel (`components/story/folder.ts`). `content/portrait-cells.json` tinggal dipakai untuk ukuran grid sel (48 x 40). Kotak level di header sudah dihapus.
 - Root layout tunggal (`<html lang="en">`); `/id` menyetel `lang="id"` lewat skrip kecil di `app/id/layout.tsx`, dan `Shell` memberi atribut `lang` per halaman.
 - Font: Archivo variabel (lebar dan tebal) lewat `next/font/local`.
 - Proof "[N] automated checks" diisi lewat `SITE.automatedChecks` setelah Fase 5. Selama `null`, barisnya tidak tampil.

@@ -41,10 +41,10 @@ test('language switch keeps the same case study', async ({ page }) => {
   await expect(page).toHaveURL(/\/work\/hrms$/);
 });
 
-test('primary CTA opens email with a subject', async ({ page }) => {
+test('primary CTA opens WhatsApp with a message', async ({ page }) => {
   await page.goto('/');
-  const href = await page.getByRole('link', { name: 'Send me your spreadsheet' }).first().getAttribute('href');
-  expect(href).toMatch(/^mailto:aldyalfarisy24@gmail\.com\?subject=/);
+  const href = await page.getByRole('link', { name: 'Chat on WhatsApp' }).first().getAttribute('href');
+  expect(href).toMatch(/^https:\/\/wa\.me\/6281410538887\?text=/);
 });
 
 test('every case study gives three steps and the demo, unless the demo is down', async ({ page }) => {

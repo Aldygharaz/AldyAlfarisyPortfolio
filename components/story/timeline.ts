@@ -49,10 +49,11 @@ interface Stop {
 }
 
 // Kuncinya sama dengan atribut data-stop di DOM. Urutan mengikuti DOM, bukan objek ini.
-// Lengkungan dibatasi 1,5 dan tidak ada sel yang berbalik: dua pembaca baru mengira garis-garis sel yang berbalik itu rusak.
+// Selain ledakan folder, lengkungan dibatasi 1,5 dan tidak ada sel yang berbalik: dua pembaca baru mengira garis-garis sel yang berbalik itu rusak.
 export const STOPS: Record<string, Stop> = {
-  hero: { state: 'me' },
-  'line-1': { state: 'messy' },
+  hero: { state: 'folder' },
+  // satu-satunya gerak besar: folder meledak jadi sheet berantakan
+  'line-1': { state: 'messy', arc: 4 },
   'line-2': { state: 'sheet' },
   'line-3': { state: 'pos', arc: 1.5 },
   // tiga demo mendarat di [data-screen], jadi tidak punya Place

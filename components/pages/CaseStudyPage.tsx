@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { Shell } from '@/components/Shell';
 import { Moment } from '@/components/ui/Moment';
 import { DEMOS, getDemo } from '@/content/demos';
-import { mailtoUrl, SITE } from '@/content/site';
+import { SITE, whatsappUrl } from '@/content/site';
 import { fill, getDict, routes, type Lang } from '@/lib/i18n';
 import { demoJsonLd, jsonLdScript } from '@/lib/seo';
 
@@ -34,7 +34,7 @@ export function CaseStudyPage({ lang, slug }: { lang: Lang; slug: string }) {
       />
       <article>
         {/* Bidang biru berhenti di tengah tangkapan layar: demonya melangkah keluar dari kepala halaman. */}
-        <header className="on-blue pb-[24vw] pt-[calc(var(--header-h)+1.25rem)] md:pb-[22rem] md:pt-[calc(var(--header-h)+2.5rem)]">
+        <header className="on-sky pb-[24vw] pt-[calc(var(--header-h)+1.25rem)] md:pb-[22rem] md:pt-[calc(var(--header-h)+2.5rem)]">
           <div className="wrap">
             <Link prefetch={false} href={routes.section(lang, 'work')} className="link inline-flex min-h-11 items-center font-semibold">{c.back}</Link>
             <h1 className="w-wide mt-4 max-w-[20ch] text-[clamp(2.2rem,5.6vw,5.25rem)] leading-none">{d.moment?.title[lang] ?? d.headline[lang]}</h1>
@@ -110,11 +110,11 @@ export function CaseStudyPage({ lang, slug }: { lang: Lang; slug: string }) {
           </div>
         </section>
 
-        <section aria-labelledby="cs-cta" className="on-blue py-16 md:py-28">
+        <section aria-labelledby="cs-cta" className="on-sky py-16 md:py-28">
           <div className="wrap">
             <h2 id="cs-cta" className="title max-w-[18ch]">{c.cta}</h2>
             <p className="mt-4 text-xl">{c.ctaBody}</p>
-            <a className="btn mt-8" href={mailtoUrl(`${d.name}: ${t.hero.mailSubject}`)}>{t.hero.ctaPrimary}</a>
+            <a className="btn mt-8" href={whatsappUrl(`${t.hero.whatsappText} (${d.name})`)} target="_blank" rel="noopener">{t.hero.ctaPrimary}</a>
           </div>
         </section>
         <nav aria-label={c.next} className="bg-paper">

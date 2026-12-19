@@ -22,6 +22,7 @@ import {
 import { getDemo } from '@/content/demos';
 import { C } from '@/lib/tokens';
 import { fragmentShader, vertexShader } from './shaders';
+import { FOLDER } from './folder';
 import { buildStates, CELL_W, clamp01, INDEX, INFO, LABELS, mix, N, rgb, ROW_COUNT, ROWS, STATE_IDS, WALL_W, type TexId } from './states';
 import { buildMoves, LANDED, placeView, STOPS, type Frame, type Move, type View } from './timeline';
 
@@ -230,9 +231,18 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
 
     const fig = figure.getBoundingClientRect();
     const fy = fig.top + sy - top;
-    const hero: View = { k: Math.min(fig.height / 40.5, fig.width / 34), cx: fig.left + fig.width * (wide ? 0.52 : 0.5), cy: 0, yaw: -0.24, pitch: 0.04, x: 0, y: 0 };
-    // sosok berdiri di tepi bawah tempatnya, tanpa celah
-    hero.cy = fy + fig.height - (ROWS / 2 - 1.2) * hero.k;
+    // folder di tengah tempatnya, sedikit miring supaya tebalnya terlihat
+    const fw = (FOLDER.c1 - FOLDER.c0 + 1) * CELL_W;
+    const fh = FOLDER.r1 - FOLDER.r0 + 1;
+    const hero: View = {
+      k: Math.min((fig.width * 0.86) / fw, (fig.height * 0.86) / fh),
+      cx: fig.left + fig.width / 2,
+      cy: fy + fig.height / 2,
+      yaw: wide ? -0.16 : -0.1,
+      pitch: 0.1,
+      x: 0,
+      y: (ROWS - 1) / 2 - (FOLDER.r0 + FOLDER.r1) / 2,
+    };
     const m = mail.getBoundingClientRect();
     const strip: View = { k: m.height / 12, cx: m.left, cy: m.top + sy + m.height / 2, yaw: 0, pitch: 0, x: 0, y: 0, pinned: true };
     const onScreen = (el: HTMLElement): View => {

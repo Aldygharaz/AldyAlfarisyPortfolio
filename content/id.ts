@@ -24,10 +24,9 @@ export const id: Dict = {
   hero: {
     h1: 'Spreadsheet Anda saya ubah jadi aplikasi sederhana yang benar-benar dipakai tim.',
     sub: 'Saya Aldy Alfarisy. Saya bekerja jarak jauh dari Indonesia, dalam bahasa Indonesia atau Inggris, untuk usaha kecil yang sudah kewalahan dengan spreadsheet-nya.',
-    ctaPrimary: 'Kirim spreadsheet Anda',
+    ctaPrimary: 'Chat di WhatsApp',
     ctaSecondary: 'Coba demonya',
-    mailSubject: 'Spreadsheet saya',
-    portraitAlt: 'Aldy Alfarisy berjas gelap, mengulurkan tangan',
+    whatsappText: 'Halo Aldy, saya mau ngobrol soal spreadsheet saya.',
   },
   levelUp: {
     title: 'Dari sheet ke sistem',
@@ -66,10 +65,12 @@ export const id: Dict = {
   about: {
     title: 'Halo, saya Aldy',
     paragraphs: [
-      'Saya Aldy. Saya kuliah ekonomi, pernah menjalankan usaha makanan kecil, dan merencanakan belanja stok dari sheet penjualan Excel saya sendiri. Setelah itu saya membuat dashboard untuk klien luar negeri sebagai analis freelance.',
-      'Sekarang saya membangun software bisnis dengan mengarahkan AI coding agent. Saya menulis spesifikasinya, merancang datanya, dan menguji hasilnya. AI yang mengetik kodenya.',
+      'Saya kuliah ekonomi dan pernah menjalankan usaha makanan kecil, dengan rencana belanja stok dari sheet Excel saya sendiri. Setelah itu saya membuat dashboard untuk klien luar negeri sebagai analis freelance. Saya tahu rasanya kalau seluruh usaha hidup di satu file.',
+      'Sekarang saya menulis spesifikasi, merancang data, dan menguji setiap layar. AI coding agent yang mengetik kodenya, lalu saya periksa dan perbaiki sebelum Anda lihat.',
     ],
-    photoAlt: 'Foto Aldy Alfarisy',
+    factsTitle: 'Cara kerja sama',
+    facts: ['Berbasis di Indonesia', 'Bahasa Indonesia atau Inggris', 'Ngobrol lewat WhatsApp'],
+    photoAlt: 'Aldy Alfarisy berjas gelap, mengulurkan tangan',
   },
   proof: {
     title: 'Yang bisa saya tunjukkan',
@@ -84,8 +85,8 @@ export const id: Dict = {
     h2: 'Kirimkan satu pekerjaan yang paling menyita minggu Anda.',
     sub: 'Saya akan bilang terus terang apakah sistemnya layak dibuat.',
     privacy: 'Salinan dengan data palsu juga boleh. Saya bersedia menandatangani NDA.',
-    email: 'Kirim email',
-    whatsapp: 'WhatsApp',
+    email: 'Atau kirim email',
+    whatsapp: 'Chat di WhatsApp',
     mailSubject: 'Pekerjaan yang menyita minggu saya',
     whatsappText: 'Halo Aldy, ini pekerjaan yang paling menyita minggu saya:',
   },

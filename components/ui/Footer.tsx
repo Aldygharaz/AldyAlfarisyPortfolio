@@ -19,7 +19,7 @@ export function Footer({ lang, page }: { lang: Lang; page: PageKey }) {
         <div className="max-w-2xl">
           <Logo />
           <p className="mt-4">{t.footer.rights}</p>
-          <p className="mt-1 text-on-blue">
+          <p className="mt-1 text-on-ink">
             {t.footer.tools}: {STACK.map((s) => s.name).join(', ')}.
           </p>
         </div>

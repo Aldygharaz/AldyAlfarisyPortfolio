@@ -22,10 +22,9 @@ export const en = {
   hero: {
     h1: 'I turn your spreadsheets into simple apps your team actually uses.',
     sub: "I'm Aldy Alfarisy. I work remotely from Indonesia, in English, with small businesses that have outgrown their spreadsheets.",
-    ctaPrimary: 'Send me your spreadsheet',
+    ctaPrimary: 'Chat on WhatsApp',
     ctaSecondary: 'Try the demos',
-    mailSubject: 'My spreadsheet',
-    portraitAlt: 'Aldy Alfarisy in a dark suit, holding out his hand',
+    whatsappText: "Hi Aldy, I'd like to talk about my spreadsheet.",
   },
   levelUp: {
     title: 'From sheet to system',
@@ -64,10 +63,12 @@ export const en = {
   about: {
     title: "Hi, I'm Aldy",
     paragraphs: [
-      "I'm Aldy. I studied economics, ran a small food business, and planned what to buy from my own Excel sales sheet. Later I built dashboards for overseas clients as a freelance analyst.",
-      'Now I build business software by directing AI coding agents. I write the spec, design the data and test the result. The AI types the code.',
+      "I studied economics and ran a small food business, planning every stock order from my own Excel sheet. Later I built dashboards for overseas clients as a freelance analyst. I know what it's like when the whole business lives in one file.",
+      'Today I write the spec, design the data and test every screen. AI coding agents type the code, and I review and fix it before you see it.',
     ],
-    photoAlt: 'Portrait of Aldy Alfarisy',
+    factsTitle: 'Working with me',
+    facts: ['Based in Indonesia', 'Works in English', 'Talk on WhatsApp'],
+    photoAlt: 'Aldy Alfarisy in a dark suit, holding out his hand',
   },
   proof: {
     title: 'What I can show you',
@@ -83,8 +84,8 @@ export const en = {
     h2: 'Send me the one task that eats most of your week.',
     sub: "I'll tell you honestly whether a system is worth it.",
     privacy: 'A copy with fake data is fine. Happy to sign an NDA.',
-    email: 'Email me',
-    whatsapp: 'WhatsApp',
+    email: 'Or email me',
+    whatsapp: 'Chat on WhatsApp',
     mailSubject: 'The task that eats my week',
     whatsappText: 'Hi Aldy, here is the task that eats most of my week:',
   },

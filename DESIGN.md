@@ -5,14 +5,14 @@ Design Read: situs portofolio sekaligus penawaran jasa, untuk pemilik usaha keci
 Dial: ENERGY 3 / RHYTHM 3 / MOTION 3
 
 ## Ide
-Satu sheet berubah jadi satu sistem. Objeknya satu: dinding 1.920 sel. Orangnya selalu foto asli, tidak pernah sel.
+Satu sheet berubah jadi satu sistem. Objeknya satu: dinding 1.920 sel. Orangnya selalu foto asli, tidak pernah sel, dan hanya di About.
 
-1. **Hero.** Foto asli Aldy (green screen diganti biru merek) dan satu kalimat polos. Dinding belum tampak.
-2. **Tiga kalimat.** Sheet berantakan, sheet rapi, lalu tiap sel berbalik jadi Sokara POS EVO.
+1. **Hero.** Kalimat polos di tengah, di bawahnya satu folder spreadsheet dari sel. Saat digulir, folder meledak jadi sheet berantakan: satu-satunya gerak besar di halaman. Tanpa 3D, folder yang sama tampil sebagai SVG (`components/ui/FolderCells.tsx`, bentuknya dari `components/story/folder.ts`).
+2. **Tiga kalimat.** Sheet berantakan, sheet rapi, lalu sel berganti jadi layar Sokara POS EVO dalam satu gelombang.
 3. **Demo.** Tiga demo utama, satu per layar. Layar demo datang sebagai satu bidang utuh yang sedikit miring, lalu mendarat rata tepat di tempat tangkapan layar dan berganti jadi gambar HTML biasa. Sesudah itu diam. Empat demo lain berupa tabel tanpa 3D.
 4. **Cara kerja.** Contoh sheet, lembar spesifikasi, aplikasi yang sedang disusun, aplikasi jadi.
-5. **About.** Foto wajah biasa. Dinding mengecil di tempatnya.
-6. **Kontak.** Semua sel menjadi satu baris, lalu masuk ke satu sel: alamat email.
+5. **About.** Foto setengah badan dengan tangan terulur. Saat masuk layar, kisi sel putih di atasnya membuka dalam gelombang (sekali, sekitar 0,9 s), lalu garis sel terpilih muncul. Dinding mengecil di tempatnya.
+6. **Kontak.** Semua sel menjadi satu baris, lalu masuk ke satu sel: Chat on WhatsApp. Email hanya tautan kecil.
 
 ## Cara demo dijelaskan
 Ukurannya: dalam 5 detik, orang yang belum tahu apa-apa bisa menjawab ini untuk siapa, apa gunanya, dan klik ke mana.
@@ -32,7 +32,8 @@ Teks tidak pernah berbagi tempat dengan sel.
 ## Keputusan dan alasannya
 | Keputusan | Alasan satu baris |
 |---|---|
-| Biru `#1141E4` sebagai bidang penuh | Biru sudah dipilih Bos sebagai warna merek. Bidang datar membuatnya milik sendiri, bukan sekadar aksen di atas hitam. |
+| Palet "Langit pagi": bidang biru awan terang, biru pekat hanya untuk tombol | Bos: biru pekat terasa berat. Bidang terang dengan teks gelap terasa tenang dan mahal. Diganti 19 Des 2026. |
+| Navbar kapsul melayang, satu-satunya sudut membulat | Pilihan Bos dari referensi. Garis 1px, tanpa bayangan dan blur. Menu aktif diisi `--cell` mengikuti bagian yang dibaca (`NavSpy`). |
 | Dasar putih | Sheet itu putih. Pembacanya pemilik usaha, bukan pengguna terminal. Karena itu temanya tetap, tanpa mode gelap. |
 | Kuning `#FFD84A`, hanya untuk sel bermasalah dan seleksi teks | Di spreadsheet, kuning berarti "ada yang harus dicek". Satu aksen, satu arti. |
 | Archivo, satu keluarga untuk semua teks | Sumbu lebarnya (62 sampai 125) dipakai bercerita: "level 1" sempit seperti sel yang kepenuhan, "level 1000" lebar. |
@@ -42,7 +43,7 @@ Teks tidak pernah berbagi tempat dengan sel.
 | Tanpa bayangan, blur, gradasi, glow | Kedalaman hanya ada di sel 3D. Permukaan lain datar. |
 | Tab sheet di dasar layar selama tur demo | Cara pindah sheet yang sudah dikenal semua pemakai spreadsheet, sekaligus penanda posisi. Isinya masalah, bukan nama produk. |
 | Tanpa angka level di header | Empat dari empat pembaca baru mengira angka itu bug atau skor permainan. Dihapus 19 Des 2026. |
-| Latar berganti per bagian: biru, kepala kolom, putih, biru | Ritme. Pergantian terjadi di batas bagian, jadi warna teks tidak berubah di tengah kalimat. |
+| Latar berganti per bagian: langit, kepala kolom, putih, langit | Ritme. Pergantian terjadi di batas bagian, jadi warna teks tidak berubah di tengah kalimat. |
 | Nomor baris 1 sampai 4 di cara kerja | Urutannya nyata, dan nomor baris adalah bagian dari sheet. |
 | 3D bergerak hanya karena scroll | Geraknya menjelaskan kalimat di sebelahnya. Kalau tidak ada yang berubah, ia diam. |
 | Gerak yang tenang | Sel kosong selama bergerak, teks muncul setelah sel tiba. Sel berangkat sebagai satu gelombang dari kiri ke kanan, bukan acak. Lengkungan paling tinggi 1,5. Dinding mengikuti gulir dengan lembut. Kursor hanya memiringkan sedikit, tidak menonjolkan sel. Kata error hanya di kalimat pertama. |
@@ -52,12 +53,15 @@ Sumber: `styles/tokens.css`. Salinan untuk 3D: `lib/tokens.ts`.
 
 | Nama | Nilai | Pakai |
 |---|---|---|
-| `--blue` | `#1141E4` | Bidang hero, kontak, kepala studi kasus, tautan, tombol di atas putih |
-| `--ink` | `#0B1437` | Teks |
+| `--sky` | `#EAF4FF` | Bidang hero, demo, kontak, kepala studi kasus |
+| `--cell` | `#3D8BFF` | Sel aksen di 3D dan folder, menu aktif |
+| `--blue` | `#1F6FEB` | Tombol (teks putih, 4,6:1), tautan di atas putih |
+| `--blue-deep` | `#1658C9` | Tombol saat ditekan |
+| `--ink` | `#0B1F3A` | Teks |
 | `--paper` | `#FFFFFF` | Dasar |
-| `--head` | `#DDE6FF` | Warna kepala kolom: bagian cara kerja, alas tangkapan layar HP |
-| `--ink-2` | `#47506E` | Teks kedua di atas putih dan `--head` |
+| `--head` | `#DCEBFF` | Warna kepala kolom: bagian cara kerja, alas tangkapan layar HP, fakta About |
+| `--ink-2` | `#4A5874` | Teks kedua di atas putih dan `--head` |
 | `--mark` | `#FFD84A` | Sel bermasalah, seleksi teks |
 
 ## Foto
-Sumber: `photo/foto_formal_4x5.jpg` (green screen, tidak di-commit). `node scripts/photo.mjs` membuang latarnya dan menulis `public/photo/aldy-{800,520}.webp` (tanpa latar, untuk hero yang sudah biru) dan `aldy-face.webp` (wajah di atas biru, untuk About). Foto selalu gambar HTML biasa, dengan atau tanpa 3D. Tangan yang terulur mengarah ke tombol "Send me your spreadsheet".
+Sumber: `photo/foto_formal_4x5.jpg` (green screen, tidak di-commit). `node scripts/photo.mjs` membuang latarnya dan menulis `public/photo/aldy-{800,520}.webp` (setengah badan tanpa latar). Dipakai hanya di About, di atas `--sky`. Foto selalu gambar HTML biasa, dengan atau tanpa 3D. Tanpa JavaScript atau dengan reduced motion, kisi sel tidak menutupi foto.

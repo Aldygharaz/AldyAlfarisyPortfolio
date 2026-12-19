@@ -1,12 +1,10 @@
 // Foto Aldy berlatar green screen jadi gambar untuk situs.
 //   node scripts/photo.mjs [photo/foto_formal_4x5.jpg]
-// Keluaran: public/photo/aldy-{800,520}.webp (tanpa latar, untuk hero yang sudah biru)
-//           public/photo/aldy-face.webp (wajah, berlatar biru, untuk About)
+// Keluaran: public/photo/aldy-{800,520}.webp (setengah badan tanpa latar, untuk About)
 import { mkdirSync } from 'node:fs';
 import sharp from 'sharp';
 
 const file = process.argv[2] ?? 'photo/foto_formal_4x5.jpg';
-const BLUE = [0x11, 0x41, 0xe4];
 const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
 const { width: W, height: H } = info;
 const out = Buffer.alloc(W * H * 4);
@@ -41,18 +39,5 @@ for (const w of [800, 520]) {
   await sharp(buf).resize({ width: w }).webp({ quality: 80, alphaQuality: 90, effort: 6 }).toFile(`public/photo/aldy-${w}.webp`);
 }
 
-// About: kepala dan bahu, persegi, di atas biru merek
-const face = { left: Math.round(W * 0.24), top: Math.round(H * 0.12), width: Math.round(W * 0.64), height: Math.round(W * 0.64) };
-const head = await sharp(await cut().png().toBuffer()).extract(face).png().toBuffer();
-// sharp mengubah ukuran sebelum menempel, jadi tempel dulu lalu kecilkan
-const flat = await sharp({ create: { width: face.width, height: face.height, channels: 3, background: { r: BLUE[0], g: BLUE[1], b: BLUE[2] } } })
-  .composite([{ input: head }])
-  .png()
-  .toBuffer();
-await sharp(flat)
-  .resize(720)
-  .webp({ quality: 80, effort: 6 })
-  .toFile('public/photo/aldy-face.webp');
-
 const m = await sharp('public/photo/aldy-800.webp').metadata();
-console.log('hero', m.width, 'x', m.height, '· face 720 x 720');
+console.log('About', m.width, 'x', m.height);

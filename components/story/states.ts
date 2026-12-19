@@ -1,5 +1,6 @@
 import grid from '@/content/portrait-cells.json';
 import { C } from '@/lib/tokens';
+import { FOLDER, folderPart } from './folder';
 
 /*
  * Isi tiap keadaan dinding. Satu sel = 5 baris data (lihat shaders.ts):
@@ -27,7 +28,8 @@ export const rgb = (hex: string): RGB => {
   return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 };
 
-const BLUE = rgb(C.blue);
+// sel aksen memakai biru langit, bukan biru tombol
+const BLUE = rgb(C.cell);
 const PAPER = rgb(C.paper);
 const HEAD = rgb(C.head);
 const LINE = rgb(C.line);
@@ -130,6 +132,9 @@ export interface StateInfo {
 // Sel berangkat sebagai satu gelombang yang rapi. Acaknya kecil saja, supaya tidak terlihat pecah.
 const wallDelay = (k: Cell) => ((k.c + k.r) / (COLS + ROWS)) * 0.95 + k.rnd[7] * 0.05;
 const wave = (k: Cell) => (k.c / COLS) * 0.95 + k.rnd[7] * 0.05;
+// dari tengah folder ke luar: dipakai satu kali, saat folder di hero meledak jadi sheet
+const burst = (k: Cell) => clamp01(Math.hypot((k.c - 23.5) / 24, (k.r - 23.5) / 20) * 0.85 + k.rnd[7] * 0.1);
+const FOLDER_MID = { x: 0, y: (ROWS - 1) / 2 - (FOLDER.r0 + FOLDER.r1) / 2 };
 
 // --- dasar yang dipakai beberapa keadaan ---
 const screen = (k: Cell): Partial<Look> => ({ tex: 1, line: 0, ink: 0, sx: 1.002, sy: 1.002, u: (k.c + 0.5) / COLS, v: 1 - (k.r + 0.5) / ROWS, delay: wallDelay(k) });
@@ -159,7 +164,7 @@ const messy = (k: Cell, much = 1): Partial<Look> => {
     color: k.bad ? MARK : PAPER,
     text: k.mess,
     ink: 0.8,
-    delay: wave(k),
+    delay: burst(k),
   };
 };
 
@@ -179,8 +184,20 @@ type Make = (k: Cell) => Partial<Look>;
 const uvScreen: [number, number] = [1 / COLS, 1 / ROWS];
 
 const DEFS = {
-  // Hero memakai foto asli. Dinding belum tampak, lalu tumbuh di tempat sheet berantakan.
-  me: { uv: uvScreen, make: (k) => ({ ...messy(k), sx: 0, sy: 0, depth: 0.1, text: BLANK }) },
+  // Hero: satu folder spreadsheet. Sel di luar bentuknya menunggu di dalam folder, jadi semua sel keluar dari sana.
+  folder: {
+    uv: uvScreen,
+    make: (k) => {
+      const part = folderPart(k.c, k.r);
+      if (!part) return { x: FOLDER_MID.x, y: FOLDER_MID.y, z: -1, sx: 0, sy: 0, depth: 0.1, color: BLUE, text: BLANK, delay: burst(k) };
+      if (part === 'paper') return { z: -1.2, depth: 0.3, color: PAPER, text: BLANK, line: 1, delay: burst(k) };
+      const tone = part === 'lip' ? 0.35 : part === 'tab' ? -0.3 : 0;
+      const color: RGB = tone >= 0 ? [mix(BLUE[0], 1, tone), mix(BLUE[1], 1, tone), mix(BLUE[2], 1, tone)] : [BLUE[0] * 0.7, BLUE[1] * 0.7, BLUE[2] * 0.78];
+      // dinding belakang sedikit ke belakang, supaya folder terlihat punya isi
+      if (part === 'tab') return { z: -1.6, depth: 0.8, color, text: BLANK, line: 0.4, sx: 1.002, sy: 1.002, delay: burst(k) };
+      return { z: 0, depth: 2.4, color, text: BLANK, line: 0.55, sx: 1.002, sy: 1.002, delay: burst(k) };
+    },
+  },
   messy: { uv: uvScreen, make: (k) => ({ ...messy(k), sx: 0.97, sy: 0.97 }) },
   sheet: { uv: uvScreen, make: sheet },
 

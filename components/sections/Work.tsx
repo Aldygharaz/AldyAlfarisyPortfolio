@@ -14,7 +14,7 @@ export function Work({ lang }: { lang: Lang }) {
   const t = getDict(lang).work;
   const main = MAIN.map((slug) => getDemo(slug)!);
   return (
-    <section id="work" aria-labelledby="work-title" className="tour on-blue" data-tour>
+    <section id="work" aria-labelledby="work-title" className="tour on-sky" data-tour>
       <div className="wrap tour-head">
         <h2 id="work-title" className="title">{t.title}</h2>
         <p className="mt-3 text-lg md:text-xl">{t.note}</p>

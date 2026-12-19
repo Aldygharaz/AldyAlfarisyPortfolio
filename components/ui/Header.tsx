@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Logo } from './Logo';
 import { MobileMenu } from './MobileMenu';
+import { NavSpy } from './NavSpy';
 import { getDict, otherLang, pathFor, routes, type Lang, type PageKey } from '@/lib/i18n';
 
 export function Header({ lang, page }: { lang: Lang; page: PageKey }) {
@@ -15,16 +16,22 @@ export function Header({ lang, page }: { lang: Lang; page: PageKey }) {
     { href: to('contact'), label: t.nav.contact },
   ];
   return (
-    <header className="fixed inset-x-0 top-0 z-40 h-14 border-b border-line bg-paper">
-      <div className="wrap flex h-full items-center gap-5">
-        <Link prefetch={false} href={routes.home(lang)} aria-label={t.nav.home} className="flex h-full items-center">
+    // Kapsul melayang: satu-satunya bentuk membulat di situs (DESIGN.md). Menu aktif diisi biru langit oleh NavSpy.
+    <header className="fixed inset-x-0 top-0 z-40 h-14 pt-1.5">
+      <div className="nav-pill">
+        <Link prefetch={false} href={routes.home(lang)} aria-label={t.nav.home} className="flex min-h-11 items-center rounded-full px-4">
           <Logo />
         </Link>
-        <nav aria-label={t.nav.main} className="ml-auto flex h-full items-center">
-          <ul className="hidden h-full items-center md:flex">
+        <nav aria-label={t.nav.main} className="ml-auto flex items-center md:ml-0">
+          <ul className="hidden items-center gap-1 md:flex">
             {links.map((l) => (
-              <li key={l.href} className="h-full">
-                <a href={l.href} className="flex h-full items-center px-4 font-semibold hover:bg-head active:bg-line">
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  data-spy={l.href.split('#')[1]}
+                  {...(page.kind === 'work' && l.href.endsWith('#work') && { 'data-on': '' })}
+                  className="nav-link"
+                >
                   {l.label}
                 </a>
               </li>
@@ -37,12 +44,13 @@ export function Header({ lang, page }: { lang: Lang; page: PageKey }) {
             hrefLang={alt}
             lang={alt}
             aria-label={`${t.nav.switchLangShort}, ${t.nav.switchLang}`}
-            className="-mr-3 flex h-full min-w-11 items-center justify-center px-3 font-semibold hover:bg-head active:bg-line"
+            className="nav-link ml-1 min-w-11 justify-center"
           >
             {t.nav.switchLangShort}
           </Link>
         </nav>
       </div>
+      {page.kind === 'home' && <NavSpy />}
     </header>
   );
 }
