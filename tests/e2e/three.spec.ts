@@ -11,7 +11,7 @@ async function ready(page: Page, path = '/') {
 
 test('3D layer never blocks clicks on content', async ({ page }) => {
   await ready(page);
-  for (const sel of ['#hero a[href^="mailto:"]', 'article.demo-card h3 a', '#contact a[href^="mailto:"]']) {
+  for (const sel of ['#hero a[href^="mailto:"]', '.demo-card .btn', '[data-tabs] a', '#contact a[href^="mailto:"]']) {
     const el = page.locator(sel).first();
     await el.scrollIntoViewIfNeeded();
     const hit = await el.evaluate((node) => {
@@ -52,6 +52,7 @@ test('hero text always sits on blue while it scrolls away', async ({ page }) => 
 });
 
 test('scene stops drawing when nothing changes', async ({ page }) => {
+  test.setTimeout(100_000);
   await page.addInitScript(() => {
     const w = window as unknown as { draws: number };
     w.draws = 0;
@@ -62,12 +63,23 @@ test('scene stops drawing when nothing changes', async ({ page }) => {
     };
   });
   await ready(page);
-  await page.waitForTimeout(6000);
-  const a = await page.evaluate(() => (window as unknown as { draws: number }).draws);
-  await page.waitForTimeout(1500);
-  const b = await page.evaluate(() => (window as unknown as { draws: number }).draws);
-  expect(a).toBeGreaterThan(0);
-  expect(b).toBe(a);
+  // Kartu grafis perangkat lunak (CI) butuh puluhan detik untuk animasi pembuka, karena langkah per frame dibatasi.
+  // Yang diperiksa: scene benar-benar berhenti, bukan seberapa cepat ia selesai.
+  const draws = () => page.evaluate(() => (window as unknown as { draws: number }).draws);
+  let last = -1;
+  await expect
+    .poll(
+      async () => {
+        const now = await draws();
+        const still = now > 0 && now === last;
+        last = now;
+        return still;
+      },
+      { timeout: 60_000, intervals: [1500] },
+    )
+    .toBe(true);
+  await page.waitForTimeout(2000);
+  expect(await draws()).toBe(last);
 });
 
 test('without 3D all content and pictures stay', async ({ page }) => {
@@ -80,7 +92,12 @@ test('without 3D all content and pictures stay', async ({ page }) => {
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((n: HTMLImageElement) => n.naturalWidth)).toBeGreaterThan(0);
   }
-  await expect(page.locator('article.demo-card')).toHaveCount(7);
+  await expect(page.locator('article.demo-card')).toHaveCount(3);
+  for (const img of await page.locator('[data-screen] img').all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect(img).toBeVisible();
+    await expect.poll(() => img.evaluate((n: HTMLImageElement) => n.naturalWidth)).toBeGreaterThan(0);
+  }
   await expect(page.getByRole('link', { name: 'Send me your spreadsheet' }).first()).toBeVisible();
 });
 
@@ -113,4 +130,46 @@ test('case study pages do not load 3D', async ({ page }) => {
   await page.goto('/work/crm');
   await page.waitForTimeout(1500);
   await expect(page.locator('canvas')).toHaveCount(0);
+});
+
+test('sheet tabs jump to their demo, with the result readable', async ({ page }) => {
+  await ready(page);
+  await page.locator('#work').scrollIntoViewIfNeeded();
+  for (const [name, id] of [['Bad shifts', 'hrms'], ['Double booking', 'sanctuary'], ['No internet', 'pos-evo']]) {
+    const tab = page.getByRole('navigation', { name: 'Demos by problem' }).getByRole('link', { name });
+    await tab.focus();
+    await page.keyboard.press('Enter');
+    await expect(tab).toHaveAttribute('aria-current', 'true', { timeout: 8000 });
+    const demo = page.locator(`#demo-${id}`);
+    await expect(demo.locator('.demo-title')).toBeInViewport({ ratio: 1 });
+    await expect(demo.locator('[data-screen][data-landed] img')).toBeInViewport({ ratio: 0.9 });
+    await expect.poll(() => demo.locator('img').evaluate((n) => getComputedStyle(n).opacity)).toBe('1');
+  }
+});
+
+test('demo section stays short and each demo explains itself', async ({ page, isMobile }) => {
+  await page.goto('/?no3d');
+  const tall = await page.locator('#work').evaluate((el) => el.getBoundingClientRect().height / innerHeight);
+  expect(tall).toBeLessThanOrEqual(isMobile ? 6 : 5.5);
+  for (const card of await page.locator('article.demo-card').all()) {
+    await card.scrollIntoViewIfNeeded();
+    // satu tujuan saja, yaitu langkah mencobanya
+    await expect(card.getByRole('link')).toHaveCount(1);
+    await expect(card.getByRole('link')).toHaveAttribute('href', /\/work\/[a-z-]+#try$/);
+    const pic = (await card.locator('[data-screen]').boundingBox())!;
+    const mark = (await card.locator('.mark:visible').boundingBox())!;
+    expect(mark.x).toBeGreaterThanOrEqual(pic.x);
+    expect(mark.y).toBeGreaterThanOrEqual(pic.y);
+    expect(mark.x + mark.width).toBeLessThanOrEqual(pic.x + pic.width + 1);
+    expect(mark.y + mark.height).toBeLessThanOrEqual(pic.y + pic.height + 1);
+  }
+});
+
+test('menu links land on a finished scene with its heading visible', async ({ page }) => {
+  await ready(page);
+  for (const id of ['work', 'how', 'about', 'contact']) {
+    await page.evaluate((h) => (location.hash = h), id);
+    await page.waitForTimeout(2500);
+    await expect(page.locator(`#${id}-title`), id).toBeInViewport({ ratio: 0.9 });
+  }
 });

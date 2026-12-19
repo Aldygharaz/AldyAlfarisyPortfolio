@@ -1,4 +1,3 @@
-import { SheetCanvas } from './SheetCanvas';
 import { PortraitCells } from '@/components/ui/PortraitCells';
 import { mailtoUrl } from '@/content/site';
 import { getDict, type Lang } from '@/lib/i18n';
@@ -8,10 +7,8 @@ export function Story({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   const [first, second] = t.hero.h1.split(/(?<=\.) /);
   return (
-    <div className="story on-blue" data-story>
-      <div className="stage" aria-hidden="true"><SheetCanvas /></div>
-
-      <section id="hero" className="hero" aria-labelledby="hero-title">
+    <div className="story on-blue">
+      <section id="hero" data-stop="hero" className="hero" aria-labelledby="hero-title">
         <div className="wrap">
           <div className="hero-copy min-[900px]:max-w-[54%]">
             <h1 id="hero-title">
@@ -41,14 +38,14 @@ export function Story({ lang }: { lang: Lang }) {
         <h2 id="levelup-title" className="sr-only">{t.levelUp.title}</h2>
         <ol>
           {t.levelUp.lines.map((line, i) => (
-            <li key={line} className="step" data-step>
+            <li key={line} className="step" data-stop={`line-${i + 1}`}>
               <picture className="step-still">
                 <source media="(max-width: 899px)" srcSet={`/story/step-${i + 1}-m.webp`} width={780} height={1688} />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/story/step-${i + 1}.webp`} alt="" width={1600} height={1000} loading="lazy" decoding="async" />
               </picture>
               <div className="wrap relative">
-                <p className="sel step-cell">{line}</p>
+                <p className="sel step-cell" data-text>{line}</p>
               </div>
             </li>
           ))}

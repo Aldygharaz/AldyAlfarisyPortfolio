@@ -13,8 +13,14 @@ export interface Demo {
   name: string;
   /** Judul studi kasus, satu kalimat masalah */
   headline: L10n;
-  /** Ringkasan pendek untuk kartu */
+  /** Masalahnya dalam satu kalimat, dari mulut calon klien */
   problem: L10n;
+  /** Tiga demo utama di beranda. Gambarnya dari scripts/demo-shots.cjs. */
+  moment?: { title: L10n; does: L10n; callout: L10n; tab: L10n };
+  /** Bahasa layar demonya, supaya pengunjung tidak kaget */
+  speaks: Lang;
+  /** Demo live sedang rusak: tombolnya disembunyikan. Cek dengan scripts/check-demos.cjs. */
+  down?: true;
   forWho: L10n;
   /** "A common situation" */
   situation: L10n;
@@ -24,6 +30,7 @@ export interface Demo {
   changes: L10nList;
   also?: L10n;
   note?: L10n;
+  /** Langkah di demo asli, dengan nama tombol yang benar-benar ada. Dijalankan scripts/check-demos.cjs. */
   tryIt: L10nList;
   builtWith: string[];
   url: string;
@@ -47,7 +54,14 @@ export const DEMOS: readonly Demo[] = [
       en: 'The internet drops at the busiest hour and the cashier stops.',
       id: 'Internet mati di jam paling ramai, kasir ikut berhenti.',
     },
-    forWho: { en: 'Shops, minimarkets, cafes', id: 'Toko, minimarket, kafe' },
+    forWho: { en: 'Shops, minimarkets and cafes', id: 'Toko, minimarket, dan kafe' },
+    moment: {
+      title: { en: 'Keep selling when the internet drops', id: 'Tetap jualan saat internet mati' },
+      does: { en: 'Every sale is saved on the device first, and sent on when the connection is back.', id: 'Setiap penjualan disimpan di perangkat dulu, lalu dikirim saat koneksi kembali.' },
+      callout: { en: 'No internet, and the customer still pays and gets a receipt.', id: 'Internet mati, pelanggan tetap bisa bayar dan dapat struk.' },
+      tab: { en: 'No internet', id: 'Internet mati' },
+    },
+    speaks: 'id',
     situation: {
       en: 'A shop runs its cashier on a web app and tracks stock in a Google Sheet. The internet drops at the busiest hour, the cashier stops, and the sheet is out of date by evening.',
       id: 'Sebuah toko menjalankan kasir di aplikasi web dan mencatat stok di Google Sheet. Internet mati di jam paling ramai, kasir berhenti, dan sheet-nya sudah tidak akurat saat malam.',
@@ -76,14 +90,14 @@ export const DEMOS: readonly Demo[] = [
     },
     tryIt: {
       en: [
-        'Type or scan an item into the cart.',
-        'Turn off the internet on your laptop or phone. The sale can still be paid.',
-        'Click the finish button to print the receipt.',
+        'Press "Masuk sebagai Demo" (demo login). Open "Kasir (POS)" and press "Mulai Berjualan" (start selling).',
+        'Tap a few products, then turn off your internet.',
+        'Press "Bayar" (pay), "Uang Pas" (exact cash), then "Konfirmasi Pembayaran" (confirm). The receipt still comes out.',
       ],
       id: [
-        'Ketik atau scan nama barang ke keranjang.',
-        'Matikan internet di laptop atau HP Anda. Transaksi tetap bisa dibayar.',
-        'Klik tombol selesai untuk mencetak struk.',
+        'Tekan "Masuk sebagai Demo". Buka "Kasir (POS)" dan tekan "Mulai Berjualan".',
+        'Pilih beberapa barang, lalu matikan internet Anda.',
+        'Tekan "Bayar", "Uang Pas", lalu "Konfirmasi Pembayaran". Struknya tetap keluar.',
       ],
     },
     builtWith: ['React', 'TypeScript', 'PWA', 'IndexedDB', 'Google Apps Script'],
@@ -109,6 +123,7 @@ export const DEMOS: readonly Demo[] = [
       id: 'Penjualan, stok, dan pembukuan ada di sheet terpisah yang tidak pernah cocok.',
     },
     forWho: { en: 'Distributors and wholesalers', id: 'Distributor dan grosir' },
+    speaks: 'id',
     situation: {
       en: 'A small distributor keeps sales, stock and the books in separate spreadsheets. At month end the numbers never match, and nobody knows which one is right.',
       id: 'Sebuah distributor kecil mencatat penjualan, stok, dan pembukuan di spreadsheet terpisah. Di akhir bulan angkanya tidak pernah cocok, dan tidak ada yang tahu mana yang benar.',
@@ -143,14 +158,14 @@ export const DEMOS: readonly Demo[] = [
     },
     tryIt: {
       en: [
-        'Open the General Journal menu and create a new transaction.',
-        'Enter debit and credit amounts that do not match to see how it stops you.',
-        'Open the Profit and Loss report to see the numbers update right away.',
+        'Open "Faktur & Jurnal Umum" (invoices and journal) and press "+ Faktur Penjualan" (new sales invoice).',
+        'Press "Terbitkan & Jurnal Otomatis" (issue and post).',
+        'Open the "Buku Jurnal Umum" (general journal) tab. The debit and credit entries are already there, and they match.',
       ],
       id: [
-        'Buka menu Jurnal Umum dan buat transaksi baru.',
-        'Masukkan debit dan kredit yang tidak seimbang untuk melihat pencegahannya.',
-        'Buka laporan Laba Rugi untuk melihat angkanya langsung berubah.',
+        'Buka "Faktur & Jurnal Umum", lalu tekan "+ Faktur Penjualan".',
+        'Tekan "Terbitkan & Jurnal Otomatis".',
+        'Buka tab "Buku Jurnal Umum". Catatan debit dan kreditnya sudah ada, dan jumlahnya sama.',
       ],
     },
     builtWith: ['React', 'TypeScript', 'Decimal.js', 'SHA-256 hash chaining', 'Vitest'],
@@ -175,7 +190,14 @@ export const DEMOS: readonly Demo[] = [
       en: 'A closing shift, then an opening shift, and nobody notices until someone quits.',
       id: 'Shift tutup lalu shift buka besok paginya, dan tidak ada yang sadar sampai ada yang resign.',
     },
-    forWho: { en: 'Cafes, restaurants, clinics with shifts', id: 'Kafe, restoran, klinik dengan shift' },
+    forWho: { en: 'Cafes, restaurants and clinics with shifts', id: 'Kafe, restoran, dan klinik dengan shift' },
+    moment: {
+      title: { en: 'Catch a bad shift before it goes out', id: 'Jadwal yang salah ketahuan sebelum dibagikan' },
+      does: { en: 'The app checks the whole roster for rest time, clashes and overtime while you plan it.', id: 'Aplikasi memeriksa waktu istirahat, bentrok, dan lembur selagi jadwalnya disusun.' },
+      callout: { en: 'Closing on Monday, then opening on Tuesday. The app flags it: under 7 hours of rest.', id: 'Senin tutup toko, Selasa pagi sudah masuk. Aplikasi menandainya: istirahat kurang dari 7 jam.' },
+      tab: { en: 'Bad shifts', id: 'Jadwal salah' },
+    },
+    speaks: 'id',
     situation: {
       en: 'A coffee chain with several branches plans shifts in a shared spreadsheet. Someone ends up working a closing shift and then an opening shift the next morning, and nobody notices until they quit.',
       id: 'Jaringan kedai kopi dengan beberapa cabang menyusun shift di spreadsheet bersama. Seseorang kebagian shift tutup lalu shift buka besok paginya, dan tidak ada yang sadar sampai orang itu resign.',
@@ -204,14 +226,14 @@ export const DEMOS: readonly Demo[] = [
     },
     tryIt: {
       en: [
-        'Open the Shift Roster tab and move an employee to another shift.',
-        "Watch for the warning when someone's hours go past a healthy limit.",
-        'Open the Payroll tab to see payslips calculated automatically.',
+        'Open "Kalender Shift" (shift calendar) in the menu.',
+        'Click Monday for Dimas Prasetyo and choose "Closing". Tuesday gets a warning: "Rest < 7j", under 7 hours of rest.',
+        'Press "Auto-Fix" and the red "Bentrok" (clash) on Thursday is gone.',
       ],
       id: [
-        'Buka tab Roster Shift dan geser shift seorang karyawan.',
-        'Perhatikan peringatan saat jam kerja seseorang melewati batas sehat.',
-        'Buka tab Penggajian untuk melihat slip gaji yang dihitung otomatis.',
+        'Buka "Kalender Shift" di menu.',
+        'Klik hari Senin di baris Dimas Prasetyo dan pilih "Closing". Hari Selasa langsung diberi peringatan "Rest < 7j", istirahat kurang dari 7 jam.',
+        'Tekan "Auto-Fix", dan tanda merah "Bentrok" di hari Kamis hilang.',
       ],
     },
     builtWith: ['React', 'TypeScript', 'Rules engine', 'Manager and employee roles'],
@@ -236,7 +258,14 @@ export const DEMOS: readonly Demo[] = [
       en: 'The sheet knows the therapist is free, but not that the room is taken.',
       id: 'Sheet tahu terapisnya kosong, tapi tidak tahu ruangannya terpakai.',
     },
-    forWho: { en: 'Spas, salons, clinics', id: 'Spa, salon, klinik' },
+    forWho: { en: 'Spas, salons and clinics', id: 'Spa, salon, dan klinik' },
+    moment: {
+      title: { en: 'Stop booking two clients into one slot', id: 'Tidak ada lagi dua tamu di jam yang sama' },
+      does: { en: 'The app checks the therapist, the room and the cleaning time before it says yes.', id: 'Aplikasi memeriksa terapis, ruangan, dan waktu bersih-bersih sebelum menerima booking.' },
+      callout: { en: '3 pm is already taken. The app offers 4 pm instead.', id: 'Jam 3 sore sudah terisi. Aplikasi menawarkan jam 4.' },
+      tab: { en: 'Double booking', id: 'Booking bentrok' },
+    },
+    speaks: 'en',
     situation: {
       en: 'A spa takes bookings by message and writes them in a spreadsheet. The sheet knows the therapist is free, but not that the only facial machine is already booked, or that the room needs 15 minutes to be cleaned.',
       id: 'Sebuah spa menerima booking lewat pesan lalu mencatatnya di spreadsheet. Sheet tahu terapisnya kosong, tapi tidak tahu satu-satunya alat facial sudah dipakai, atau ruangan butuh 15 menit untuk dibersihkan.',
@@ -263,14 +292,14 @@ export const DEMOS: readonly Demo[] = [
     },
     tryIt: {
       en: [
-        'Pick an available therapist slot on the calendar.',
-        "Try booking the same time in a room that's already taken to see the clash prevented.",
-        'See the booking confirmation and the suggested alternative times.',
+        'Press "Reserve your sanctuary", then "Select" on the first treatment.',
+        'Pick a therapist who is available.',
+        'Choose a time marked "Booked". The app refuses and offers other times.',
       ],
       id: [
-        'Pilih jadwal terapis yang tersedia di kalender.',
-        'Coba booking di jam yang sama untuk ruangan yang sudah terisi, lalu lihat bentroknya dicegah.',
-        'Lihat konfirmasi booking dan saran jam alternatifnya.',
+        'Tekan "Reserve your sanctuary", lalu "Select" di perawatan pertama.',
+        'Pilih terapis yang tersedia ("Available").',
+        'Pilih jam yang bertanda "Booked" (sudah terisi). Aplikasi menolak dan menawarkan jam lain.',
       ],
     },
     builtWith: ['React', 'TypeScript', 'Constraint engine', 'Vitest'],
@@ -296,6 +325,7 @@ export const DEMOS: readonly Demo[] = [
       id: 'Data penjualan basi karena memperbaruinya merepotkan.',
     },
     forWho: { en: 'Sales teams', id: 'Tim penjualan' },
+    speaks: 'en',
     situation: {
       en: "Your sales team avoids updating the data because they have to type large amounts one by one. The data goes stale, and you can't tell which deals are actually close to closing.",
       id: 'Tim penjualan enggan memperbarui data karena harus mengetik nominal besar satu per satu. Lama-lama data basi, dan Anda tidak tahu kesepakatan mana yang sebenarnya hampir selesai.',
@@ -318,14 +348,14 @@ export const DEMOS: readonly Demo[] = [
     },
     tryIt: {
       en: [
-        'Drag a prospect card from the "Proposal" column to "Negotiation".',
-        'Open the prospect details and use the quick buttons to raise the deal value.',
-        'Watch the total at the top of the column update right away.',
+        'Pick a demo account, then open "Deals".',
+        'Drag a card from "Proposal" to "Negotiation".',
+        'Look at the totals on top of both columns. They have already changed.',
       ],
       id: [
-        'Geser kartu calon klien dari kolom "Penawaran" ke "Negosiasi".',
-        'Buka detail prospek dan pakai tombol cepat untuk menambah nilai kesepakatan.',
-        'Lihat total di atas kolom langsung berubah.',
+        'Pilih salah satu akun demo, lalu buka "Deals".',
+        'Geser kartu dari "Proposal" ke "Negotiation".',
+        'Lihat total di atas kedua kolom. Angkanya sudah berubah.',
       ],
     },
     builtWith: ['React', 'TypeScript', 'Tailwind CSS', 'Kanban board'],
@@ -351,6 +381,7 @@ export const DEMOS: readonly Demo[] = [
       id: 'Jawaban siswa hilang semua saat koneksi putus di tengah ujian.',
     },
     forWho: { en: 'Schools and course centers', id: 'Sekolah dan tempat kursus' },
+    speaks: 'id',
     situation: {
       en: "During an online exam or quiz, a student's connection drops halfway and every answer is gone. Students panic, and teachers scramble to redo the exam.",
       id: 'Saat ujian atau kuis online, koneksi siswa putus di tengah jalan dan semua jawaban hilang. Siswa panik, guru kerepotan mengulang ujian.',
@@ -373,17 +404,17 @@ export const DEMOS: readonly Demo[] = [
     },
     tryIt: {
       en: [
-        'Open one of the available course lessons.',
-        'Start the quiz and choose your answers.',
-        'Look for the auto-save indicator keeping your answers safe.',
+        'Click "Buka Dashboard Andi" (open Andi\'s student page).',
+        'Open "Ujian & Kuis CBT" (exams), press "Mulai Kerjakan" (start) and answer two questions.',
+        'Turn off your internet and reload. Both answers are still there.',
       ],
       id: [
-        'Buka salah satu materi kursus yang tersedia.',
-        'Mulai kuis dan pilih jawaban Anda.',
-        'Lihat indikator simpan otomatis yang mengamankan jawaban.',
+        'Klik "Buka Dashboard Andi".',
+        'Buka "Ujian & Kuis CBT", tekan "Mulai Kerjakan", lalu jawab dua soal.',
+        'Matikan internet, lalu muat ulang. Kedua jawaban masih ada.',
       ],
     },
-    builtWith: ['React', 'TypeScript', 'PWA', 'IndexedDB', 'Tailwind CSS'],
+    builtWith: ['React', 'TypeScript', 'PWA', 'tRPC', 'Tailwind CSS'],
     url: 'https://lms.aldyalfarisy.my.id/',
     poster: '/demos/lms/poster.webp',
     poster800: '/demos/lms/poster-800.webp',
@@ -402,10 +433,11 @@ export const DEMOS: readonly Demo[] = [
       id: 'Toko online yang bisa dicoba sampai pesanan dikirim',
     },
     problem: {
-      en: 'Most sample stores stop at the product page.',
-      id: 'Kebanyakan contoh toko online berhenti di halaman produk.',
+      en: "You want to sell online, but can't picture how the store would run.",
+      id: 'Mau jualan online, tapi belum terbayang bagaimana tokonya berjalan.',
     },
     forWho: { en: 'Brands selling online', id: 'Brand yang jualan online' },
+    speaks: 'id',
     situation: {
       en: "Many sample online stores stop at the product page. You can pick items, but paying and shipping are missing, so it's hard to picture what running a real online store feels like.",
       id: 'Banyak contoh toko online cuma berhenti di etalase. Barang bisa dipilih, tapi bayar dan kirimnya tidak lengkap, jadi susah membayangkan rasanya menjalankan toko online sungguhan.',
@@ -428,14 +460,14 @@ export const DEMOS: readonly Demo[] = [
     },
     tryIt: {
       en: [
-        'Pick a product and add it to the cart.',
-        'Use promo code KAVANA10 or GRATISONGKIR on the payment page.',
-        'Choose a simulated payment method to finish the order.',
+        'Open a product and press "Tambah ke Keranjang" (add to cart), then go to checkout.',
+        'On the login page, press "Isi otomatis" (fill in) next to a demo account, then "Masuk" (log in).',
+        'Enter the promo code KAVANA10 and finish with a simulated payment.',
       ],
       id: [
-        'Pilih produk dan masukkan ke keranjang.',
-        'Pakai kode promo KAVANA10 atau GRATISONGKIR di halaman pembayaran.',
-        'Pilih metode pembayaran simulasi untuk menyelesaikan pesanan.',
+        'Buka satu produk dan tekan "Tambah ke Keranjang", lalu lanjut ke checkout.',
+        'Di halaman login, tekan "Isi otomatis" di samping akun demo, lalu "Masuk".',
+        'Masukkan kode promo KAVANA10 dan selesaikan dengan pembayaran simulasi.',
       ],
     },
     builtWith: ['Next.js', 'TypeScript', 'Prisma', 'SQLite', 'Tailwind CSS'],

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { DEMOS } from '../../content/demos';
 import { ROUTES, SLUGS } from '../routes';
 
 for (const route of ROUTES) {
@@ -25,9 +26,9 @@ for (const route of ROUTES) {
   });
 }
 
-test('home shows seven demo cards, each labeled demo', async ({ page }) => {
+test('home shows three main demos and four more, each labeled demo', async ({ page }) => {
   await page.goto('/');
-  const cards = page.locator('article.demo-card');
+  const cards = page.locator('article.demo-card, .more-row');
   await expect(cards).toHaveCount(7);
   for (let i = 0; i < 7; i++) await expect(cards.nth(i)).toContainText('Demo');
 });
@@ -46,10 +47,17 @@ test('primary CTA opens email with a subject', async ({ page }) => {
   expect(href).toMatch(/^mailto:aldyalfarisy24@gmail\.com\?subject=/);
 });
 
-test('every case study links to its live demo', async ({ page }) => {
+test('every case study gives three steps and the demo, unless the demo is down', async ({ page }) => {
   for (const slug of SLUGS) {
     await page.goto(`/work/${slug}`);
-    const href = await page.getByRole('link', { name: /Open the live demo/ }).getAttribute('href');
+    const open = page.locator('#try').getByRole('link', { name: /Open the demo/ });
+    if (DEMOS.find((d) => d.slug === slug)!.down) {
+      await expect(open).toHaveCount(0);
+      await expect(page.locator('#try')).toContainText('being fixed');
+      continue;
+    }
+    await expect(page.locator('#try ol li')).toHaveCount(3);
+    const href = await open.getAttribute('href');
     expect(href).toMatch(/^https:\/\/([a-z]+\.aldyalfarisy\.my\.id|sokaraaccountingdemo\.netlify\.app)\//);
   }
 });
@@ -67,7 +75,7 @@ test('no horizontal overflow at any width', async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       const wide = await page.evaluate(() =>
         [...document.querySelectorAll('h1, h2, h3, p, a, li')]
-          .filter((el) => !el.closest('.sr-only, .skip-link, [hidden]') && el.getBoundingClientRect().right > innerWidth + 1)
+          .filter((el) => !el.closest('.sr-only, .skip-link, [hidden], [data-tabs]') && el.getBoundingClientRect().right > innerWidth + 1)
           .map((el) => el.textContent?.slice(0, 40)),
       );
       expect(wide, `${route} ${width}`).toEqual([]);
@@ -96,7 +104,7 @@ test('mobile menu opens, closes with Escape, and reaches every section', async (
 test('tap targets in header, footer and cards are at least 44px', async ({ page }) => {
   await page.goto('/?no3d');
   const small = await page.evaluate(() =>
-    [...document.querySelectorAll('header a, header button, footer a, .demo-card p a, #hero a, #contact a, #about a')]
+    [...document.querySelectorAll('header a, header button, footer a, .demo-card a, .more-row a, [data-tabs] a, #hero a, #contact a, #about a')]
       .filter((el) => (el as HTMLElement).offsetParent !== null || getComputedStyle(el).position === 'fixed')
       .map((el) => ({ t: el.textContent, r: el.getBoundingClientRect() }))
       .filter(({ r }) => r.width > 0 && (r.height < 44 || r.width < 44))
