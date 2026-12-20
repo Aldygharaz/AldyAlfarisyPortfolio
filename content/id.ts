@@ -6,7 +6,7 @@ export const id: Dict = {
   meta: {
     title: 'Aldy Alfarisy · LVL1000AI · Aplikasi sederhana untuk usaha kecil',
     description:
-      'Saya membuat aplikasi web kecil untuk usaha yang sudah kewalahan dengan spreadsheet-nya. Versi pertama dalam 3 hari, scope tertulis dan tetap, perbaikan bug gratis 30 hari. Tujuh demo untuk dicoba.',
+      'Saya membuat aplikasi web kecil untuk usaha yang sudah kewalahan dengan spreadsheet-nya. Versi pertama dalam 3 hari, scope tertulis dan tetap, perbaikan bug gratis 30 hari. Tiga working demo dan tujuh design prototype untuk dicoba.',
     ogLocale: 'id_ID',
   },
   nav: {
@@ -25,7 +25,7 @@ export const id: Dict = {
     h1: 'Spreadsheet Anda saya ubah jadi aplikasi sederhana yang benar-benar dipakai tim.',
     sub: 'Saya Aldy Alfarisy. Saya membuat aplikasi web kecil untuk usaha yang sudah kewalahan dengan spreadsheet-nya. Jarak jauh dari Indonesia, dalam bahasa Indonesia atau Inggris.',
     promises: ['Versi pertama dalam 3 hari', 'Scope tertulis dan tetap', 'Perbaikan bug gratis 30 hari'],
-    figureNote: 'Tiga dari tujuh demo saya. Coba di bawah.',
+    figureNote: 'Tiga working demo saya. Coba di bawah.',
     ctaPrimary: 'Chat di WhatsApp',
     ctaSecondary: 'Coba demonya',
     whatsappText: 'Halo Aldy, saya mau ngobrol soal spreadsheet saya.',
@@ -40,9 +40,9 @@ export const id: Dict = {
   },
   work: {
     title: 'Mana yang mirip dengan minggu Anda?',
-    note: 'Ini semua demo. Punya Anda saya bangun mengikuti cara kerja bisnis Anda.',
+    note: 'Tiga working demo yang bisa Anda pakai, lalu tujuh design prototype. Punya Anda saya bangun mengikuti cara kerja bisnis Anda.',
     forWho: 'Untuk',
-    demo: 'Demo',
+    demo: 'Working demo',
     screen: '{name} di laptop',
     phone: '{name} di HP',
     real: 'Layar diambil dari demonya.',
@@ -52,8 +52,11 @@ export const id: Dict = {
     look: 'Baca cara kerjanya',
     tabs: 'Demo menurut masalahnya',
     pick: 'Pilih masalahnya',
-    more: 'Empat lagi',
-    moreTitle: 'Empat masalah lain, empat demo lain',
+    more: 'Prototype',
+    moreTitle: 'Tujuh masalah lain, tujuh design prototype',
+    moreNote: 'Desain yang bisa diklik, masing-masing dengan satu bagian yang bisa dicoba. Belum ada aplikasi yang jalan di baliknya.',
+    prototype: 'Design prototype',
+    openPrototype: 'Buka prototype-nya',
   },
   how: {
     title: 'Cara saya bekerja',
@@ -84,7 +87,7 @@ export const id: Dict = {
   proof: {
     title: 'Yang bisa saya tunjukkan',
     items: [
-      '7 sistem demo',
+      '3 working demo dan 7 design prototype',
       'Analis freelance untuk klien luar negeri, 2023 sampai 2024',
       '3,4 ribu subscriber di channel YouTube saya',
     ],
@@ -105,7 +108,7 @@ export const id: Dict = {
   },
   caseStudy: {
     back: 'Semua demo',
-    demoLabel: 'Demo sistem yang saya bangun untuk menunjukkan cara kerja saya.',
+    demoLabel: 'Working demo yang saya bangun untuk menunjukkan cara kerja saya.',
     situation: 'Situasi yang sering terjadi',
     situationNote: 'Gambaran umum, bukan cerita klien.',
     what: 'Yang saya bangun',

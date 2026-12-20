@@ -34,7 +34,9 @@ let fails = 0;
 for (const root of ROOTS) {
   let files;
   try { files = walk(root); } catch { continue; }
-  if (root === 'out') files = files.filter((f) => f.endsWith('.html')); // payload RSC (.txt) bukan teks tampil
+  // payload RSC (.txt) bukan teks tampil. out/prototypes berisi design prototype apa adanya, termasuk harga
+  // dan kutipan contohnya (keputusan Bos, 21 Des 2026); aturan situs berlaku untuk halaman lainnya.
+  if (root === 'out') files = files.filter((f) => f.endsWith('.html') && !/[\\/]prototypes[\\/]/.test(f));
   for (const f of files) {
     let text = readFileSync(f, 'utf8');
     if (f.endsWith('.html')) text = visible(text);

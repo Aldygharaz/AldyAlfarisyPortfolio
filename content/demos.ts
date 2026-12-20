@@ -1,12 +1,12 @@
-// Data 7 demo (PLAN 5.4).
+// Data 3 working demo (PLAN 5.4). Tujuh lainnya design prototype, di content/prototypes.ts.
 // Sumber teks: 4 demo utama dari "Draf 4 Studi Kasus EN.docx", 3 lainnya dari situs lama (lib/caseStudies.ts).
-// Jangan menambah klaim, angka, atau fitur AI. Semua sistem disebut demo.
+// Jangan menambah klaim, angka, atau fitur AI. Ketiganya disebut working demo.
 
 export type Lang = 'en' | 'id';
 export type L10n = Record<Lang, string>;
 export type L10nList = Record<Lang, string[]>;
 
-export type DemoSlug = 'pos-evo' | 'accounting' | 'hrms' | 'sanctuary' | 'crm' | 'lms' | 'kavana';
+export type DemoSlug = 'pos-evo' | 'hrms' | 'sanctuary';
 
 export interface Demo {
   slug: DemoSlug;
@@ -109,74 +109,6 @@ export const DEMOS: readonly Demo[] = [
     metaDescription: {
       en: 'A demo point of sale that keeps selling when the internet drops and syncs sales to Google Sheets when it comes back.',
       id: 'Demo kasir yang tetap jualan walau internet mati, lalu mengirim penjualan ke Google Sheets saat koneksi kembali.',
-    },
-  },
-  {
-    slug: 'accounting',
-    name: 'Sokara Accounting',
-    headline: {
-      en: 'When the cashier, the warehouse and the accountant all have different numbers',
-      id: 'Saat angka kasir, gudang, dan akuntan tidak ada yang sama',
-    },
-    problem: {
-      en: 'Sales, stock and the books live in separate sheets that never match.',
-      id: 'Penjualan, stok, dan pembukuan ada di sheet terpisah yang tidak pernah cocok.',
-    },
-    forWho: { en: 'Distributors and wholesalers', id: 'Distributor dan grosir' },
-    speaks: 'id',
-    situation: {
-      en: 'A small distributor keeps sales, stock and the books in separate spreadsheets. At month end the numbers never match, and nobody knows which one is right.',
-      id: 'Sebuah distributor kecil mencatat penjualan, stok, dan pembukuan di spreadsheet terpisah. Di akhir bulan angkanya tidak pernah cocok, dan tidak ada yang tahu mana yang benar.',
-    },
-    what: {
-      en: 'A double-entry bookkeeping app where every sale, purchase and stock movement posts to the same ledger. Entries that do not balance cannot be saved.',
-      id: 'Aplikasi pembukuan double-entry di mana setiap penjualan, pembelian, dan pergerakan stok masuk ke buku besar yang sama. Catatan yang tidak seimbang tidak bisa disimpan.',
-    },
-    changes: {
-      en: [
-        'One set of numbers for sales, stock and the books',
-        'Exact money math, with no rounding drift',
-        'Cost of goods calculated automatically with weighted average costing',
-        'Each ledger entry is chained with a hash, so a quiet edit after the fact is detectable',
-        'A step-by-step period closing wizard, plus profit and loss, balance sheet and cash flow reports',
-      ],
-      id: [
-        'Satu set angka untuk penjualan, stok, dan pembukuan',
-        'Hitungan uang yang presisi, tanpa selisih pembulatan',
-        'Harga pokok dihitung otomatis dengan metode rata-rata tertimbang',
-        'Setiap catatan buku besar dirantai dengan hash, jadi perubahan diam-diam bisa ketahuan',
-        'Panduan tutup buku langkah demi langkah, plus laporan laba rugi, neraca, dan arus kas',
-      ],
-    },
-    also: {
-      en: 'Also included: receivables and payables aging, bank reconciliation, fixed assets and depreciation, multi-currency, admin and staff roles.',
-      id: 'Juga ada: umur piutang dan utang, rekonsiliasi bank, aset tetap dan penyusutan, multi mata uang, peran admin dan staf.',
-    },
-    note: {
-      en: 'The tax module in this demo follows Indonesian rules. The calculation engine is separate from the screens, so the rules can be swapped.',
-      id: 'Modul pajak di demo ini mengikuti aturan Indonesia. Mesin hitungnya terpisah dari tampilan, jadi aturannya bisa diganti.',
-    },
-    tryIt: {
-      en: [
-        'Open "Faktur & Jurnal Umum" (invoices and journal) and press "+ Faktur Penjualan" (new sales invoice).',
-        'Press "Terbitkan & Jurnal Otomatis" (issue and post).',
-        'Open the "Buku Jurnal Umum" (general journal) tab. The debit and credit entries are already there, and they match.',
-      ],
-      id: [
-        'Buka "Faktur & Jurnal Umum", lalu tekan "+ Faktur Penjualan".',
-        'Tekan "Terbitkan & Jurnal Otomatis".',
-        'Buka tab "Buku Jurnal Umum". Catatan debit dan kreditnya sudah ada, dan jumlahnya sama.',
-      ],
-    },
-    builtWith: ['React', 'TypeScript', 'Decimal.js', 'SHA-256 hash chaining', 'Vitest'],
-    url: 'https://sokaraaccountingdemo.netlify.app/',
-    poster: '/demos/accounting/poster.webp',
-    poster800: '/demos/accounting/poster-800.webp',
-    phone: '/demos/accounting/phone.webp',
-    building3d: 'bld_accounting',
-    metaDescription: {
-      en: 'A demo double-entry bookkeeping app where sales, purchases and stock post to one ledger and unbalanced entries cannot be saved.',
-      id: 'Demo aplikasi pembukuan double-entry: penjualan, pembelian, dan stok masuk ke satu buku besar, dan catatan tidak seimbang ditolak.',
     },
   },
   {
@@ -311,174 +243,6 @@ export const DEMOS: readonly Demo[] = [
     metaDescription: {
       en: 'A demo spa booking engine that checks therapists, rooms, equipment and cleaning buffers before confirming a slot.',
       id: 'Demo mesin booking spa yang memeriksa terapis, ruangan, alat, dan jeda pembersihan sebelum mengonfirmasi jadwal.',
-    },
-  },
-  {
-    slug: 'crm',
-    name: 'Sokara CRM',
-    headline: {
-      en: 'Tidy customer records and sales follow-ups',
-      id: 'Data pelanggan dan tindak lanjut penjualan yang rapi',
-    },
-    problem: {
-      en: 'The sales data goes stale because updating it is tedious.',
-      id: 'Data penjualan basi karena memperbaruinya merepotkan.',
-    },
-    forWho: { en: 'Sales teams', id: 'Tim penjualan' },
-    speaks: 'en',
-    situation: {
-      en: "Your sales team avoids updating the data because they have to type large amounts one by one. The data goes stale, and you can't tell which deals are actually close to closing.",
-      id: 'Tim penjualan enggan memperbarui data karena harus mengetik nominal besar satu per satu. Lama-lama data basi, dan Anda tidak tahu kesepakatan mana yang sebenarnya hampir selesai.',
-    },
-    what: {
-      en: 'A board of cards you drag from stage to stage. Amounts are filled in with quick buttons, with follow-up actions right there.',
-      id: 'Papan kartu yang tinggal digeser dari tahap ke tahap. Nominal diisi dengan tombol cepat, dan aksi tindak lanjut ada di tempat yang sama.',
-    },
-    changes: {
-      en: [
-        'Your sales team is more willing to keep the data up to date',
-        'You can see which deals are in progress',
-        'The full customer history sits on one screen',
-      ],
-      id: [
-        'Tim penjualan lebih mau memperbarui data',
-        'Anda bisa melihat kesepakatan mana yang sedang berjalan',
-        'Riwayat lengkap pelanggan ada di satu layar',
-      ],
-    },
-    tryIt: {
-      en: [
-        'Pick a demo account, then open "Deals".',
-        'Drag a card from "Proposal" to "Negotiation".',
-        'Look at the totals on top of both columns. They have already changed.',
-      ],
-      id: [
-        'Pilih salah satu akun demo, lalu buka "Deals".',
-        'Geser kartu dari "Proposal" ke "Negotiation".',
-        'Lihat total di atas kedua kolom. Angkanya sudah berubah.',
-      ],
-    },
-    builtWith: ['React', 'TypeScript', 'Tailwind CSS', 'Kanban board'],
-    url: 'https://crm.aldyalfarisy.my.id/',
-    poster: '/demos/crm/poster.webp',
-    poster800: '/demos/crm/poster-800.webp',
-    phone: '/demos/crm/phone.webp',
-    building3d: 'bld_crm',
-    metaDescription: {
-      en: 'A demo customer tracker for sales teams: drag cards between stages and fill in amounts with quick buttons.',
-      id: 'Demo catatan pelanggan untuk tim sales: geser kartu antar tahap dan isi nominal dengan tombol cepat.',
-    },
-  },
-  {
-    slug: 'lms',
-    name: 'Sokara LMS',
-    headline: {
-      en: 'Online classes where exam answers stay safe when the connection drops',
-      id: 'Kelas online dengan jawaban ujian yang aman saat koneksi putus',
-    },
-    problem: {
-      en: 'A student loses every answer when the connection drops mid exam.',
-      id: 'Jawaban siswa hilang semua saat koneksi putus di tengah ujian.',
-    },
-    forWho: { en: 'Schools and course centers', id: 'Sekolah dan tempat kursus' },
-    speaks: 'id',
-    situation: {
-      en: "During an online exam or quiz, a student's connection drops halfway and every answer is gone. Students panic, and teachers scramble to redo the exam.",
-      id: 'Saat ujian atau kuis online, koneksi siswa putus di tengah jalan dan semua jawaban hilang. Siswa panik, guru kerepotan mengulang ujian.',
-    },
-    what: {
-      en: "A class platform that saves exam answers on the student's device. If the internet drops, students can keep going to the end, and the answers send themselves once they're back online.",
-      id: 'Platform kelas yang menyimpan jawaban ujian di perangkat siswa. Kalau internet putus, siswa tetap bisa melanjutkan sampai selesai, dan jawabannya terkirim sendiri saat tersambung lagi.',
-    },
-    changes: {
-      en: [
-        "Exam answers aren't lost when the connection drops",
-        'Four separate roles: admin, teacher, student and parent',
-        'Exams run in an orderly way, without connection drama',
-      ],
-      id: [
-        'Jawaban ujian tidak hilang saat koneksi putus',
-        'Empat peran terpisah: admin, guru, siswa, dan orang tua',
-        'Ujian berjalan tertib tanpa drama koneksi putus',
-      ],
-    },
-    tryIt: {
-      en: [
-        'Click "Buka Dashboard Andi" (open Andi\'s student page).',
-        'Open "Ujian & Kuis CBT" (exams), press "Mulai Kerjakan" (start) and answer two questions.',
-        'Turn off your internet and reload. Both answers are still there.',
-      ],
-      id: [
-        'Klik "Buka Dashboard Andi".',
-        'Buka "Ujian & Kuis CBT", tekan "Mulai Kerjakan", lalu jawab dua soal.',
-        'Matikan internet, lalu muat ulang. Kedua jawaban masih ada.',
-      ],
-    },
-    builtWith: ['React', 'TypeScript', 'PWA', 'tRPC', 'Tailwind CSS'],
-    url: 'https://lms.aldyalfarisy.my.id/',
-    poster: '/demos/lms/poster.webp',
-    poster800: '/demos/lms/poster-800.webp',
-    phone: '/demos/lms/phone.webp',
-    building3d: 'bld_lms',
-    metaDescription: {
-      en: "A demo online class platform that saves exam answers on the student's device, so they survive a dropped connection.",
-      id: 'Demo kelas online yang menyimpan jawaban ujian di perangkat siswa, jadi tetap aman saat koneksi putus.',
-    },
-  },
-  {
-    slug: 'kavana',
-    name: 'KAVANA',
-    headline: {
-      en: 'An online store you can try all the way to delivery',
-      id: 'Toko online yang bisa dicoba sampai pesanan dikirim',
-    },
-    problem: {
-      en: "You want to sell online, but can't picture how the store would run.",
-      id: 'Mau jualan online, tapi belum terbayang bagaimana tokonya berjalan.',
-    },
-    forWho: { en: 'Brands selling online', id: 'Brand yang jualan online' },
-    speaks: 'id',
-    situation: {
-      en: "Many sample online stores stop at the product page. You can pick items, but paying and shipping are missing, so it's hard to picture what running a real online store feels like.",
-      id: 'Banyak contoh toko online cuma berhenti di etalase. Barang bisa dipilih, tapi bayar dan kirimnya tidak lengkap, jadi susah membayangkan rasanya menjalankan toko online sungguhan.',
-    },
-    what: {
-      en: 'An online store you can try from start to finish: create an account, use a promo code, pay (simulated), read the confirmation email, and see the order shipped with a tracking number.',
-      id: 'Toko online yang bisa dicoba dari awal sampai akhir: daftar akun, pakai kode promo, bayar (simulasi), baca email konfirmasi, sampai pesanan dikirim lengkap dengan nomor resi.',
-    },
-    changes: {
-      en: [
-        'You can feel how an online store runs before you decide to build one',
-        'Promo codes are calculated the same way on every screen',
-        'Item prices are saved with each order, so later price changes do not rewrite old reports',
-      ],
-      id: [
-        'Anda bisa merasakan jalannya toko online sebelum memutuskan membangun',
-        'Kode promo dihitung dengan cara yang sama di setiap layar',
-        'Harga barang disimpan bersama pesanan, jadi perubahan harga tidak merusak laporan lama',
-      ],
-    },
-    tryIt: {
-      en: [
-        'Open a product and press "Tambah ke Keranjang" (add to cart), then go to checkout.',
-        'On the login page, press "Isi otomatis" (fill in) next to a demo account, then "Masuk" (log in).',
-        'Enter the promo code KAVANA10 and finish with a simulated payment.',
-      ],
-      id: [
-        'Buka satu produk dan tekan "Tambah ke Keranjang", lalu lanjut ke checkout.',
-        'Di halaman login, tekan "Isi otomatis" di samping akun demo, lalu "Masuk".',
-        'Masukkan kode promo KAVANA10 dan selesaikan dengan pembayaran simulasi.',
-      ],
-    },
-    builtWith: ['Next.js', 'TypeScript', 'Prisma', 'SQLite', 'Tailwind CSS'],
-    url: 'https://kavana.aldyalfarisy.my.id/',
-    poster: '/demos/kavana/poster.webp',
-    poster800: '/demos/kavana/poster-800.webp',
-    phone: '/demos/kavana/phone.webp',
-    building3d: 'bld_kavana',
-    metaDescription: {
-      en: 'A demo online store you can try end to end: sign up, promo code, simulated payment and a tracking number.',
-      id: 'Demo toko online yang bisa dicoba dari awal: daftar, kode promo, pembayaran simulasi, sampai nomor resi.',
     },
   },
 ] as const;

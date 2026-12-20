@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { DEMOS } from '../../content/demos';
-import { ROUTES, SLUGS } from '../routes';
+import { PROTOS, ROUTES, SLUGS } from '../routes';
 
 for (const route of ROUTES) {
   test(`loads ${route}`, async ({ page }) => {
@@ -26,11 +26,29 @@ for (const route of ROUTES) {
   });
 }
 
-test('home shows three main demos and four more, each labeled demo', async ({ page }) => {
+test('home shows three working demos and seven design prototypes, each labeled', async ({ page }) => {
   await page.goto('/');
-  const cards = page.locator('article.demo-card, .more-row');
-  await expect(cards).toHaveCount(7);
-  for (let i = 0; i < 7; i++) await expect(cards.nth(i)).toContainText('Demo');
+  const demos = page.locator('article.demo-card');
+  await expect(demos).toHaveCount(3);
+  for (let i = 0; i < 3; i++) await expect(demos.nth(i)).toContainText('Working demo');
+  const protos = page.locator('.proto');
+  await expect(protos).toHaveCount(7);
+  for (let i = 0; i < 7; i++) await expect(protos.nth(i)).toContainText('Design prototype');
+});
+
+test('each prototype opens with the bar back to the portfolio', async ({ page }) => {
+  for (const slug of PROTOS) {
+    const errors: string[] = [];
+    page.removeAllListeners('pageerror');
+    page.on('pageerror', (e) => errors.push(`${slug}: ${e.message}`));
+    const res = await page.goto(`/prototypes/${slug}/`);
+    expect(res?.status()).toBe(200);
+    const back = page.locator('#lvl-proto a');
+    await expect(back).toHaveText('Back to portfolio');
+    await expect(back).toHaveAttribute('href', '/#work');
+    await expect(page.locator('#lvl-proto')).toContainText('Design prototype');
+    expect(errors).toEqual([]);
+  }
 });
 
 test('hero promises, and how I work never counts in weeks', async ({ page }) => {
@@ -72,7 +90,7 @@ test('every case study gives three steps and the demo, unless the demo is down',
     }
     await expect(page.locator('#try ol li')).toHaveCount(3);
     const href = await open.getAttribute('href');
-    expect(href).toMatch(/^https:\/\/([a-z]+\.aldyalfarisy\.my\.id|sokaraaccountingdemo\.netlify\.app)\//);
+    expect(href).toMatch(/^https:\/\/[a-z]+\.aldyalfarisy\.my\.id\//);
   }
 });
 
@@ -83,7 +101,7 @@ test('unknown route renders level not found', async ({ page }) => {
 });
 
 test('no horizontal overflow at any width', async ({ page }) => {
-  for (const route of ['/?no3d', '/id?no3d', '/work/accounting', '/id/karya/sanctuary']) {
+  for (const route of ['/?no3d', '/id?no3d', '/work/hrms', '/id/karya/sanctuary']) {
     await page.goto(route);
     for (const width of [320, 360, 480, 640, 768, 900, 1024, 1280, 1920]) {
       await page.setViewportSize({ width, height: 800 });
@@ -118,7 +136,7 @@ test('mobile menu opens, closes with Escape, and reaches every section', async (
 test('tap targets in header, footer and cards are at least 44px', async ({ page }) => {
   await page.goto('/?no3d');
   const small = await page.evaluate(() =>
-    [...document.querySelectorAll('header a, header button, footer a, .demo-card a, .more-row a, [data-tabs] a, #hero a, #contact a, #about a')]
+    [...document.querySelectorAll('header a, header button, footer a, .demo-card a, .proto a.more-link, [data-tabs] a, #hero a, #contact a, #about a')]
       .filter((el) => (el as HTMLElement).offsetParent !== null || getComputedStyle(el).position === 'fixed')
       .map((el) => ({ t: el.textContent, r: el.getBoundingClientRect() }))
       .filter(({ r }) => r.width > 0 && (r.height < 44 || r.width < 44))

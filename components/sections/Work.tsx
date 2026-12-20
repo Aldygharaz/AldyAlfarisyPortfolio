@@ -2,13 +2,13 @@ import Link from 'next/link';
 import { Moment } from '@/components/ui/Moment';
 import { SheetTabs } from '@/components/ui/SheetTabs';
 import { DEMOS, getDemo, type DemoSlug } from '@/content/demos';
+import { PROTOTYPES, protoHref, protoPoster } from '@/content/prototypes';
 import { getDict, routes, type Lang } from '@/lib/i18n';
 
 // Urutan dari yang paling cepat dimengerti orang yang belum pernah melihat situs ini.
 const MAIN: DemoSlug[] = ['sanctuary', 'hrms', 'pos-evo'];
-const REST: DemoSlug[] = ['accounting', 'crm', 'kavana', 'lms'];
 
-if (MAIN.length + REST.length !== DEMOS.length) throw new Error('Ada demo yang tidak tampil di beranda');
+if (MAIN.length !== DEMOS.length) throw new Error('Ada demo yang tidak tampil di beranda');
 
 export function Work({ lang }: { lang: Lang }) {
   const t = getDict(lang).work;
@@ -42,17 +42,20 @@ export function Work({ lang }: { lang: Lang }) {
       <div id="demo-more" className="more">
         <div className="wrap">
           <h3 className="title">{t.moreTitle}</h3>
-          <ul className="more-list">
-            {REST.map((slug) => getDemo(slug)!).map((d) => (
-              <li key={d.slug} className="more-row">
-                <p className="text-xl font-bold leading-snug md:text-2xl">{d.problem[lang]}</p>
-                <p>
-                  {t.forWho} {d.forWho[lang].toLowerCase()}
-                  <span className="block">{t.demo}: {d.name}</span>
-                </p>
-                <Link prefetch={false} href={`${routes.work(lang, d.slug)}${d.down ? '' : '#try'}`} aria-label={`${d.down ? t.look : t.tryDemo}: ${d.name}`} className="more-link link">
-                  {d.down ? t.look : t.tryDemo}
-                </Link>
+          <p className="mt-3 max-w-[60ch] text-lg">{t.moreNote}</p>
+          <ul className="proto-list">
+            {PROTOTYPES.map((p) => (
+              <li key={p.slug} className="proto">
+                <a href={protoHref(p.slug)} className="proto-pic" tabIndex={-1} aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={protoPoster(p.slug)} srcSet={`${protoPoster(p.slug, true)} 480w, ${protoPoster(p.slug)} 960w`} sizes="(min-width: 900px) 45vw, 92vw" width={960} height={600} loading="lazy" decoding="async" alt="" />
+                </a>
+                <div className="proto-text">
+                  <p className="text-xl font-bold leading-snug md:text-2xl">{p.problem[lang]}</p>
+                  <p className="mt-2">{t.forWho} {p.forWho[lang].toLowerCase()}</p>
+                  <p className="mt-3">{t.prototype}: {p.name}</p>
+                  <a href={protoHref(p.slug)} aria-label={`${t.openPrototype}: ${p.name}`} className="more-link link">{t.openPrototype}</a>
+                </div>
               </li>
             ))}
           </ul>
