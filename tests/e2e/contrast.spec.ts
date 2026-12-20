@@ -45,7 +45,12 @@ async function audit(page: Page) {
       const lum = (r: number, gr: number, b: number) => 0.2126 * lin(r) + 0.7152 * lin(gr) + 0.0722 * lin(b);
       const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
       const read = (x: number, y: number, w: number, h: number) => {
-        const d = g.getImageData(Math.round(x * k), Math.round(y * k), Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))).data;
+        // dibatasi di dalam gambar: piksel di luar gambar terbaca hitam, dan teks di tepi layar jadi gagal palsu
+        const x0 = Math.min(img.width - 1, Math.max(0, Math.round(x * k)));
+        const y0 = Math.min(img.height - 1, Math.max(0, Math.round(y * k)));
+        const x1 = Math.min(img.width, Math.max(x0 + 1, Math.round((x + w) * k)));
+        const y1 = Math.min(img.height, Math.max(y0 + 1, Math.round((y + h) * k)));
+        const d = g.getImageData(x0, y0, x1 - x0, y1 - y0).data;
         const out: number[] = [];
         for (let i = 0; i < d.length; i += 4) out.push(lum(d[i], d[i + 1], d[i + 2]));
         return out;
