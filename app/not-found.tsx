@@ -7,7 +7,7 @@ export const metadata = { title: `${en.notFound.title} · LVL1000AI`, robots: { 
 
 export default function NotFound() {
   return (
-    <main id="main" className="on-blue flex min-h-[100svh] flex-col">
+    <main id="main" className="on-sky flex min-h-[100svh] flex-col">
       <div className="wrap flex flex-1 flex-col justify-between gap-12 py-8">
         <Logo />
         <div>

@@ -33,11 +33,11 @@ export function MobileMenu({ label, links }: { label: string; links: { href: str
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((v) => !v)}
-        className="h-14 px-3 font-semibold hover:bg-head aria-expanded:bg-ink aria-expanded:text-white"
+        className="nav-link aria-expanded:bg-ink aria-expanded:text-white"
       >
         {label}
       </button>
-      <ul id="mobile-menu" hidden={!open} className="absolute inset-x-0 top-14 border-t border-line bg-paper pb-2 border-b">
+      <ul id="mobile-menu" hidden={!open} className="absolute inset-x-3 top-14 border border-line bg-paper pb-2">
         {links.map((l) => (
           <li key={l.href}>
             <a

@@ -1,6 +1,7 @@
 // Memotret momen penting tiap demo utama: node scripts/demo-shots.cjs [slug ...]
 // Hasil: public/demos/<slug>/moment-<lang>[-m].webp dan content/shots.json (tempat sorotan, dalam pecahan gambar).
 // Versi EN untuk demo berbahasa Indonesia: hanya label yang terlihat di potongan yang diterjemahkan, isinya tidak diubah.
+require('./low-priority.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');

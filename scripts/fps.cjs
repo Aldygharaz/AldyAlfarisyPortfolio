@@ -1,4 +1,5 @@
 // Ukur FPS scene 3D di GPU asli, dari build produksi (out/): node scripts/fps.cjs
+require('./low-priority.cjs');
 const http = require('http');
 const handler = require('serve-handler');
 const { chromium } = require('playwright');

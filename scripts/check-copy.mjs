@@ -49,6 +49,14 @@ for (const root of ROOTS) {
     }
   }
 }
+// Cara kerja tidak boleh menjanjikan hitungan minggu: versi pertama paling lama 3 hari (keputusan Bos, 19 Des 2026).
+for (const f of ['content/en.ts', 'content/id.ts']) {
+  const how = readFileSync(f, 'utf8').match(/\n  how: \{[\s\S]*?\n  \},/)?.[0] ?? '';
+  if (/week|minggu/i.test(how)) {
+    fails++;
+    console.log(`✗ ${f}: cara kerja menyebut minggu`);
+  }
+}
 if (fails) {
   console.log(`\n${fails} pelanggaran aturan teks.`);
   process.exit(1);

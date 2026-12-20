@@ -1,5 +1,6 @@
 // Screenshot cerita 3D per keadaan, plus satu lembar kontak.
 // node scripts/scenes.cjs <prefix> [lebar,lebar] [s,s,...] ; BASE=http://localhost:3000 dan R=/id?3d bila perlu
+require('./low-priority.cjs');
 const { chromium } = require('playwright');
 const sharp = require('sharp');
 const SIZES = { 390: 844, 768: 1024, 1024: 768, 1440: 900, 1920: 1080 };

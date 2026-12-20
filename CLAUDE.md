@@ -1,6 +1,6 @@
 # LVL1000AI Web
 
-Situs portofolio LVL1000AI · Applied AI (Aldy Alfarisy). Rencana lengkap: `docs/PLAN.md`. Kerjakan **satu fase, satu laporan**.
+Situs portofolio LVL1000AI (Aldy Alfarisy). Tidak lagi memakai label "Applied AI": demo belum punya AI. Rencana lengkap: `docs/PLAN.md`. Kerjakan **satu fase, satu laporan**.
 
 ## Aturan yang tidak boleh dilanggar (PLAN 2)
 1. Tanpa harga di mana pun.
@@ -21,6 +21,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - `npm run build`: static export ke `out/`, lalu `scripts/postbuild.mjs` (salinan payload prefetch Next 16.5) dan `scripts/check-copy.mjs` (aturan teks).
 - `npm test`: Playwright (desktop 1440 dan HP 390), termasuk axe. Butuh `out/` terbaru.
 - Screenshot laporan: `MSYS_NO_PATHCONV=1 node scripts/shot.cjs <prefix> / /work/hrms` (server `npx serve out -l 4173` harus jalan). `FULL=0` untuk viewport saja, `W=768,1024` untuk lebar tambahan. Cerita 3D: `node scripts/scenes.cjs <prefix> [1440,390] [0,1,2.5]`. FPS: `node scripts/fps.cjs`.
+- Headless Chrome paling banyak setengah CPU: Playwright 4 worker dengan prioritas rendah (`playwright.config.ts`), skrip memanggil `scripts/low-priority.cjs`. Jangan jalankan Lighthouse dan Playwright bersamaan.
 - Lighthouse ringkas: `MSYS_NO_PATHCONV=1 node scripts/lh.cjs "/?3d"` (`REAL=1` throttling sungguhan, `PRESET=desktop`, `TASKS=1`).
 - Lighthouse: `CHROME_PATH=<chromium playwright> npx lighthouse@12 http://localhost:4173/ --chrome-flags=--headless=new`.
 
@@ -32,7 +33,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 ## Desain (antislop)
 - Arah visual: `DESIGN.md`. Baca dulu sebelum mengubah UI, teks, atau scene. `DESIGN.md` mengalahkan PLAN 4 dan 6 (orbit, kota, dan tema gelap sudah tidak dipakai).
 - Filter: skill di `.claude/skills/antislop*` (dari github.com/miqdadbadjuber/anti-slop, v4.1.0, MIT). Audit disimpan di `anti-slop/`.
-- Tidak ada: gradasi, glow, blur, bayangan, sudut membulat, monospace, label kapital di atas judul, panah di tombol.
+- Tidak ada: gradasi, glow, blur, bayangan, sudut membulat (kecuali navbar kapsul, keputusan Bos 19 Des 2026), monospace, label kapital di atas judul, panah di tombol.
 
 ## Catatan teknis
 - Satu sumber: teks di `content/en.ts` dan `content/id.ts`, demo di `content/demos.ts`, fakta di `content/site.ts`, token warna di `styles/tokens.css`, rute EN/ID di `lib/i18n.ts`.
@@ -41,9 +42,10 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - Menambah keadaan: tambah entri di `DEFS` (`states.ts`). Teks tidak boleh berbagi tempat dengan sel; jalankan `npx playwright test contrast`.
 - Demo utama: dinding mendarat di `[data-screen]` (`components/ui/Moment.tsx`), lalu scene memasang `data-landed` dan gambar HTML-nya tampil. Tanpa 3D, gambar, sorotan, dan kalimatnya langsung ada.
 - Scene berhenti menggambar kalau tidak ada gulir atau kursor.
+- 3D baru disiapkan setelah font siap dan LCP tercatat (`SheetCanvas.tsx`), supaya elemen LCP tetap H1.
 - `want-3d` dipasang skrip di `app/layout.tsx` sebelum paint, `has-3d` setelah frame pertama. Tanpa `want-3d`, gambar diam di `public/story/` yang tampil. `?3d` memaksa 3D, `?no3d` mematikannya.
 - Mengubah scene, sosok, atau judul: build, `node scripts/stills.cjs` (memotret ulang `public/story` dan `public/og`), lalu build lagi.
-- Sosok Aldy: `content/portrait-cells.json`, dibuat `scripts/portrait-cells.mjs`. Sekarang baru garis luar (siluet). Untuk foto asli pakai `--photo`.
+- Foto Aldy: `node scripts/photo.mjs` (dari `photo/`, tidak di-commit) menulis `public/photo/*.webp`, hanya dipakai di About. Hero memakai folder dari sel (`components/story/folder.ts`) berisi tangkapan layar demo dari `public/story/folder-demos.webp` (`node scripts/folder-demos.mjs` setelah poster demo berubah). Gambarnya baru dimuat setelah `load`, supaya LCP tetap H1. `content/portrait-cells.json` tinggal dipakai untuk ukuran grid sel (48 x 40). Kotak level di header sudah dihapus.
 - Root layout tunggal (`<html lang="en">`); `/id` menyetel `lang="id"` lewat skrip kecil di `app/id/layout.tsx`, dan `Shell` memberi atribut `lang` per halaman.
 - Font: Archivo variabel (lebar dan tebal) lewat `next/font/local`.
 - Proof "[N] automated checks" diisi lewat `SITE.automatedChecks` setelah Fase 5. Selama `null`, barisnya tidak tampil.

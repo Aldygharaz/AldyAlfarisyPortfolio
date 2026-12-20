@@ -3,7 +3,6 @@
 export const SITE = {
   url: 'https://www.aldyalfarisy.xyz',
   brand: 'LVL1000AI',
-  brandLong: 'LVL1000AI · Applied AI',
   person: 'Aldy Alfarisy',
   email: 'aldyalfarisy24@gmail.com',
   whatsapp: '6281410538887',

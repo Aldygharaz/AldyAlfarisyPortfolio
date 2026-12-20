@@ -2,9 +2,9 @@
 
 export const en = {
   meta: {
-    title: 'Aldy Alfarisy · LVL1000AI · Applied AI for real businesses',
+    title: 'Aldy Alfarisy · LVL1000AI · Simple apps for small businesses',
     description:
-      'I turn the messy spreadsheets your business runs on into simple web apps, with AI doing the boring parts. Seven demo systems, each built around one everyday problem.',
+      'I build small web apps for businesses that have outgrown their spreadsheets. First version in 3 days, fixed scope in writing, 30 days of free bug fixes. Seven demo systems to try.',
     ogLocale: 'en_US',
   },
   nav: {
@@ -20,19 +20,20 @@ export const en = {
     menu: 'Menu',
   },
   hero: {
-    h1: 'Spreadsheets are level 1. Systems are level 1000.',
-    sub: "I'm Aldy Alfarisy. I turn the messy spreadsheets your business runs on into simple web apps, with AI doing the boring parts.",
-    ctaPrimary: 'Send me your spreadsheet',
+    h1: 'I turn your spreadsheets into simple apps your team actually uses.',
+    sub: "I'm Aldy Alfarisy. I build small web apps for businesses that have outgrown their spreadsheets. Remote from Indonesia, in English.",
+    promises: ['First version in 3 days', 'Fixed scope in writing', '30 days of free bug fixes'],
+    figureNote: 'Three of my seven demos. Try them below.',
+    ctaPrimary: 'Chat on WhatsApp',
     ctaSecondary: 'Try the demos',
-    mailSubject: 'My spreadsheet',
-    portraitAlt: 'Silhouette of Aldy Alfarisy built from spreadsheet cells',
+    whatsappText: "Hi Aldy, I'd like to talk about my spreadsheet.",
   },
   levelUp: {
     title: 'From sheet to system',
     lines: [
       'Five people edit the same sheet. Someone breaks a formula. Nobody knows when.',
       'I map how the work actually flows, then build the rules the sheet never had.',
-      "What's left is a small app your team opens every morning, and a weekly summary written by AI.",
+      "What's left is a small app your team opens every morning.",
     ],
   },
   work: {
@@ -55,19 +56,28 @@ export const en = {
   how: {
     title: 'How I work',
     steps: [
-      { title: 'Send a sample', body: 'A short call, and you share the spreadsheet that hurts most.' },
-      { title: 'Get a written spec', body: 'One to two pages and a clear quote before any work starts.' },
-      { title: 'Watch it get built', body: 'Weekly video updates. Everything is tested before you see it.' },
-      { title: 'Hand over', body: "Two rounds of changes, a short guide, and it's yours." },
+      { title: 'Free 30 minute call', body: 'You show me the spreadsheet that hurts most.' },
+      { title: 'Fixed written scope', body: 'One or two pages, agreed before any work starts.' },
+      { title: 'First version in 3 days', body: "You click through a working version, then I send updates every day until it's done." },
+      { title: 'Tested, secured, handed over', body: 'Logins, access per person and daily backups are checked before you get it. Bugs in the first 30 days are fixed free.' },
     ],
   },
   about: {
-    title: "Hi, I'm Aldy",
+    title: "Who you'll work with",
     paragraphs: [
-      "I'm Aldy. I studied economics, ran a small food business, and planned what to buy from my own Excel sales sheet. Later I built dashboards for overseas clients as a freelance analyst.",
-      'Now I build business software by directing AI coding agents. I write the spec, design the data and test the result. The AI types the code.',
+      "I studied economics and ran a small food business on my own Excel sheet, then built dashboards for overseas clients as a freelance analyst. I know what it's like when the whole business lives in one file.",
+      'Today I write the spec, design the data and test every screen. AI coding agents type the code, and I review and fix it before you see it.',
     ],
-    photoAlt: 'Silhouette of Aldy Alfarisy, a placeholder until his photo is ready',
+    trustTitle: 'What you can count on',
+    trust: [
+      { title: 'One person, start to finish.', body: 'The person on the call is the person who builds and supports it.' },
+      { title: 'You own everything.', body: 'The code, the data and the accounts are in your name.' },
+      { title: 'Plain English.', body: 'No jargon. You see working screens, not reports.' },
+      { title: 'An honest no.', body: "If a better spreadsheet solves it, I'll tell you." },
+    ],
+    factsTitle: 'Working with me',
+    facts: ['Based in Indonesia (GMT+7)', 'Works in English', 'Talk on WhatsApp', 'Same-day replies on weekdays'],
+    photoAlt: 'Aldy Alfarisy in a dark suit, holding out his hand',
   },
   proof: {
     title: 'What I can show you',
@@ -82,8 +92,9 @@ export const en = {
   contact: {
     h2: 'Send me the one task that eats most of your week.',
     sub: "I'll tell you honestly whether a system is worth it.",
-    email: 'Email me',
-    whatsapp: 'WhatsApp',
+    privacy: 'A copy with fake data is fine. Happy to sign an NDA.',
+    email: 'Or email me',
+    whatsapp: 'Chat on WhatsApp',
     mailSubject: 'The task that eats my week',
     whatsappText: 'Hi Aldy, here is the task that eats most of my week:',
   },
@@ -110,9 +121,9 @@ export const en = {
     openDemo: 'Open the demo',
   },
   notFound: {
-    title: 'Level not found',
+    title: 'Page not found',
     body: 'This page does not exist.',
-    home: 'Back to level 1',
+    home: 'Back to the home page',
   },
 } as const;
 

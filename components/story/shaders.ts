@@ -65,9 +65,9 @@ void main() {
 
   vColor = uFlip > 0.5 ? (late ? c1 : c0) : mix(c0, c1, t);
   if (vColor.r < 0.1) vColor.rgb = mix(vColor.rgb, vec3(1.0), near * 0.3);
-  // teks meredup, berganti, lalu muncul lagi
-  bool same = abs(i0.x - i1.x) < 0.5;
-  float ink = same ? mix(i0.y, i1.y, t) : (late ? i1.y : i0.y) * abs(t - 0.5) * 2.0;
+  // teks hanya ada saat sel diam: hilang di awal gerak, muncul lagi setelah sel tiba
+  float still = max(1.0 - smoothstep(0.0, 0.1, t), smoothstep(0.9, 1.0, t));
+  float ink = (late ? i1.y : i0.y) * still;
   vInfo = vec3(late ? i1.x : i0.x, ink, mix(i0.z, i1.z, t));
   vTex = uFlip > 0.5 ? (late ? r1.w : r0.w) : mix(r0.w, r1.w, t);
   vSlot = late ? 1 : 0;

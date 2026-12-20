@@ -33,6 +33,20 @@ test('home shows three main demos and four more, each labeled demo', async ({ pa
   for (let i = 0; i < 7; i++) await expect(cards.nth(i)).toContainText('Demo');
 });
 
+test('hero promises, and how I work never counts in weeks', async ({ page }) => {
+  for (const [route, promises] of [
+    ['/?no3d', ['First version in 3 days', 'Fixed scope in writing', '30 days of free bug fixes']],
+    ['/id?no3d', ['Versi pertama dalam 3 hari', 'Scope tertulis dan tetap', 'Perbaikan bug gratis 30 hari']],
+  ] as const) {
+    await page.goto(route);
+    const items = page.locator('#hero .hero-promises li');
+    await expect(items).toHaveText([...promises]);
+    await expect(page.locator('#hero .hero-note a')).toHaveAttribute('href', '#work');
+    await expect(page.locator('#how')).not.toContainText(/week|minggu/i);
+    await expect(page.locator('#about .trust li')).toHaveCount(4);
+  }
+});
+
 test('language switch keeps the same case study', async ({ page }) => {
   await page.goto('/work/hrms');
   await page.locator('header a[hreflang="id"]').click();
@@ -41,10 +55,10 @@ test('language switch keeps the same case study', async ({ page }) => {
   await expect(page).toHaveURL(/\/work\/hrms$/);
 });
 
-test('primary CTA opens email with a subject', async ({ page }) => {
+test('primary CTA opens WhatsApp with a message', async ({ page }) => {
   await page.goto('/');
-  const href = await page.getByRole('link', { name: 'Send me your spreadsheet' }).first().getAttribute('href');
-  expect(href).toMatch(/^mailto:aldyalfarisy24@gmail\.com\?subject=/);
+  const href = await page.getByRole('link', { name: 'Chat on WhatsApp' }).first().getAttribute('href');
+  expect(href).toMatch(/^https:\/\/wa\.me\/6281410538887\?text=/);
 });
 
 test('every case study gives three steps and the demo, unless the demo is down', async ({ page }) => {
@@ -65,7 +79,7 @@ test('every case study gives three steps and the demo, unless the demo is down',
 test('unknown route renders level not found', async ({ page }) => {
   const res = await page.goto('/does-not-exist');
   expect(res?.status()).toBe(404);
-  await expect(page.locator('h1')).toHaveText('Level not found');
+  await expect(page.locator('h1')).toHaveText('Page not found');
 });
 
 test('no horizontal overflow at any width', async ({ page }) => {

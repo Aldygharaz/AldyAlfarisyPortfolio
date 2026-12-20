@@ -1,10 +1,12 @@
 // Salinan token warna untuk kanvas 3D. Sumber utama: styles/tokens.css (nilai harus sama).
 export const C = {
-  blue: '#1141e4',
-  blueDeep: '#0a2fb3',
-  ink: '#0b1437',
+  sky: '#eaf4ff',
+  cell: '#3d8bff',
+  blue: '#1f6feb',
+  blueDeep: '#1658c9',
+  ink: '#0b1f3a',
   paper: '#ffffff',
-  head: '#dde6ff',
-  line: '#b9c6ee',
+  head: '#dcebff',
+  line: '#bcd3f2',
   mark: '#ffd84a',
 } as const;

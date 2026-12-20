@@ -11,7 +11,7 @@ async function ready(page: Page, path = '/') {
 
 test('3D layer never blocks clicks on content', async ({ page }) => {
   await ready(page);
-  for (const sel of ['#hero a[href^="mailto:"]', '.demo-card .btn', '[data-tabs] a', '#contact a[href^="mailto:"]']) {
+  for (const sel of ['#hero a[href^="https://wa.me"]', '.demo-card .btn', '[data-tabs] a', '#contact a[data-mail]']) {
     const el = page.locator(sel).first();
     await el.scrollIntoViewIfNeeded();
     const hit = await el.evaluate((node) => {
@@ -23,7 +23,7 @@ test('3D layer never blocks clicks on content', async ({ page }) => {
   }
 });
 
-test('hero text always sits on blue while it scrolls away', async ({ page }) => {
+test('hero text always sits on a light background while it scrolls away', async ({ page }) => {
   await ready(page);
   await page.addStyleTag({ content: '.hero-copy *, .step-cell { visibility: hidden !important }' });
   const bottom = await page.locator('.hero-copy').evaluate((el) => el.getBoundingClientRect().bottom);
@@ -35,7 +35,7 @@ test('hero text always sits on blue while it scrolls away', async ({ page }) => 
     const height = box.y + box.height - y;
     if (height < 4) continue;
     const png = await page.screenshot({ clip: { x: box.x, y, width: box.width, height } });
-    // piksel paling terang di belakang teks harus tetap memberi kontras 4,5:1 terhadap putih
+    // piksel paling gelap di belakang teks harus tetap memberi kontras 4,5:1 terhadap warna teks (--ink)
     const worst = await page.evaluate(async (b64) => {
       const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
       const c = new OffscreenCanvas(img.width, img.height);
@@ -43,9 +43,10 @@ test('hero text always sits on blue while it scrolls away', async ({ page }) => 
       g.drawImage(img, 0, 0);
       const d = g.getImageData(0, 0, img.width, img.height).data;
       const lin = (v: number) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
-      let max = 0;
-      for (let i = 0; i < d.length; i += 4) max = Math.max(max, 0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2]));
-      return 1.05 / (max + 0.05);
+      let min = 1;
+      for (let i = 0; i < d.length; i += 4) min = Math.min(min, 0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2]));
+      const ink = 0.2126 * lin(0x0b) + 0.7152 * lin(0x1f) + 0.0722 * lin(0x3a);
+      return (min + 0.05) / (ink + 0.05);
     }, png.toString('base64'));
     expect(worst, `gulir ${part}`).toBeGreaterThanOrEqual(4.5);
   }
@@ -86,7 +87,13 @@ test('without 3D all content and pictures stay', async ({ page }) => {
   await page.goto('/?no3d');
   await page.waitForTimeout(1500);
   await expect(page.locator('html')).not.toHaveClass(/want-3d|has-3d/);
-  await expect(page.locator('.dom-portrait:visible')).toHaveCount(1);
+  // folder hero tampil sebagai SVG, foto About tetap ada
+  await expect(page.locator('.hero-folder')).toBeVisible();
+  for (const img of await page.locator('.about-photo').all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect(img).toBeVisible();
+    await expect.poll(() => img.evaluate((n: HTMLImageElement) => n.naturalWidth)).toBeGreaterThan(0);
+  }
   await expect(page.locator('.step-still img')).toHaveCount(3);
   for (const img of await page.locator('.step-still img').all()) {
     await img.scrollIntoViewIfNeeded();
@@ -98,7 +105,7 @@ test('without 3D all content and pictures stay', async ({ page }) => {
     await expect(img).toBeVisible();
     await expect.poll(() => img.evaluate((n: HTMLImageElement) => n.naturalWidth)).toBeGreaterThan(0);
   }
-  await expect(page.getByRole('link', { name: 'Send me your spreadsheet' }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Chat on WhatsApp' }).first()).toBeVisible();
 });
 
 test('falls back to still pictures when the 3D chunk fails', async ({ page }) => {
@@ -171,5 +178,16 @@ test('menu links land on a finished scene with its heading visible', async ({ pa
     await page.evaluate((h) => (location.hash = h), id);
     await page.waitForTimeout(2500);
     await expect(page.locator(`#${id}-title`), id).toBeInViewport({ ratio: 0.9 });
+  }
+});
+
+test('the menu marks the section being read', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'menu HP tersembunyi di balik tombol Menu');
+  await page.goto('/?no3d');
+  for (const id of ['work', 'how', 'about', 'contact']) {
+    await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+    await page.evaluate((id) => document.getElementById(id)!.scrollIntoView({ block: 'start', behavior: 'instant' }), id);
+    await expect(page.locator(`header a[data-spy="${id}"]`)).toHaveAttribute('data-on', '');
+    await expect(page.locator('header a[data-on]')).toHaveCount(1);
   }
 });

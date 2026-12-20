@@ -7,7 +7,7 @@ import '@/styles/globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  applicationName: SITE.brandLong,
+  applicationName: SITE.brand,
   authors: [{ name: SITE.person, url: SITE.url }],
   creator: SITE.person,
   formatDetection: { telephone: false, email: false, address: false },

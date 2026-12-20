@@ -4,9 +4,9 @@ import type { Dict } from './en';
 
 export const id: Dict = {
   meta: {
-    title: 'Aldy Alfarisy · LVL1000AI · AI terapan untuk bisnis nyata',
+    title: 'Aldy Alfarisy · LVL1000AI · Aplikasi sederhana untuk usaha kecil',
     description:
-      'Spreadsheet berantakan yang menjalankan usaha Anda, saya ubah jadi aplikasi web sederhana, dengan AI yang mengerjakan bagian membosankannya. Tujuh demo, masing-masing dibuat untuk satu masalah sehari-hari.',
+      'Saya membuat aplikasi web kecil untuk usaha yang sudah kewalahan dengan spreadsheet-nya. Versi pertama dalam 3 hari, scope tertulis dan tetap, perbaikan bug gratis 30 hari. Tujuh demo untuk dicoba.',
     ogLocale: 'id_ID',
   },
   nav: {
@@ -22,19 +22,20 @@ export const id: Dict = {
     menu: 'Menu',
   },
   hero: {
-    h1: 'Spreadsheet itu level 1. Sistem itu level 1000.',
-    sub: 'Saya Aldy Alfarisy. Spreadsheet berantakan yang menjalankan usaha Anda, saya ubah jadi aplikasi web sederhana, dengan AI yang mengerjakan bagian membosankannya.',
-    ctaPrimary: 'Kirim spreadsheet Anda',
+    h1: 'Spreadsheet Anda saya ubah jadi aplikasi sederhana yang benar-benar dipakai tim.',
+    sub: 'Saya Aldy Alfarisy. Saya membuat aplikasi web kecil untuk usaha yang sudah kewalahan dengan spreadsheet-nya. Jarak jauh dari Indonesia, dalam bahasa Indonesia atau Inggris.',
+    promises: ['Versi pertama dalam 3 hari', 'Scope tertulis dan tetap', 'Perbaikan bug gratis 30 hari'],
+    figureNote: 'Tiga dari tujuh demo saya. Coba di bawah.',
+    ctaPrimary: 'Chat di WhatsApp',
     ctaSecondary: 'Coba demonya',
-    mailSubject: 'Spreadsheet saya',
-    portraitAlt: 'Siluet Aldy Alfarisy yang disusun dari sel spreadsheet',
+    whatsappText: 'Halo Aldy, saya mau ngobrol soal spreadsheet saya.',
   },
   levelUp: {
     title: 'Dari sheet ke sistem',
     lines: [
       'Lima orang mengedit sheet yang sama. Ada yang merusak rumus. Tidak ada yang tahu kapan.',
       'Saya petakan alur kerja yang sebenarnya, lalu membangun aturan yang tidak pernah dimiliki sheet itu.',
-      'Hasilnya aplikasi kecil yang dibuka tim Anda tiap pagi, dan ringkasan mingguan yang ditulis AI.',
+      'Hasilnya aplikasi kecil yang dibuka tim Anda tiap pagi.',
     ],
   },
   work: {
@@ -57,19 +58,28 @@ export const id: Dict = {
   how: {
     title: 'Cara saya bekerja',
     steps: [
-      { title: 'Kirim contoh', body: 'Ngobrol singkat, lalu Anda kirim spreadsheet yang paling bikin pusing.' },
-      { title: 'Terima spesifikasi tertulis', body: 'Satu sampai dua halaman dan penawaran yang jelas sebelum pekerjaan dimulai.' },
-      { title: 'Lihat prosesnya', body: 'Update video tiap minggu. Semuanya diuji sebelum Anda lihat.' },
-      { title: 'Serah terima', body: 'Dua putaran revisi, panduan singkat, dan sistemnya jadi milik Anda.' },
+      { title: 'Panggilan gratis 30 menit', body: 'Anda tunjukkan spreadsheet yang paling bikin pusing.' },
+      { title: 'Lingkup tertulis yang pasti', body: 'Satu sampai dua halaman, disepakati sebelum pekerjaan dimulai.' },
+      { title: 'Versi pertama dalam 3 hari', body: 'Anda mencoba versi yang sudah jalan, lalu saya kirim update setiap hari sampai selesai.' },
+      { title: 'Aman, teruji, milik Anda', body: 'Login, akses per orang, dan backup harian dicek sebelum Anda terima. Bug di 30 hari pertama diperbaiki gratis.' },
     ],
   },
   about: {
-    title: 'Halo, saya Aldy',
+    title: 'Siapa yang Anda ajak kerja',
     paragraphs: [
-      'Saya Aldy. Saya kuliah ekonomi, pernah menjalankan usaha makanan kecil, dan merencanakan belanja stok dari sheet penjualan Excel saya sendiri. Setelah itu saya membuat dashboard untuk klien luar negeri sebagai analis freelance.',
-      'Sekarang saya membangun software bisnis dengan mengarahkan AI coding agent. Saya menulis spesifikasinya, merancang datanya, dan menguji hasilnya. AI yang mengetik kodenya.',
+      'Saya kuliah ekonomi dan pernah menjalankan usaha makanan kecil dengan sheet Excel saya sendiri, lalu membuat dashboard untuk klien luar negeri sebagai analis freelance. Saya tahu rasanya kalau seluruh usaha hidup di satu file.',
+      'Sekarang saya menulis spesifikasi, merancang data, dan menguji setiap layar. AI coding agent yang mengetik kodenya, lalu saya periksa dan perbaiki sebelum Anda lihat.',
     ],
-    photoAlt: 'Siluet Aldy Alfarisy, sementara sampai fotonya siap',
+    trustTitle: 'Yang bisa Anda pegang',
+    trust: [
+      { title: 'Satu orang dari awal sampai akhir.', body: 'Yang Anda ajak bicara adalah yang membangun dan merawatnya.' },
+      { title: 'Semuanya milik Anda.', body: 'Kode, data, dan akunnya atas nama Anda.' },
+      { title: 'Bahasa sehari-hari.', body: 'Tanpa istilah teknis. Anda melihat layar yang jalan, bukan laporan.' },
+      { title: 'Berani bilang tidak.', body: 'Kalau spreadsheet yang lebih rapi sudah cukup, saya akan bilang.' },
+    ],
+    factsTitle: 'Cara kerja sama',
+    facts: ['Berbasis di Indonesia (GMT+7)', 'Bahasa Indonesia atau Inggris', 'Ngobrol lewat WhatsApp', 'Dibalas di hari yang sama, hari kerja'],
+    photoAlt: 'Aldy Alfarisy berjas gelap, mengulurkan tangan',
   },
   proof: {
     title: 'Yang bisa saya tunjukkan',
@@ -83,8 +93,9 @@ export const id: Dict = {
   contact: {
     h2: 'Kirimkan satu pekerjaan yang paling menyita minggu Anda.',
     sub: 'Saya akan bilang terus terang apakah sistemnya layak dibuat.',
-    email: 'Kirim email',
-    whatsapp: 'WhatsApp',
+    privacy: 'Salinan dengan data palsu juga boleh. Saya bersedia menandatangani NDA.',
+    email: 'Atau kirim email',
+    whatsapp: 'Chat di WhatsApp',
     mailSubject: 'Pekerjaan yang menyita minggu saya',
     whatsappText: 'Halo Aldy, ini pekerjaan yang paling menyita minggu saya:',
   },
@@ -111,8 +122,8 @@ export const id: Dict = {
     openDemo: 'Buka demonya',
   },
   notFound: {
-    title: 'Level tidak ditemukan',
+    title: 'Halaman tidak ditemukan',
     body: 'Halaman ini tidak ada.',
-    home: 'Kembali ke level 1',
+    home: 'Kembali ke beranda',
   },
 };

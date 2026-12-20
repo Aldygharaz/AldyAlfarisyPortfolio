@@ -10,8 +10,6 @@ import {
   NearestFilter,
   NoColorSpace,
   PerspectiveCamera,
-  Plane,
-  Raycaster,
   RGBAFormat,
   Scene,
   ShaderMaterial,
@@ -24,6 +22,7 @@ import {
 import { getDemo } from '@/content/demos';
 import { C } from '@/lib/tokens';
 import { fragmentShader, vertexShader } from './shaders';
+import { FOLDER, FOLDER_DEMOS } from './folder';
 import { buildStates, CELL_W, clamp01, INDEX, INFO, LABELS, mix, N, rgb, ROW_COUNT, ROWS, STATE_IDS, WALL_W, type TexId } from './states';
 import { buildMoves, LANDED, placeView, STOPS, type Frame, type Move, type View } from './timeline';
 
@@ -151,7 +150,8 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
   const load = async (id: TexId | undefined) => {
     if (!id || asked.has(id)) return;
     asked.add(id);
-    const url = id === 'app' ? getDemo('pos-evo')![small ? 'poster800' : 'poster'] : screens.get(id)!.dataset[small ? 'small' : 'large']!;
+    const url =
+      id === 'app' ? getDemo('pos-evo')![small ? 'poster800' : 'poster'] : id === 'folder' ? FOLDER_DEMOS : screens.get(id)!.dataset[small ? 'small' : 'large']!;
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`${url} ${res.status}`);
@@ -232,9 +232,18 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
 
     const fig = figure.getBoundingClientRect();
     const fy = fig.top + sy - top;
-    const hero: View = { k: Math.min(fig.height / 40.5, fig.width / 34), cx: fig.left + fig.width * (wide ? 0.52 : 0.5), cy: 0, yaw: -0.24, pitch: 0.04, x: 0, y: 0 };
-    // sosok berdiri di tepi bawah tempatnya, tanpa celah
-    hero.cy = fy + fig.height - (ROWS / 2 - 1.2) * hero.k;
+    // folder di tengah tempatnya, sedikit miring supaya tebalnya terlihat
+    const fw = (FOLDER.c1 - FOLDER.c0 + 1) * CELL_W;
+    const fh = FOLDER.r1 - FOLDER.r0 + 1;
+    const hero: View = {
+      k: Math.min((fig.width * 0.86) / fw, (fig.height * 0.86) / fh),
+      cx: fig.left + fig.width / 2,
+      cy: fy + fig.height / 2,
+      yaw: wide ? -0.16 : -0.1,
+      pitch: 0.1,
+      x: 0,
+      y: (ROWS - 1) / 2 - (FOLDER.r0 + FOLDER.r1) / 2,
+    };
     const m = mail.getBoundingClientRect();
     const strip: View = { k: m.height / 12, cx: m.left, cy: m.top + sy + m.height / 2, yaw: 0, pitch: 0, x: 0, y: 0, pinned: true };
     const onScreen = (el: HTMLElement): View => {
@@ -274,8 +283,8 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
     const k = a.k * Math.pow(b.k / a.k, t);
     const dist = vh / k / (2 * TAN);
     const live = a.pinned && b.pinned ? 0 : b.pinned ? 1 - t : 1;
-    const yaw = mix(a.yaw, b.yaw, t) + tilt.x * 0.07 * live;
-    const pitch = mix(a.pitch, b.pitch, t) - tilt.y * 0.05 * live;
+    const yaw = mix(a.yaw, b.yaw, t) + tilt.x * 0.035 * live;
+    const pitch = mix(a.pitch, b.pitch, t) - tilt.y * 0.025 * live;
     const x = mix(a.x, b.x, t);
     const y = mix(a.y, b.y, t);
     const cy = mix(a.cy - (a.pinned ? sy : 0), b.cy - (b.pinned ? sy : 0), t);
@@ -325,21 +334,13 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
     u.uCardGap.value = Math.min(110, vw * 0.12) * ratio;
   };
 
-  const ray = new Raycaster();
-  const wall = new Plane(new Vector3(0, 0, 1), 0);
-  const hit = new Vector3();
-  const point = () => {
-    ray.setFromCamera(pointer, camera);
-    if (!ray.ray.intersectPlane(wall, hit)) return;
-    hover.tx = hit.x;
-    hover.ty = hit.y;
-  };
 
   const frame = (now: number) => {
     raf = 0;
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
-    s += (target - s) * (1 - Math.exp(-dt * 7));
+    // mengikuti gulir dengan lembut, supaya gerak dinding tidak terasa menyentak
+    s += (target - s) * (1 - Math.exp(-dt * 3.5));
     if (Math.abs(target - s) < 0.0004) s = target;
     if (ready && pulse < 1) pulse = Math.min(1, pulse + dt / 1.5);
     hover.on += (hover.want - hover.on) * (1 - Math.exp(-dt * 6));
@@ -374,7 +375,6 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
   // ---------- masukan ----------
   const onScroll = () => {
     target = progress();
-    if (hover.want) point();
     wake();
   };
   const onMove = (ev: PointerEvent) => {
@@ -384,12 +384,7 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
       tilt.tx = pointer.x;
       tilt.ty = pointer.y;
     }
-    point();
-    hover.want = 1;
-    if (hover.on === 0) {
-      hover.x = hover.tx;
-      hover.y = hover.ty;
-    }
+    // sel tidak lagi menonjol di bawah kursor: hanya dinding yang sedikit miring
     wake();
   };
   const onLeave = () => {

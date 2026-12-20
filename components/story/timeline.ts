@@ -49,21 +49,23 @@ interface Stop {
 }
 
 // Kuncinya sama dengan atribut data-stop di DOM. Urutan mengikuti DOM, bukan objek ini.
+// Selain ledakan folder, lengkungan dibatasi 1,5 dan tidak ada sel yang berbalik: dua pembaca baru mengira garis-garis sel yang berbalik itu rusak.
 export const STOPS: Record<string, Stop> = {
-  hero: { state: 'me' },
-  'line-1': { state: 'messy' },
+  hero: { state: 'folder' },
+  // satu-satunya gerak besar: folder meledak jadi sheet berantakan
+  'line-1': { state: 'messy', arc: 4 },
   'line-2': { state: 'sheet' },
-  'line-3': { state: 'pos', flip: 1, arc: 1.6 },
+  'line-3': { state: 'pos', arc: 1.5 },
   // tiga demo mendarat di [data-screen], jadi tidak punya Place
-  sanctuary: { state: 'sanctuary', via: 'sanctuary-in', flip: 1, arc: 2 },
-  hrms: { state: 'hrms', via: 'hrms-in', flip: 1, arc: 3 },
-  'pos-evo': { state: 'pos-evo', via: 'pos-evo-in', flip: 1, arc: 2 },
-  'how-1': { state: 'sample', arc: 5, place: { side: 'left', shape: 'wall', yaw: 0.32, pitch: 0.2, fill: 1.35, dx: -0.1 } },
-  'how-2': { state: 'spec', arc: 5, place: { side: 'left', shape: 'page', yaw: 0.3, pitch: 0.1 } },
-  'how-3': { state: 'build', arc: 5, place: { side: 'left', shape: 'wall', yaw: 0.46, pitch: 0.26, fill: 0.94, dx: -0.02 } },
+  sanctuary: { state: 'sanctuary', via: 'sanctuary-in', arc: 1.5 },
+  hrms: { state: 'hrms', via: 'hrms-in', arc: 1.5 },
+  'pos-evo': { state: 'pos-evo', via: 'pos-evo-in', arc: 1.5 },
+  'how-1': { state: 'sample', arc: 1.5, place: { side: 'left', shape: 'wall', yaw: 0.32, pitch: 0.2, fill: 1.35, dx: -0.1 } },
+  'how-2': { state: 'spec', arc: 1.5, place: { side: 'left', shape: 'page', yaw: 0.3, pitch: 0.1 } },
+  'how-3': { state: 'build', arc: 1.5, place: { side: 'left', shape: 'wall', yaw: 0.46, pitch: 0.26, fill: 0.94, dx: -0.02 } },
   'how-4': { state: 'done', arc: 1, place: { side: 'left', shape: 'wall', yaw: 0.2, pitch: 0.14, fill: 1 } },
-  about: { state: 'about', arc: 6, by: 0.58, place: { side: 'right', shape: 'wall', yaw: 0.3, pitch: 0.03, fill: 1.55, stand: true } },
-  contact: { state: 'one', via: 'strip', arc: 4 },
+  about: { state: 'about', arc: 1.5, by: 0.58, place: { side: 'right', shape: 'wall', yaw: 0.3, pitch: 0.03, fill: 1.55, stand: true } },
+  contact: { state: 'one', via: 'strip', arc: 1.5 },
 };
 
 const SIZE = { wall: [WALL_W, ROWS], page: [PAGE.cols * CELL_W, PAGE.rows] } as const;
@@ -106,8 +108,8 @@ export function buildMoves(keys: string[], views: View[], strip: View, vh: numbe
     const flip = s.flip ?? 0;
     const arc = s.arc ?? 0;
     if (keys[i] === 'line-1') {
-      // sosok bertahan sampai teks hero lewat dari layar
-      moves.push({ a, b: s.state, from: base + 0.6, to: base + 0.97, flip, arc, va, vb });
+      // folder meledak begitu pengunjung mulai menggulir, dan sheet sudah utuh sebelum kalimat pertama terbaca
+      moves.push({ a, b: s.state, from: base + 0.02, to: base + 0.6, flip, arc, va, vb });
     } else if (keys[i] === 'contact') {
       moves.push({ a, b: 'strip', from: base + 0.2, to: base + 0.74, flip, arc, va, vb: strip });
       moves.push({ a: 'strip', b: 'one', from: base + 0.84, to: base + 0.99, flip: 0, arc: 0, va: strip, vb: strip });
