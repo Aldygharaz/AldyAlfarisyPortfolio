@@ -73,7 +73,7 @@ async function audit(page: Page) {
 }
 
 for (const path of ['/?3d', '/id?3d']) {
-  test(`teks terbaca di seluruh guliran ${path}`, async ({ page }) => {
+  test(`teks terbaca di seluruh guliran ${path}`, async ({ page }, info) => {
     // 61 potret. Tanpa kartu grafis (CI) satu potret bisa makan beberapa detik.
     test.setTimeout(480_000);
     await page.goto(path);
@@ -87,7 +87,10 @@ for (const path of ['/?3d', '/id?3d']) {
     for (let i = 0; i <= N; i++) {
       await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), (end * i) / N);
       await page.waitForTimeout(850);
-      for (const b of await audit(page)) bad.push(`${Math.round((i / N) * 100)}%: ${b}`);
+      const found = await audit(page);
+      for (const b of found) bad.push(`${Math.round((i / N) * 100)}%: ${b}`);
+      // potret bukti, supaya kegagalan di CI bisa dilihat (diunggah sebagai artefak)
+      if (found.length) await page.screenshot({ path: info.outputPath(`gulir-${Math.round((i / N) * 100)}.png`) });
     }
     expect(bad).toEqual([]);
   });
