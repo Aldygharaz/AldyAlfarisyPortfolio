@@ -11,7 +11,8 @@
   --head: #dcebff;
   --line: #bcd3f2;
   --mark: #ffd84a;
-  --wa: #128c7e;
+  --wa: #25d366;
+  --wa-deep: #1da851;
   --on-ink: #dcebff;
 
   --font-sans: var(--font-archivo), Arial, sans-serif;

@@ -17,7 +17,7 @@ export function Header({ lang, page }: { lang: Lang; page: PageKey }) {
     { href: to('contact'), label: t.nav.contact },
   ];
   return (
-    // Kapsul melayang: satu-satunya bentuk membulat di situs (DESIGN.md). Menu aktif diisi biru langit oleh NavSpy.
+    // Kapsul melayang: bentuk membulat hanya di sini dan di tombol WhatsApp (DESIGN.md). Menu aktif diisi biru langit oleh NavSpy.
     <header className="fixed inset-x-0 top-0 z-40 h-14 pt-1.5">
       <div className="nav-pill">
         <Link prefetch={false} href={routes.home(lang)} aria-label={t.nav.home} className="flex min-h-11 items-center rounded-full px-4">

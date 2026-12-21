@@ -34,7 +34,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 ## Desain (antislop)
 - Arah visual: `DESIGN.md`. Baca dulu sebelum mengubah UI, teks, atau scene. `DESIGN.md` mengalahkan PLAN 4 dan 6 (orbit, kota, dan tema gelap sudah tidak dipakai).
 - Filter: skill di `.claude/skills/antislop*` (dari github.com/miqdadbadjuber/anti-slop, v4.1.0, MIT). Audit disimpan di `anti-slop/`.
-- Tidak ada: gradasi, glow, blur, bayangan, sudut membulat (kecuali navbar kapsul, keputusan Bos 19 Des 2026), monospace, label kapital di atas judul, panah di tombol.
+- Tidak ada: gradasi, glow, blur, bayangan, sudut membulat (kecuali navbar kapsul, keputusan Bos 19 Des 2026, dan tombol WhatsApp melayang, 22 Des 2026), monospace, label kapital di atas judul, panah di tombol.
 
 ## Catatan teknis
 - Satu sumber: teks di `content/en.ts` dan `content/id.ts`, demo di `content/demos.ts`, fakta di `content/site.ts`, token warna di `styles/tokens.css`, rute EN/ID di `lib/i18n.ts`.

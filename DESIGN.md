@@ -34,10 +34,10 @@ Teks tidak pernah berbagi tempat dengan sel.
 | Keputusan | Alasan satu baris |
 |---|---|
 | Palet "Langit pagi": bidang biru awan terang, biru pekat hanya untuk tombol | Bos: biru pekat terasa berat. Bidang terang dengan teks gelap terasa tenang dan mahal. Diganti 19 Des 2026. |
-| Navbar kapsul melayang, satu-satunya sudut membulat | Pilihan Bos dari referensi. Garis 1px, tanpa bayangan dan blur. Menu aktif diisi `--cell` mengikuti bagian yang dibaca (`NavSpy`). |
+| Navbar kapsul melayang. Sudut membulat hanya di sini dan di tombol WhatsApp | Pilihan Bos dari referensi. Garis 1px, tanpa bayangan dan blur. Menu aktif diisi `--cell` mengikuti bagian yang dibaca (`NavSpy`). |
 | Dinding hasil tepat di bawah hero | Keputusan Bos 22 Des 2026: pengunjung harus langsung melihat contoh hasil. Idenya dari situs lain, yang dipakai hanya susunannya; warna, sudut siku, dan gambarnya milik sendiri. |
 | Ikon Lucide, garis 2,25 dengan ujung siku | Pilihan Bos 22 Des 2026. Ditebalkan dan dibuat siku supaya menyatu dengan sel dan tidak terlihat seperti template. Lihat bagian Ikon. |
-| Tombol WhatsApp di kanan bawah | Keputusan Bos 22 Des 2026: pengunjung bisa langsung menghubungi dari mana saja. Kotak siku, diam, tanpa balon sapaan. Di beranda duduk di atas tab sheet. |
+| Tombol WhatsApp di kanan bawah | Keputusan Bos 22 Des 2026: pengunjung bisa langsung menghubungi dari mana saja. Kapsul putih sekeluarga dengan navbar, lingkaran hijau asli WhatsApp supaya langsung dikenali. Versi kotak siku hijau tua ditolak Bos ("jelek banget"). Layar lebar: terbuka dengan tulisannya di awal halaman, melipat saat digulir, terbuka lagi saat hover atau fokus. HP: lingkarannya saja. Tanpa balon sapaan dan tanpa denyut. Di beranda duduk di atas tab sheet. |
 | Dasar putih | Sheet itu putih. Pembacanya pemilik usaha, bukan pengguna terminal. Karena itu temanya tetap, tanpa mode gelap. |
 | Kuning `#FFD84A`, hanya untuk sel bermasalah dan seleksi teks | Di spreadsheet, kuning berarti "ada yang harus dicek". Satu aksen, satu arti. |
 | Archivo, satu keluarga untuk semua teks | Sumbu lebarnya (62 sampai 125) dipakai bercerita: "level 1" sempit seperti sel yang kepenuhan, "level 1000" lebar. |
@@ -66,7 +66,7 @@ Sumber: `styles/tokens.css`. Salinan untuk 3D: `lib/tokens.ts`.
 | `--head` | `#DCEBFF` | Warna kepala kolom: bagian cara kerja, alas tangkapan layar HP, fakta About |
 | `--ink-2` | `#4A5874` | Teks kedua di atas putih dan `--head` |
 | `--mark` | `#FFD84A` | Sel bermasalah, seleksi teks |
-| `--wa` | `#128C7E` | Hanya tombol WhatsApp melayang (logo putih, 4,1:1) |
+| `--wa`, `--wa-deep` | `#25D366`, `#1DA851` | Hanya lingkaran tombol WhatsApp melayang, dan saat ditekan. Warna merek; tulisannya memakai `--ink` di atas putih |
 
 ## Ikon
 Sumber: `scripts/icons.mjs` menulis `public/icons.svg` dari Lucide (ISC), Bootstrap Icons untuk logo merek (MIT), dan Flag Icons (MIT). Ikon hanya dipakai kalau membantu orang paham lebih cepat, dan selalu didampingi teks, kecuali sosmed di footer dan tombol WhatsApp melayang (namanya di `aria-label`).

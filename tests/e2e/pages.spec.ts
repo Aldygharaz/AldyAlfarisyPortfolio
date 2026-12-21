@@ -148,6 +148,16 @@ test('the WhatsApp button is on every page and never covers the footer links or 
     }
   }
   await page.goto('/?no3d');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  // terbuka di awal halaman, melipat jadi lingkaran saat digulir, terbuka lagi saat difokus
+  const width = () => page.locator('a.wa').evaluate((e) => e.getBoundingClientRect().width);
+  await expect.poll(width).toBeGreaterThan(200);
+  await page.evaluate(() => scrollTo({ top: 1200, behavior: 'instant' }));
+  await expect.poll(width).toBeLessThan(80);
+  await page.keyboard.press('Shift+Tab');
+  await page.locator('a.wa').focus();
+  await expect.poll(width).toBeGreaterThan(200);
+  await page.locator('a.wa').blur();
   await page.locator('#demo-hrms').scrollIntoViewIfNeeded();
   const [w, tabs] = await Promise.all([page.locator('a.wa').boundingBox(), page.locator('[data-tabs]').boundingBox()]);
   expect(w!.y + w!.height).toBeLessThanOrEqual(tabs!.y);

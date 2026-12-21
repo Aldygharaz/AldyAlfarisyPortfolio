@@ -155,7 +155,7 @@
     margin-right: 0.6em;
   }
 
-  /* Navbar kapsul: pengecualian satu-satunya untuk sudut membulat (DESIGN.md). Tanpa bayangan dan blur. */
+  /* Navbar kapsul: sudut membulat hanya di sini dan di .wa (DESIGN.md). Tanpa bayangan dan blur. */
   .nav-pill {
     display: flex;
     align-items: center;
@@ -1050,21 +1050,76 @@
   bottom: calc(1rem + env(safe-area-inset-bottom));
   z-index: 30;
   display: grid;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  background: var(--wa);
-  color: #fff;
-  font-size: 1.5rem;
+  grid-template-columns: 0fr auto;
+  align-items: center;
+  padding: 4px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  transition: grid-template-columns 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 /* beranda: di atas tab sheet setinggi 3,25rem yang menempel di dasar layar */
 .wa[data-above-tabs] {
   bottom: calc(4.25rem + env(safe-area-inset-bottom));
 }
-.wa:hover,
-.wa:active {
-  outline: 3px solid var(--wa);
-  outline-offset: 2px;
+.wa-disc {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--wa);
+  color: #fff;
+  font-size: 1.7rem;
+  transition: rotate 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* tulisannya dilipat, bukan dihapus: tetap jadi nama tautan untuk pembaca layar */
+.wa-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.wa-text > span {
+  display: block;
+  padding: 0 0.9rem 0 1.35rem;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.wa-text b {
+  display: block;
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+.wa:active .wa-disc {
+  background: var(--wa-deep);
+}
+@media (min-width: 900px) {
+  @supports (animation-timeline: scroll()) {
+    .wa {
+      animation: wa-fold linear both;
+      animation-timeline: scroll();
+      animation-range: 0 45vh;
+    }
+  }
+  .wa:hover,
+  .wa:focus-visible {
+    animation: none;
+    grid-template-columns: 1fr auto;
+  }
+  .wa:hover .wa-disc {
+    rotate: -14deg;
+  }
+}
+@keyframes wa-fold {
+  0%,
+  40% {
+    grid-template-columns: 1fr auto;
+  }
+  100% {
+    grid-template-columns: 0fr auto;
+  }
 }
 /* ruang di kanan supaya tombol WhatsApp tidak menutupi tautan footer */
 .foot {
