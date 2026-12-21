@@ -30,6 +30,10 @@ export const id: Dict = {
     ctaSecondary: 'Coba demonya',
     whatsappText: 'Halo Aldy, saya mau ngobrol soal spreadsheet saya.',
   },
+  showcase: {
+    title: 'Sepuluh hasil yang bisa langsung Anda buka',
+    note: 'Tiga working demo dan tujuh design prototype. Pilih satu dan lihat-lihat isinya.',
+  },
   levelUp: {
     title: 'Dari sheet ke sistem',
     lines: [

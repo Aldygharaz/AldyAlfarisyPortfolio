@@ -321,6 +321,82 @@
   }
 }
 
+/* ---------- Dinding hasil: 10 karya langsung setelah hero, disusun miring ---------- */
+.showcase {
+  position: relative;
+  z-index: 2;
+  padding-block: 4rem 3rem;
+  overflow-x: clip;
+  background: var(--paper);
+  text-align: center;
+}
+.show-wall {
+  --gap: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem var(--gap);
+  width: 100%;
+  margin-block: calc(1.5rem + 1.8vw) 1.8vw;
+  rotate: -2deg;
+}
+.show-wall li {
+  width: calc((100% - var(--gap)) / 2);
+}
+.show-wall a {
+  display: grid;
+  justify-items: center;
+}
+.show-pic {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  border: 2px solid var(--ink);
+  aspect-ratio: 8 / 5;
+  background: var(--head);
+}
+.show-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.show-wall b,
+.show-wall i {
+  font-style: normal;
+  line-height: 1.3;
+}
+.show-wall i {
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+@media (hover: hover) {
+  .show-wall a:hover .show-pic {
+    outline: 3px solid var(--blue);
+  }
+}
+@media (min-width: 900px) {
+  .showcase {
+    padding-block: 6rem 4rem;
+  }
+  /* baris 3, 4, 3: tiap baris selebar dinding */
+  .show-wall {
+    --gap: 1.5vw;
+    row-gap: 2rem;
+    width: 102vw;
+    margin: calc(2.5rem + 4.6vw) -1vw 4.6vw;
+    rotate: -5deg;
+  }
+  .show-wall li {
+    width: calc((100% - 2 * var(--gap) - 1px) / 3);
+  }
+  .show-wall li:nth-child(n + 4):nth-child(-n + 7) {
+    width: calc((100% - 3 * var(--gap) - 1px) / 4);
+  }
+}
+
 .step {
   position: relative;
   display: flex;
@@ -556,8 +632,20 @@
   align-content: start;
 }
 .proto-pic {
+  position: relative;
   display: block;
-  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+  border: 2px solid var(--ink);
+  background: var(--head);
+}
+/* layar HP yang sama, menumpang di pojok kanan bawah */
+.proto-pic .proto-phone {
+  position: absolute;
+  right: 1.25rem;
+  bottom: -1.5rem;
+  width: 21%;
+  aspect-ratio: 390 / 844;
+  outline: 2px solid var(--ink);
   background: var(--head);
 }
 .proto-pic img {
@@ -576,7 +664,11 @@
   }
   .proto-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4rem 3rem;
+    gap: 3.5rem 3rem;
+  }
+  /* kolom kanan turun sedikit */
+  .proto:nth-child(2n + 3) {
+    margin-top: 4rem;
   }
   .proto:first-child {
     grid-column: 1 / -1;

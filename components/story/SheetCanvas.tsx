@@ -1,5 +1,6 @@
 'use client';
 
+import { afterTitle } from '@/lib/after-title';
 import { useEffect, useRef } from 'react';
 
 /**
@@ -25,30 +26,10 @@ export function SheetCanvas() {
         .catch(() => root.classList.remove('want-3d', 'has-3d'));
     };
     // judul dengan font aslinya digambar dulu, baru 3D disiapkan: menyiapkan scene adalah tugas panjang yang menunda gambar itu
-    const later = () => {
-      let done = false;
-      const go = () => {
-        if (done) return;
-        done = true;
-        requestAnimationFrame(() => requestAnimationFrame(() => !gone && start()));
-      };
-      // tunggu sampai browser mencatat gambar terbesar pertama (judul), paling lama 1,5 s
-      document.fonts.ready.then(() => {
-        if (!PerformanceObserver.supportedEntryTypes?.includes('largest-contentful-paint')) return go();
-        new PerformanceObserver((list, obs) => {
-          if (list.getEntries().length) {
-            obs.disconnect();
-            go();
-          }
-        }).observe({ type: 'largest-contentful-paint', buffered: true });
-        setTimeout(go, 1500);
-      }, go);
-    };
-    if (document.readyState === 'complete') later();
-    else window.addEventListener('load', later, { once: true });
+    const cancel = afterTitle(() => requestAnimationFrame(() => requestAnimationFrame(() => !gone && start())));
     return () => {
       gone = true;
-      window.removeEventListener('load', later);
+      cancel();
       dispose?.();
       root.classList.remove('has-3d');
     };

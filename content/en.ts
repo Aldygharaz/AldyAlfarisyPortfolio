@@ -28,6 +28,10 @@ export const en = {
     ctaSecondary: 'Try the demos',
     whatsappText: "Hi Aldy, I'd like to talk about my spreadsheet.",
   },
+  showcase: {
+    title: 'Ten things you can open right now',
+    note: 'Three working demos and seven design prototypes. Pick one to look around.',
+  },
   levelUp: {
     title: 'From sheet to system',
     lines: [

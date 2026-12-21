@@ -1,0 +1,29 @@
+import { ShowWall, type Tile } from '@/components/ui/ShowWall';
+import { DEMOS, getDemo } from '@/content/demos';
+import { PROTOTYPES, protoHref, protoPoster } from '@/content/prototypes';
+import { getDict, routes, type Lang } from '@/lib/i18n';
+
+// Demo dan prototype dicampur supaya warnanya bergantian. Di layar lebar barisnya 3, 4, 3.
+const ORDER = ['tabwell', 'pos-evo', 'tillkeep', 'hrms', 'chatcart', 'roomkeep', 'doneyet', 'paytally', 'sanctuary', 'fundable'];
+
+if (ORDER.length !== DEMOS.length + PROTOTYPES.length) throw new Error('Ada karya yang tidak tampil di dinding hasil');
+
+/** Dinding hasil: semua karya terlihat dan bisa dibuka tepat setelah hero. */
+export function Showcase({ lang }: { lang: Lang }) {
+  const t = getDict(lang);
+  const tiles = ORDER.map((slug): Tile => {
+    const demo = getDemo(slug);
+    if (demo) return [routes.work(lang, demo.slug), demo.name, t.work.demo, `/demos/${slug}/poster-480.webp`, demo.poster800, 800];
+    const proto = PROTOTYPES.find((p) => p.slug === slug)!;
+    return [protoHref(slug), proto.name, t.work.prototype, protoPoster(slug, true), protoPoster(slug), 960];
+  });
+  return (
+    <section id="showcase" data-stop="showcase" aria-labelledby="showcase-title" className="showcase">
+      <div className="wrap">
+        <h2 id="showcase-title" className="title">{t.showcase.title}</h2>
+        <p className="mt-3 text-lg md:text-xl">{t.showcase.note}</p>
+      </div>
+      <ShowWall tiles={tiles} />
+    </section>
+  );
+}

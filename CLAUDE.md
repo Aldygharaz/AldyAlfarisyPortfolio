@@ -28,7 +28,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 ## Demo
 - `node scripts/check-demos.cjs [slug]`: menjalankan langkah "Try it" di demo live. Jalankan sebelum mengirim tautan ke klien. Langkahnya di `scripts/demo-flows.cjs`, dan harus sama dengan `tryIt` di `content/demos.ts`.
 - `node scripts/demo-shots.cjs [slug]`: memotret ulang momen penting tiga demo utama dari demo live. Menulis `public/demos/*/moment-*.webp` dan `content/shots.json` (posisi sorotan). Label EN untuk HRMS dan POS diterjemahkan di skrip ini.
-- `node scripts/prototypes.mjs [folder DesignFigcraft]`: menyalin 7 design prototype ke `public/prototypes/<slug>/` (file asli tidak disentuh), menyisipkan bilah "Design prototype ... Back to portfolio", dan membuat poster dari `gallery/*.jpg`. Jalankan lagi setelah desain di DesignFigcraft berubah. `check-copy` melewati `out/prototypes/`.
+- `node scripts/prototypes.mjs [folder DesignFigcraft]`: menyalin 7 design prototype ke `public/prototypes/<slug>/` (file asli tidak disentuh), menyisipkan bilah "Design prototype ... Back to portfolio". Jalankan lagi setelah desain di DesignFigcraft berubah, lalu `node scripts/proto-shots.cjs [slug]`: memotret layar desktop dan HP tiap prototype (`poster.webp`, `poster-480.webp`, `phone.webp`; momennya di `MOMENT`) dan mengecilkan poster demo untuk dinding hasil. `check-copy` melewati `out/prototypes/`.
 - `down: true` di `content/demos.ts` menyembunyikan langkah dan tombol demo yang rusak. Hapus setelah `check-demos` bilang OK.
 
 ## Desain (antislop)
@@ -42,6 +42,8 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - Pemberhentian = elemen dengan `data-stop` di DOM. Kuncinya harus ada di `STOPS` (`timeline.ts`). Posisi dibaca dari `data-text`, jadi mengubah tinggi bagian tidak merusak urutan. Titik gulirnya ditulis ke `data-stops` di `.journey` untuk skrip dan tes.
 - Menambah keadaan: tambah entri di `DEFS` (`states.ts`). Teks tidak boleh berbagi tempat dengan sel; jalankan `npx playwright test contrast`.
 - Demo utama: dinding mendarat di `[data-screen]` (`components/ui/Moment.tsx`), lalu scene memasang `data-landed` dan gambar HTML-nya tampil. Tanpa 3D, gambar, sorotan, dan kalimatnya langsung ada.
+- Dinding hasil (`components/sections/Showcase.tsx`) adalah pemberhentian `showcase`; ledakan folder terjadi di perjalanan ke sana. Karya baru harus masuk `ORDER` di file itu.
+- LCP di HP peka terhadap ukuran HTML beranda dan apa pun yang dimuat sebelum judul tercatat. Yang berat menunggu lewat `lib/after-title.ts`; daftar panjang dijadikan komponen klien (`ProtoList`, `ShowWall`, `FolderCells`) supaya tidak dikirim dua kali.
 - Scene berhenti menggambar kalau tidak ada gulir atau kursor.
 - 3D baru disiapkan setelah font siap dan LCP tercatat (`SheetCanvas.tsx`), supaya elemen LCP tetap H1.
 - `want-3d` dipasang skrip di `app/layout.tsx` sebelum paint, `has-3d` setelah frame pertama. Tanpa `want-3d`, gambar diam di `public/story/` yang tampil. `?3d` memaksa 3D, `?no3d` mematikannya.

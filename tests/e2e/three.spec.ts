@@ -11,7 +11,7 @@ async function ready(page: Page, path = '/') {
 
 test('3D layer never blocks clicks on content', async ({ page }) => {
   await ready(page);
-  for (const sel of ['#hero a[href^="https://wa.me"]', '.demo-card .btn', '[data-tabs] a', '#contact a[data-mail]']) {
+  for (const sel of ['#hero a[href^="https://wa.me"]', '.show-wall a', '.demo-card .btn', '[data-tabs] a', '#contact a[data-mail]']) {
     const el = page.locator(sel).first();
     await el.scrollIntoViewIfNeeded();
     const hit = await el.evaluate((node) => {
@@ -50,6 +50,17 @@ test('hero text always sits on a light background while it scrolls away', async 
     }, png.toString('base64'));
     expect(worst, `gulir ${part}`).toBeGreaterThanOrEqual(4.5);
   }
+});
+
+test('folder bursts within one screen of scroll, before the wall covers it', async ({ page }) => {
+  await ready(page);
+  const { stops, wall } = await page.evaluate(() => ({
+    stops: document.querySelector<HTMLElement>('[data-journey]')!.dataset.stops!.split(' ').map(Number),
+    wall: document.getElementById('showcase')!.getBoundingClientRect().top + scrollY,
+  }));
+  // ledakan selesai di 60% jalan ke pemberhentian ini (buildMoves), saat dinding hasil baru menutup separuh layar
+  expect(Math.abs(stops[1] - wall)).toBeLessThanOrEqual(2);
+  expect(stops[1]).toBeLessThan((page.viewportSize()!.height) * 1.35);
 });
 
 test('scene stops drawing when nothing changes', async ({ page }) => {

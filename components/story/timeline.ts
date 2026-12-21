@@ -14,7 +14,7 @@ export interface View {
   pinned?: boolean;
 }
 
-/** Satu perpindahan. Mulai dan selesai dihitung dalam satuan pemberhentian (0 = hero, 1 = kalimat 1, dst). */
+/** Satu perpindahan. Mulai dan selesai dihitung dalam satuan pemberhentian (0 = hero, 1 = dinding hasil, dst). */
 export interface Move {
   a: StateId;
   b: StateId;
@@ -52,8 +52,9 @@ interface Stop {
 // Selain ledakan folder, lengkungan dibatasi 1,5 dan tidak ada sel yang berbalik: dua pembaca baru mengira garis-garis sel yang berbalik itu rusak.
 export const STOPS: Record<string, Stop> = {
   hero: { state: 'folder' },
-  // satu-satunya gerak besar: folder meledak jadi sheet berantakan
-  'line-1': { state: 'messy', arc: 4 },
+  // satu-satunya gerak besar: folder meledak jadi sheet berantakan, lalu menunggu di balik dinding hasil
+  showcase: { state: 'messy', arc: 4 },
+  'line-1': { state: 'messy' },
   'line-2': { state: 'sheet' },
   'line-3': { state: 'pos', arc: 1.5 },
   // tiga demo mendarat di [data-screen], jadi tidak punya Place
@@ -107,8 +108,8 @@ export function buildMoves(keys: string[], views: View[], strip: View, vh: numbe
     const vb = views[i];
     const flip = s.flip ?? 0;
     const arc = s.arc ?? 0;
-    if (keys[i] === 'line-1') {
-      // folder meledak begitu pengunjung mulai menggulir, dan sheet sudah utuh sebelum kalimat pertama terbaca
+    if (keys[i] === 'showcase') {
+      // folder meledak begitu pengunjung mulai menggulir, sebelum dinding hasil menutupinya
       moves.push({ a, b: s.state, from: base + 0.02, to: base + 0.6, flip, arc, va, vb });
     } else if (keys[i] === 'contact') {
       moves.push({ a, b: 'strip', from: base + 0.2, to: base + 0.74, flip, arc, va, vb: strip });
