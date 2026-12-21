@@ -1,11 +1,13 @@
 import { ShowWall, type Tile } from '@/components/ui/ShowWall';
 import { DEMOS, getDemo } from '@/content/demos';
-import { PROTOTYPES, protoHref, protoPoster } from '@/content/prototypes';
+import { WORK_ICON } from '@/content/icons';
+import { PROTOTYPES } from '@/content/prototypes';
 import { getDict, routes, type Lang } from '@/lib/i18n';
 
 // Demo dan prototype dicampur supaya warnanya bergantian. Di layar lebar barisnya 3, 4, 3.
 const ORDER = ['tabwell', 'pos-evo', 'tillkeep', 'hrms', 'chatcart', 'roomkeep', 'doneyet', 'paytally', 'sanctuary', 'fundable'];
 
+if (ORDER.some((slug) => !WORK_ICON[slug])) throw new Error('Ada karya tanpa ikon di content/icons.ts');
 if (ORDER.length !== DEMOS.length + PROTOTYPES.length) throw new Error('Ada karya yang tidak tampil di dinding hasil');
 
 /** Dinding hasil: semua karya terlihat dan bisa dibuka tepat setelah hero. */
@@ -13,9 +15,7 @@ export function Showcase({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   const tiles = ORDER.map((slug): Tile => {
     const demo = getDemo(slug);
-    if (demo) return [routes.work(lang, demo.slug), demo.name, t.work.demo, `/demos/${slug}/poster-480.webp`, demo.poster800, 800];
-    const proto = PROTOTYPES.find((p) => p.slug === slug)!;
-    return [protoHref(slug), proto.name, t.work.prototype, protoPoster(slug, true), protoPoster(slug), 960];
+    return demo ? [slug, demo.name, 1] : [slug, PROTOTYPES.find((p) => p.slug === slug)!.name];
   });
   return (
     <section id="showcase" data-stop="showcase" aria-labelledby="showcase-title" className="showcase">
@@ -23,7 +23,7 @@ export function Showcase({ lang }: { lang: Lang }) {
         <h2 id="showcase-title" className="title">{t.showcase.title}</h2>
         <p className="mt-3 text-lg md:text-xl">{t.showcase.note}</p>
       </div>
-      <ShowWall tiles={tiles} />
+      <ShowWall tiles={tiles} work={routes.work(lang, '')} demo={t.work.demo} prototype={t.work.prototype} />
     </section>
   );
 }

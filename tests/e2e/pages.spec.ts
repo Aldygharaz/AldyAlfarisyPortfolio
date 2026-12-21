@@ -59,6 +59,17 @@ test('the wall under the hero shows all ten works, each labeled and opening', as
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+  test('Indonesian pages are marked as Indonesian', async ({ page }) => {
+    for (const route of ['/id', '/id/karya/hrms']) {
+      await page.goto(route);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'id');
+    }
+  });
+  test('icon-only links still show their icon', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('footer .social use')).toHaveCount(3);
+    await expect(page.locator('a.wa use')).toHaveCount(1);
+  });
   test('the wall still has its pictures and links', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.show-wall a')).toHaveCount(10);
@@ -97,10 +108,69 @@ test('hero promises, and how I work never counts in weeks', async ({ page }) => 
 
 test('language switch keeps the same case study', async ({ page }) => {
   await page.goto('/work/hrms');
+  await expect(page.locator('header .lang > *')).toHaveText(['EN', 'ID']);
+  await expect(page.locator('header .lang [aria-current]')).toHaveText('EN');
   await page.locator('header a[hreflang="id"]').click();
   await expect(page).toHaveURL(/\/id\/karya\/hrms$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'id');
   await page.locator('header a[hreflang="en"]').click();
   await expect(page).toHaveURL(/\/work\/hrms$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('every icon exists, is hidden from screen readers, and each work has its own', async ({ page, request }) => {
+  const sprite = await (await request.get('/icons.svg')).text();
+  for (const route of ['/?no3d', '/id?no3d', '/work/hrms']) {
+    await page.goto(route);
+    await expect(page.locator('svg.ico:not(:has(use))')).toHaveCount(0); // gambarnya diminta setelah judul tercatat
+    const icons = await page.locator('svg.ico').evaluateAll((all) => all.map((s) => ({ href: s.querySelector('use')!.getAttribute('href')!, hidden: s.getAttribute('aria-hidden') })));
+    expect(icons.length).toBeGreaterThanOrEqual(5); // studi kasus: tombol WhatsApp, melayang, tiga sosmed
+    for (const { href, hidden } of icons) {
+      expect(sprite).toContain(`<symbol id="${href.replace('/icons.svg#', '')}"`);
+      expect(hidden).toBe('true');
+    }
+  }
+  await page.goto('/?no3d');
+  await expect(page.locator('.show-wall b use')).toHaveCount(10);
+  const works = await page.locator('.show-wall b use').evaluateAll((all) => all.map((u) => u.getAttribute('href')));
+  expect(new Set(works).size).toBe(10);
+  for (const name of ['LinkedIn', 'YouTube', 'GitHub']) await expect(page.locator('footer').getByRole('link', { name, exact: true })).toBeVisible();
+});
+
+test('the WhatsApp button is on every page and never covers the footer links or the sheet tabs', async ({ page }) => {
+  for (const route of ROUTES) {
+    await page.goto(route);
+    const wa = page.locator('a.wa');
+    await expect(wa).toHaveAttribute('href', /^https:\/\/wa\.me\/6281410538887\?text=/);
+    await expect(wa).toHaveAccessibleName(/WhatsApp/);
+    for (const width of [320, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+      await expect(wa).toBeInViewport({ ratio: 1 });
+      const covered = await page.evaluate(() => {
+        const w = document.querySelector('a.wa')!.getBoundingClientRect();
+        return [...document.querySelectorAll('footer a:not(.wa), footer p')].filter((e) => {
+          const r = e.getBoundingClientRect();
+          return r.right > w.left && r.left < w.right && r.bottom > w.top && r.top < w.bottom;
+        }).map((e) => e.textContent);
+      });
+      expect(covered, `${route} ${width}`).toEqual([]);
+    }
+  }
+  await page.goto('/?no3d');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  // terbuka di awal halaman, melipat jadi lingkaran saat digulir, terbuka lagi saat difokus
+  const width = () => page.locator('a.wa').evaluate((e) => e.getBoundingClientRect().width);
+  await expect.poll(width).toBeGreaterThan(200);
+  await page.evaluate(() => scrollTo({ top: 1200, behavior: 'instant' }));
+  await expect.poll(width).toBeLessThan(80);
+  await page.keyboard.press('Shift+Tab');
+  await page.locator('a.wa').focus();
+  await expect.poll(width).toBeGreaterThan(200);
+  await page.locator('a.wa').blur();
+  await page.locator('#demo-hrms').scrollIntoViewIfNeeded();
+  const [w, tabs] = await Promise.all([page.locator('a.wa').boundingBox(), page.locator('[data-tabs]').boundingBox()]);
+  expect(w!.y + w!.height).toBeLessThanOrEqual(tabs!.y);
 });
 
 test('primary CTA opens WhatsApp with a message', async ({ page }) => {

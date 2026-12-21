@@ -1,7 +1,11 @@
 import type { ReactNode } from 'react';
 import { FolderCells } from '@/components/ui/FolderCells';
+import { Icon } from '@/components/ui/Icon';
 import { whatsappUrl } from '@/content/site';
 import { getDict, type Lang } from '@/lib/i18n';
+
+// urutannya sama dengan hero.promises
+const PROMISE_ICONS = ['calendar-check', 'file-check', 'wrench'] as const;
 
 /** Hero: kalimat di tengah dan satu folder dari sel. Saat digulir, folder meledak jadi sheet, lalu (setelah dinding hasil, children) sheet jadi aplikasi. */
 export function Story({ lang, children }: { lang: Lang; children: ReactNode }) {
@@ -14,12 +18,12 @@ export function Story({ lang, children }: { lang: Lang; children: ReactNode }) {
             <h1 id="hero-title">{t.hero.h1}</h1>
             <p className="hero-sub">{t.hero.sub}</p>
             <div className="hero-ctas">
-              <a className="btn" href={whatsappUrl(t.hero.whatsappText)} target="_blank" rel="noopener">{t.hero.ctaPrimary}</a>
+              <a className="btn" href={whatsappUrl(t.hero.whatsappText)} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.hero.ctaPrimary}</a>
               <a className="link inline-flex min-h-11 items-center font-bold" href="#work">{t.hero.ctaSecondary}</a>
             </div>
             <ul className="hero-promises">
-              {t.hero.promises.map((p) => (
-                <li key={p}>{p}</li>
+              {t.hero.promises.map((p, i) => (
+                <li key={p}><Icon name={PROMISE_ICONS[i]} />{p}</li>
               ))}
             </ul>
           </div>

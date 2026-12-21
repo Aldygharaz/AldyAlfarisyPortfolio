@@ -7,7 +7,7 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3
 ## Ide
 Satu sheet berubah jadi satu sistem. Objeknya satu: dinding 1.920 sel. Orangnya selalu foto asli, tidak pernah sel, dan hanya di About.
 
-1. **Hero.** Kalimat polos di tengah, di bawahnya satu folder dari sel. Dari dalamnya menyembul tangkapan layar tiga demo utama (Sanctuary, HRMS, POS EVO), sedikit dikipas dan berlapis. Sisi depan punya lekuk di tengah, bibir terang, dan tepi bawah gelap supaya terlihat tebal. Begitu mulai digulir, folder meledak jadi sheet berantakan: satu-satunya gerak besar di halaman. Tanpa 3D, folder yang sama tampil sebagai SVG (`components/ui/FolderCells.tsx`, bentuknya dari `components/story/folder.ts`). Di bawah tombol, tiga janji pendek (versi pertama 3 hari, scope tertulis, bug gratis 30 hari) diawali sel kecil biru. Di bawah folder, tautan kecil ke demo.
+1. **Hero.** Kalimat polos di tengah, di bawahnya satu folder dari sel. Dari dalamnya menyembul tangkapan layar tiga demo utama (Sanctuary, HRMS, POS EVO), sedikit dikipas dan berlapis. Sisi depan punya lekuk di tengah, bibir terang, dan tepi bawah gelap supaya terlihat tebal. Begitu mulai digulir, folder meledak jadi sheet berantakan: satu-satunya gerak besar di halaman. Tanpa 3D, folder yang sama tampil sebagai SVG (`components/ui/FolderCells.tsx`, bentuknya dari `components/story/folder.ts`). Di bawah tombol, tiga janji pendek (versi pertama 3 hari, scope tertulis, bug gratis 30 hari) diawali ikonnya. Di bawah folder, tautan kecil ke demo.
 2. **Dinding hasil.** Tepat di bawah hero, semua karya (tiga working demo, tujuh design prototype) sebagai satu dinding gambar yang miring 5 derajat (HP 2 derajat): baris 3, 4, 3 di layar lebar, dua kolom di HP. Tiap gambar satu tautan, dengan nama dan labelnya. Judulnya rata, dindingnya diam, latarnya putih solid. Folder meledak sebelum dinding ini menutupinya, dan sheet berantakan sudah menunggu di baliknya.
 3. **Tiga kalimat.** Sheet berantakan, sheet rapi, lalu sel berganti jadi layar Sokara POS EVO dalam satu gelombang.
 4. **Demo.** Tiga demo utama, satu per layar. Layar demo datang sebagai satu bidang utuh yang sedikit miring, lalu mendarat rata tepat di tempat tangkapan layar dan berganti jadi gambar HTML biasa. Sesudah itu diam. Sesudahnya tujuh design prototype (Tabwell, Tillkeep, Chatcart, RoomKeep, DoneYet, PayTally, Fundable) tanpa 3D: layar desktop dengan layar HP di pojok kanan bawahnya (garis `--ink` 2px), kolom kanan turun sedikit, masalahnya, untuk siapa, label "Design prototype". Tabwell selebar dua kolom karena paling kuat. Tiga sistem yang jalan disebut "Working demo", supaya tidak ada yang mengira prototype sudah jadi aplikasi.
@@ -34,8 +34,11 @@ Teks tidak pernah berbagi tempat dengan sel.
 | Keputusan | Alasan satu baris |
 |---|---|
 | Palet "Langit pagi": bidang biru awan terang, biru pekat hanya untuk tombol | Bos: biru pekat terasa berat. Bidang terang dengan teks gelap terasa tenang dan mahal. Diganti 19 Des 2026. |
-| Navbar kapsul melayang, satu-satunya sudut membulat | Pilihan Bos dari referensi. Garis 1px, tanpa bayangan dan blur. Menu aktif diisi `--cell` mengikuti bagian yang dibaca (`NavSpy`). |
+| Navbar kapsul melayang. Sudut membulat hanya di sini dan di tombol WhatsApp | Pilihan Bos dari referensi. Garis 1px, tanpa bayangan dan blur. Menu aktif diisi `--cell` mengikuti bagian yang dibaca (`NavSpy`). |
 | Dinding hasil tepat di bawah hero | Keputusan Bos 22 Des 2026: pengunjung harus langsung melihat contoh hasil. Idenya dari situs lain, yang dipakai hanya susunannya; warna, sudut siku, dan gambarnya milik sendiri. |
+| Ikon Lucide, garis 2,25 dengan ujung siku | Pilihan Bos 22 Des 2026. Ditebalkan dan dibuat siku supaya menyatu dengan sel dan tidak terlihat seperti template. Lihat bagian Ikon. |
+| Tombol WhatsApp di kanan bawah | Keputusan Bos 22 Des 2026: pengunjung bisa langsung menghubungi dari mana saja. Kapsul putih sekeluarga dengan navbar, lingkaran hijau asli WhatsApp supaya langsung dikenali. Versi kotak siku hijau tua ditolak Bos ("jelek banget"). Layar lebar: terbuka dengan tulisannya di awal halaman, melipat saat digulir, terbuka lagi saat hover atau fokus. HP: lingkarannya saja. Tanpa balon sapaan dan tanpa denyut. Di beranda duduk di atas tab sheet. |
+| Bahasa: EN dan ID berdampingan, yang aktif diisi `--head`, tanpa bendera | Bendera Indonesia di halaman Inggris terbaca sebagai "situs ini berbahasa Indonesia", dan bendera Amerika janggal untuk pembaca Inggris dan Australia. Diganti 22 Des 2026. |
 | Dasar putih | Sheet itu putih. Pembacanya pemilik usaha, bukan pengguna terminal. Karena itu temanya tetap, tanpa mode gelap. |
 | Kuning `#FFD84A`, hanya untuk sel bermasalah dan seleksi teks | Di spreadsheet, kuning berarti "ada yang harus dicek". Satu aksen, satu arti. |
 | Archivo, satu keluarga untuk semua teks | Sumbu lebarnya (62 sampai 125) dipakai bercerita: "level 1" sempit seperti sel yang kepenuhan, "level 1000" lebar. |
@@ -64,6 +67,20 @@ Sumber: `styles/tokens.css`. Salinan untuk 3D: `lib/tokens.ts`.
 | `--head` | `#DCEBFF` | Warna kepala kolom: bagian cara kerja, alas tangkapan layar HP, fakta About |
 | `--ink-2` | `#4A5874` | Teks kedua di atas putih dan `--head` |
 | `--mark` | `#FFD84A` | Sel bermasalah, seleksi teks |
+| `--wa`, `--wa-deep` | `#25D366`, `#1DA851` | Hanya lingkaran tombol WhatsApp melayang, dan saat ditekan. Warna merek; tulisannya memakai `--ink` di atas putih |
+
+## Ikon
+Sumber: `scripts/icons.mjs` menulis `public/icons.svg` dari Lucide (ISC) dan Bootstrap Icons untuk logo merek (MIT). Ikon hanya dipakai kalau membantu orang paham lebih cepat, dan selalu didampingi teks, kecuali sosmed di footer dan tombol WhatsApp melayang (namanya di `aria-label`).
+
+| Tempat | Ikon dan alasannya |
+|---|---|
+| Karya | Nama produk belum berarti apa-apa, jadi ikonnya menunjukkan usahanya: barcode (POS EVO), kalender booking (Sanctuary), kartu karyawan (HRMS), buku utang (Tabwell), struk (Tillkeep), keranjang (Chatcart), kunci kamar (RoomKeep), baju (DoneYet), uang gaji (PayTally), bank (Fundable) |
+| Label karya | Putar untuk Working demo (bisa dijalankan), pensil dan penggaris untuk Design prototype (masih gambar) |
+| Janji hero | Kalender (3 hari), dokumen (tertulis), kunci pas (perbaikan) |
+| WhatsApp, LinkedIn, YouTube, GitHub | Logo aslinya, bentuknya tidak diubah |
+| Fakta About | Pin (lokasi), aksara (bahasa), WhatsApp, jam (balasan) |
+
+Sengaja tanpa ikon: cara kerja (sudah bernomor), judul bagian, "What you can count on", menu. Tidak pernah memakai bintang, petir, robot, atau roket.
 
 ## Foto
 Sumber: `photo/foto_formal_4x5.jpg` (green screen, tidak di-commit). `node scripts/photo.mjs` membuang latarnya dan menulis `public/photo/aldy-{800,520}.webp` (setengah badan tanpa latar). Dipakai hanya di About, di atas `--sky`. Foto selalu gambar HTML biasa, dengan atau tanpa 3D. Tanpa JavaScript atau dengan reduced motion, kisi sel tidak menutupi foto.

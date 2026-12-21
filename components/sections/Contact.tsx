@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon';
 import { mailtoUrl, SITE, whatsappUrl } from '@/content/site';
 import { getDict, type Lang } from '@/lib/i18n';
 
@@ -16,8 +17,9 @@ export function Contact({ lang }: { lang: Lang }) {
           rel="noopener"
           aria-label={`${t.whatsapp}: ${SITE.whatsappDisplay}`}
           data-mail
-          className="sel mt-12 inline-flex min-h-[3.25rem] max-w-full items-center bg-paper px-[0.7em] py-[0.55em] text-[clamp(1.3rem,6vw,3.6rem)] font-extrabold leading-none tracking-tight text-ink outline-offset-[6px] [--sel-gap:var(--sky)] [--sel:var(--blue)] after:!-bottom-[14px] after:!-right-[14px] hover:bg-mark active:bg-head"
+          className="sel contact-chat"
         >
+          <Icon name="whatsapp" />
           {t.whatsapp}
         </a>
         <p className="mt-9 text-lg">WhatsApp {SITE.whatsappDisplay}</p>

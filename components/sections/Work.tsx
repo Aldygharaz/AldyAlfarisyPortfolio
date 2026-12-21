@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Moment } from '@/components/ui/Moment';
 import { ProtoList } from '@/components/ui/ProtoList';
 import { SheetTabs } from '@/components/ui/SheetTabs';
+import { WorkTag } from '@/components/ui/WorkTag';
 import { DEMOS, getDemo, type DemoSlug } from '@/content/demos';
 import { PROTOTYPES } from '@/content/prototypes';
 import { getDict, routes, type Lang } from '@/lib/i18n';
@@ -33,7 +34,7 @@ export function Work({ lang }: { lang: Lang }) {
               <div className="demo-end">
                 <p className="max-w-[34ch] text-lg leading-snug md:text-[1.35rem]">{d.moment!.does[lang]}</p>
                 <Link prefetch={false} href={`${routes.work(lang, d.slug)}#try`} aria-label={`${t.tryDemo}: ${d.name}`} className="btn mt-6">{t.tryDemo}</Link>
-                <p className="mt-4">{t.demo}: {d.name}</p>
+                <WorkTag slug={d.slug} name={d.name} kind={t.demo} demo />
               </div>
             </article>
           </li>

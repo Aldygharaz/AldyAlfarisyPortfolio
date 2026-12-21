@@ -34,7 +34,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 ## Desain (antislop)
 - Arah visual: `DESIGN.md`. Baca dulu sebelum mengubah UI, teks, atau scene. `DESIGN.md` mengalahkan PLAN 4 dan 6 (orbit, kota, dan tema gelap sudah tidak dipakai).
 - Filter: skill di `.claude/skills/antislop*` (dari github.com/miqdadbadjuber/anti-slop, v4.1.0, MIT). Audit disimpan di `anti-slop/`.
-- Tidak ada: gradasi, glow, blur, bayangan, sudut membulat (kecuali navbar kapsul, keputusan Bos 19 Des 2026), monospace, label kapital di atas judul, panah di tombol.
+- Tidak ada: gradasi, glow, blur, bayangan, sudut membulat (kecuali navbar kapsul, keputusan Bos 19 Des 2026, dan tombol WhatsApp melayang, 22 Des 2026), monospace, label kapital di atas judul, panah di tombol.
 
 ## Catatan teknis
 - Satu sumber: teks di `content/en.ts` dan `content/id.ts`, demo di `content/demos.ts`, fakta di `content/site.ts`, token warna di `styles/tokens.css`, rute EN/ID di `lib/i18n.ts`.
@@ -43,14 +43,16 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - Menambah keadaan: tambah entri di `DEFS` (`states.ts`). Teks tidak boleh berbagi tempat dengan sel; jalankan `npx playwright test contrast`.
 - Demo utama: dinding mendarat di `[data-screen]` (`components/ui/Moment.tsx`), lalu scene memasang `data-landed` dan gambar HTML-nya tampil. Tanpa 3D, gambar, sorotan, dan kalimatnya langsung ada.
 - Dinding hasil (`components/sections/Showcase.tsx`) adalah pemberhentian `showcase`; ledakan folder terjadi di perjalanan ke sana. Karya baru harus masuk `ORDER` di file itu.
+- HTML beranda (brotli, dengan header) harus di bawah sekitar 14,6 KB, yaitu satu kiriman pertama jaringan. Lewat sedikit saja, LCP di HP naik 0,2 s. Ukur: `curl -s -o /dev/null -w "%{size_download}+%{size_header}" -H "Accept-Encoding: br" localhost:4173`.
 - LCP di HP peka terhadap ukuran HTML beranda dan apa pun yang dimuat sebelum judul tercatat. Yang berat menunggu lewat `lib/after-title.ts`; daftar panjang dijadikan komponen klien (`ProtoList`, `ShowWall`, `FolderCells`) supaya tidak dikirim dua kali.
 - Scene berhenti menggambar kalau tidak ada gulir atau kursor.
 - 3D baru disiapkan setelah font siap dan LCP tercatat (`SheetCanvas.tsx`), supaya elemen LCP tetap H1.
 - `want-3d` dipasang skrip di `app/layout.tsx` sebelum paint, `has-3d` setelah frame pertama. Tanpa `want-3d`, gambar diam di `public/story/` yang tampil. `?3d` memaksa 3D, `?no3d` mematikannya.
 - Mengubah scene, sosok, atau judul: build, `node scripts/stills.cjs` (memotret ulang `public/story` dan `public/og`), lalu build lagi.
 - Foto Aldy: `node scripts/photo.mjs` (dari `photo/`, tidak di-commit) menulis `public/photo/*.webp`, hanya dipakai di About. Hero memakai folder dari sel (`components/story/folder.ts`) berisi tangkapan layar demo dari `public/story/folder-demos.webp` (`node scripts/folder-demos.mjs` setelah poster demo berubah). Gambarnya baru dimuat setelah `load`, supaya LCP tetap H1. `content/portrait-cells.json` tinggal dipakai untuk ukuran grid sel (48 x 40). Kotak level di header sudah dihapus.
-- Root layout tunggal (`<html lang="en">`); `/id` menyetel `lang="id"` lewat skrip kecil di `app/id/layout.tsx`, dan `Shell` memberi atribut `lang` per halaman.
+- Root layout tunggal (`<html lang="en">`); `scripts/postbuild.mjs` menulis `lang="id"` ke HTML halaman `/id`, `HtmlLang` menggantinya saat pindah bahasa tanpa muat ulang, dan `Shell` memberi atribut `lang` per halaman.
 - Font: Archivo variabel (lebar dan tebal) lewat `next/font/local`.
+- Ikon: `components/ui/Icon.tsx`, gambarnya di `public/icons.svg`. Menambah ikon: tulis namanya di `scripts/icons.mjs` dan `content/icons.ts`, jalankan `node scripts/icons.mjs`, dan catat alasannya di DESIGN.md. Karya baru wajib ada di `WORK_ICON` (`content/icons.ts`). Gambarnya baru diminta setelah judul tercatat (LCP).
 - Proof "[N] automated checks" diisi lewat `SITE.automatedChecks` setelah Fase 5. Selama `null`, barisnya tidak tampil.
 - Blender: belum terpasang per 12 Des 2026, dan desain sekarang tidak membutuhkannya.
 
