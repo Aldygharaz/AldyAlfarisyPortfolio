@@ -124,7 +124,7 @@ test('every icon exists, is hidden from screen readers, and each work has its ow
     await page.goto(route);
     await expect(page.locator('svg.ico:not(:has(use))')).toHaveCount(0); // gambarnya diminta setelah judul tercatat
     const icons = await page.locator('svg.ico').evaluateAll((all) => all.map((s) => ({ href: s.querySelector('use')!.getAttribute('href')!, hidden: s.getAttribute('aria-hidden') })));
-    expect(icons.length).toBeGreaterThan(5);
+    expect(icons.length).toBeGreaterThanOrEqual(5); // studi kasus: tombol WhatsApp, melayang, tiga sosmed
     for (const { href, hidden } of icons) {
       expect(sprite).toContain(`<symbol id="${href.replace('/icons.svg#', '')}"`);
       expect(hidden).toBe('true');
