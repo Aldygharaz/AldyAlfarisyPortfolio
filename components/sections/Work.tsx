@@ -28,11 +28,11 @@ export function Work({ lang }: { lang: Lang }) {
             <article className="demo-card">
               <div className="demo-top">
                 <h3 className="demo-title">{d.moment!.title[lang]}</h3>
-                <p className="mt-3 text-lg md:mt-5 md:text-xl">{t.forWho} {d.forWho[lang].toLowerCase()}</p>
+                <p>{t.forWho} {d.forWho[lang].toLowerCase()}</p>
               </div>
               <Moment d={d} lang={lang} />
               <div className="demo-end">
-                <p className="max-w-[34ch] text-lg leading-snug md:text-[1.35rem]">{d.moment!.does[lang]}</p>
+                <p>{d.moment!.does[lang]}</p>
                 <Link prefetch={false} href={`${routes.work(lang, d.slug)}#try`} aria-label={`${t.tryDemo}: ${d.name}`} className="btn mt-6">{t.tryDemo}</Link>
                 <WorkTag slug={d.slug} name={d.name} kind={t.demo} demo />
               </div>
