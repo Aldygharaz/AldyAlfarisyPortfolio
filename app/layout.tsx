@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 const pick3d = `(function(){var q=new URLSearchParams(location.search),c=navigator.connection;if(!q.has('no3d')&&window.WebGL2RenderingContext&&(q.has('3d')||!(matchMedia('(prefers-reduced-motion: reduce)').matches||c&&c.saveData)))document.documentElement.classList.add('want-3d')})()`;
 
 // Satu root layout. Bahasa per halaman ditandai lewat atribut lang di Shell,
-// dan /id menyetel <html lang="id"> sebelum paint (app/id/layout.tsx).
+// dan HTML /id ditulis ulang jadi <html lang="id"> setelah build (scripts/postbuild.mjs).
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={archivo.variable}>

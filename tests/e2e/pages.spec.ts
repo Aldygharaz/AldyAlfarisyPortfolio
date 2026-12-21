@@ -59,6 +59,12 @@ test('the wall under the hero shows all ten works, each labeled and opening', as
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
+  test('Indonesian pages are marked as Indonesian', async ({ page }) => {
+    for (const route of ['/id', '/id/karya/hrms']) {
+      await page.goto(route);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'id');
+    }
+  });
   test('icon-only links still show their icon', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('footer .social use')).toHaveCount(3);
@@ -104,8 +110,10 @@ test('language switch keeps the same case study', async ({ page }) => {
   await page.goto('/work/hrms');
   await page.locator('header a[hreflang="id"]').click();
   await expect(page).toHaveURL(/\/id\/karya\/hrms$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'id');
   await page.locator('header a[hreflang="en"]').click();
   await expect(page).toHaveURL(/\/work\/hrms$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
 test('every icon exists, is hidden from screen readers, and each work has its own', async ({ page, request }) => {
