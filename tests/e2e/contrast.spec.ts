@@ -31,7 +31,8 @@ async function audit(page: Page) {
   const rings = await page.evaluate(() =>
     [...document.querySelectorAll('.step-cell')].map((e) => e.getBoundingClientRect()).filter((r) => r.top > 70 && r.bottom < innerHeight - 14 && r.left > 12).map((r) => ({ x: r.left, y: r.top, w: r.width, h: r.height })),
   );
-  const hide = await page.addStyleTag({ content: 'main * { color: transparent !important; text-decoration-color: transparent !important; transition: none !important }' });
+  // tombol WhatsApp melayang menutupi teks hanya sesaat selama digulir, jadi disembunyikan dari hitungan
+  const hide = await page.addStyleTag({ content: '.wa { visibility: hidden !important } main * { color: transparent !important; text-decoration-color: transparent !important; transition: none !important }' });
   const png = (await page.screenshot()).toString('base64');
   await hide.evaluate((e) => (e as Element).remove());
   return page.evaluate(

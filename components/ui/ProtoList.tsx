@@ -1,4 +1,5 @@
 'use client';
+import { WorkTag } from './WorkTag';
 
 type Item = [slug: string, name: string, problem: string, forWho: string];
 
@@ -22,7 +23,7 @@ export function ProtoList({ items, forWho, kind, open }: { items: Item[]; forWho
             <div className="proto-text">
               <p className="text-xl font-bold leading-snug md:text-2xl">{problem}</p>
               <p className="mt-2">{forWho} {who}</p>
-              <p className="mt-3">{kind}: {name}</p>
+              <WorkTag slug={slug} name={name} kind={kind} />
               <a href={dir} aria-label={`${open}: ${name}`} className="more-link link">{open}</a>
             </div>
           </li>

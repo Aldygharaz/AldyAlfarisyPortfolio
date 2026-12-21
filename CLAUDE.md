@@ -43,6 +43,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - Menambah keadaan: tambah entri di `DEFS` (`states.ts`). Teks tidak boleh berbagi tempat dengan sel; jalankan `npx playwright test contrast`.
 - Demo utama: dinding mendarat di `[data-screen]` (`components/ui/Moment.tsx`), lalu scene memasang `data-landed` dan gambar HTML-nya tampil. Tanpa 3D, gambar, sorotan, dan kalimatnya langsung ada.
 - Dinding hasil (`components/sections/Showcase.tsx`) adalah pemberhentian `showcase`; ledakan folder terjadi di perjalanan ke sana. Karya baru harus masuk `ORDER` di file itu.
+- HTML beranda (brotli, dengan header) harus di bawah sekitar 14,6 KB, yaitu satu kiriman pertama jaringan. Lewat sedikit saja, LCP di HP naik 0,2 s. Ukur: `curl -s -o /dev/null -w "%{size_download}+%{size_header}" -H "Accept-Encoding: br" localhost:4173`.
 - LCP di HP peka terhadap ukuran HTML beranda dan apa pun yang dimuat sebelum judul tercatat. Yang berat menunggu lewat `lib/after-title.ts`; daftar panjang dijadikan komponen klien (`ProtoList`, `ShowWall`, `FolderCells`) supaya tidak dikirim dua kali.
 - Scene berhenti menggambar kalau tidak ada gulir atau kursor.
 - 3D baru disiapkan setelah font siap dan LCP tercatat (`SheetCanvas.tsx`), supaya elemen LCP tetap H1.
@@ -51,6 +52,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - Foto Aldy: `node scripts/photo.mjs` (dari `photo/`, tidak di-commit) menulis `public/photo/*.webp`, hanya dipakai di About. Hero memakai folder dari sel (`components/story/folder.ts`) berisi tangkapan layar demo dari `public/story/folder-demos.webp` (`node scripts/folder-demos.mjs` setelah poster demo berubah). Gambarnya baru dimuat setelah `load`, supaya LCP tetap H1. `content/portrait-cells.json` tinggal dipakai untuk ukuran grid sel (48 x 40). Kotak level di header sudah dihapus.
 - Root layout tunggal (`<html lang="en">`); `/id` menyetel `lang="id"` lewat skrip kecil di `app/id/layout.tsx`, dan `Shell` memberi atribut `lang` per halaman.
 - Font: Archivo variabel (lebar dan tebal) lewat `next/font/local`.
+- Ikon: `components/ui/Icon.tsx`, gambarnya di `public/icons.svg`. Menambah ikon: tulis namanya di `scripts/icons.mjs` dan `content/icons.ts`, jalankan `node scripts/icons.mjs`, dan catat alasannya di DESIGN.md. Karya baru wajib ada di `WORK_ICON` (`content/icons.ts`). Gambarnya baru diminta setelah judul tercatat (LCP).
 - Proof "[N] automated checks" diisi lewat `SITE.automatedChecks` setelah Fase 5. Selama `null`, barisnya tidak tampil.
 - Blender: belum terpasang per 12 Des 2026, dan desain sekarang tidak membutuhkannya.
 

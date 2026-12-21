@@ -7,7 +7,7 @@ const sharp = require('sharp');
 const { mkdirSync, readdirSync } = require('fs');
 const { chromium } = require('playwright');
 
-const HIDE = 'header.fixed,.hero-copy,.step-cell{visibility:hidden!important}';
+const HIDE = '.wa,header.fixed,.hero-copy,.step-cell{visibility:hidden!important}';
 
 (async () => {
   for (const d of ['public/story', 'public/og']) mkdirSync(d, { recursive: true });
@@ -56,9 +56,9 @@ const HIDE = 'header.fixed,.hero-copy,.step-cell{visibility:hidden!important}';
     console.log(file);
     await q.context().close();
   };
-  await og('/', 'public/og/home.jpg', 'header.fixed,.hero .btn,.hero .link{display:none!important}:root{--header-h:0rem!important}', '?3d');
+  await og('/', 'public/og/home.jpg', '.wa,header.fixed,.hero .btn,.hero .link{display:none!important}:root{--header-h:0rem!important}', '?3d');
   for (const slug of readdirSync('public/demos')) {
-    await og(`/work/${slug}`, `public/og/${slug}.jpg`, 'header.fixed,article>header a{display:none!important}:root{--header-h:0rem!important}');
+    await og(`/work/${slug}`, `public/og/${slug}.jpg`, '.wa,header.fixed,article>header a{display:none!important}:root{--header-h:0rem!important}');
   }
   await b.close();
   srv.close();

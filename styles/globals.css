@@ -140,6 +140,21 @@
     color: #fff;
   }
 
+  /* Ikon: public/icons.svg. Ukurannya mengikuti teks di sebelahnya. */
+  .ico {
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+  }
+  .flag {
+    width: 1.5rem;
+    height: 1.125rem;
+    outline: 1px solid var(--line);
+  }
+  .btn .ico {
+    margin-right: 0.6em;
+  }
+
   /* Navbar kapsul: pengecualian satu-satunya untuk sudut membulat (DESIGN.md). Tanpa bayangan dan blur. */
   .nav-pill {
     display: flex;
@@ -166,6 +181,11 @@
     border-radius: 999px;
     font-weight: 600;
     white-space: nowrap;
+  }
+  @media (max-width: 359px) {
+    .nav-link {
+      padding-inline: 0.6rem;
+    }
   }
   .nav-link:hover {
     background: var(--head);
@@ -251,7 +271,7 @@
   gap: 0.75rem 1.75rem;
   margin-top: 1.75rem;
 }
-/* tiga janji pendek di bawah tombol: tiap baris diawali satu sel kecil */
+/* tiga janji pendek di bawah tombol: tiap baris diawali ikonnya */
 .hero-promises {
   display: flex;
   flex-wrap: wrap;
@@ -266,11 +286,8 @@
   align-items: center;
   gap: 0.5rem;
 }
-.hero-promises li::before {
-  content: '';
-  width: 0.55rem;
-  height: 0.55rem;
-  background: var(--cell);
+.hero-promises .ico {
+  color: var(--blue);
 }
 .hero-note {
   position: relative;
@@ -309,7 +326,7 @@
     font-size: 1.35rem;
   }
 }
-/* HP: tiga janji jadi satu blok rata kiri di tengah, supaya sel kecilnya sejajar */
+/* HP: tiga janji jadi satu blok rata kiri di tengah, supaya ikonnya sejajar */
 @media (max-width: 899px) {
   .hero-promises {
     display: grid;
@@ -365,12 +382,36 @@
 }
 .show-wall b,
 .show-wall i {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
   font-style: normal;
   line-height: 1.3;
 }
 .show-wall i {
   color: var(--ink-2);
   font-size: 0.9rem;
+}
+/* layar tersempit: labelnya tidak muat bersama ikon di dinding yang miring */
+@media (max-width: 359px) {
+  .show-wall i .ico {
+    display: none;
+  }
+}
+.show-wall b .ico,
+.work-tag b .ico {
+  color: var(--blue);
+}
+.work-tag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1rem;
+}
+.work-tag > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
 }
 @media (hover: hover) {
   .show-wall a:hover .show-pic {
@@ -797,6 +838,9 @@
   border-bottom: 1px solid var(--line);
 }
 .facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
   padding: 0.45rem 0.8rem;
   background: var(--head);
   font-weight: 700;
@@ -945,6 +989,94 @@
   .want-3d .contact {
     padding-block: 70svh 9rem;
   }
+}
+
+/* Kelas panjang ditulis di sini, bukan di markup: markup terkirim dua kali (HTML dan data React),
+   dan HTML beranda harus muat di kiriman pertama jaringan (sekitar 14,6 KB) supaya LCP di HP di bawah 2,5 s. */
+.contact-chat {
+  --sel-gap: var(--sky);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  max-width: 100%;
+  min-height: 3.25rem;
+  margin-top: 3rem;
+  padding: 0.55em 0.7em;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: clamp(1.3rem, 6vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  outline-offset: 6px;
+}
+.contact-chat::after {
+  right: -14px;
+  bottom: -14px;
+}
+.contact-chat:hover {
+  background: var(--mark);
+}
+.contact-chat:active {
+  background: var(--head);
+}
+.proof-row {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding-block: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: -0.5rem;
+}
+.foot-links a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding-inline: 0.5rem;
+  font-weight: 600;
+}
+
+/* ---------- WhatsApp di kanan bawah dan footer ---------- */
+.wa {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--wa);
+  color: #fff;
+  font-size: 1.5rem;
+}
+/* beranda: di atas tab sheet setinggi 3,25rem yang menempel di dasar layar */
+.wa[data-above-tabs] {
+  bottom: calc(4.25rem + env(safe-area-inset-bottom));
+}
+.wa:hover,
+.wa:active {
+  outline: 3px solid var(--wa);
+  outline-offset: 2px;
+}
+/* ruang di kanan supaya tombol WhatsApp tidak menutupi tautan footer */
+.foot {
+  padding-right: max(5.5rem, clamp(1.125rem, 4vw, 3.5rem));
+}
+.social {
+  justify-content: center;
+  min-width: 2.75rem;
+  font-size: 1.3rem;
+}
+.social:hover {
+  outline: 3px solid var(--on-ink);
 }
 
 /* ---------- Tab sheet ---------- */

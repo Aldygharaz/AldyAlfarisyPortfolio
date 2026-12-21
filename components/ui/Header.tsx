@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import { Icon } from './Icon';
 import { Logo } from './Logo';
 import { MobileMenu } from './MobileMenu';
 import { NavSpy } from './NavSpy';
-import { getDict, otherLang, pathFor, routes, type Lang, type PageKey } from '@/lib/i18n';
+import { FLAG, getDict, otherLang, pathFor, routes, type Lang, type PageKey } from '@/lib/i18n';
 
 export function Header({ lang, page }: { lang: Lang; page: PageKey }) {
   const t = getDict(lang);
@@ -44,8 +45,9 @@ export function Header({ lang, page }: { lang: Lang; page: PageKey }) {
             hrefLang={alt}
             lang={alt}
             aria-label={`${t.nav.switchLangShort}, ${t.nav.switchLang}`}
-            className="nav-link ml-1 min-w-11 justify-center"
+            className="nav-link ml-1 min-w-11 justify-center gap-2"
           >
+            <Icon name={FLAG[alt]} />
             {t.nav.switchLangShort}
           </Link>
         </nav>

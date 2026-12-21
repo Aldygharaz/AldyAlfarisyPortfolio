@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { Shell } from '@/components/Shell';
+import { Icon } from '@/components/ui/Icon';
 import { Moment } from '@/components/ui/Moment';
 import { DEMOS, getDemo } from '@/content/demos';
 import { SITE, whatsappUrl } from '@/content/site';
@@ -114,7 +115,7 @@ export function CaseStudyPage({ lang, slug }: { lang: Lang; slug: string }) {
           <div className="wrap">
             <h2 id="cs-cta" className="title max-w-[18ch]">{c.cta}</h2>
             <p className="mt-4 text-xl">{c.ctaBody}</p>
-            <a className="btn mt-8" href={whatsappUrl(`${t.hero.whatsappText} (${d.name})`)} target="_blank" rel="noopener">{t.hero.ctaPrimary}</a>
+            <a className="btn mt-8" href={whatsappUrl(`${t.hero.whatsappText} (${d.name})`)} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.hero.ctaPrimary}</a>
           </div>
         </section>
         <nav aria-label={c.next} className="bg-paper">

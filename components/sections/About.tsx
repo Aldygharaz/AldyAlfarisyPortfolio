@@ -1,14 +1,19 @@
 import { CellReveal } from '@/components/ui/CellReveal';
+import { Icon } from '@/components/ui/Icon';
+import type { IconName } from '@/content/icons';
 import { SITE } from '@/content/site';
 import { fill, getDict, type Lang } from '@/lib/i18n';
+
+// urutannya sama dengan about.facts
+const FACT_ICONS = ['map-pin', 'languages', 'whatsapp', 'clock'] as const;
 
 export function About({ lang }: { lang: Lang }) {
   const { about, proof } = getDict(lang);
   // Tiap bukti bertaut ke tempat yang bisa diperiksa sendiri oleh pembaca.
-  const facts: { text: string; href?: string }[] = [
+  const facts: { text: string; href?: string; icon?: IconName }[] = [
     { text: proof.items[0], href: '#work' },
-    { text: proof.items[1], href: SITE.social.linkedin },
-    { text: proof.items[2], href: SITE.social.youtube },
+    { text: proof.items[1], href: SITE.social.linkedin, icon: 'linkedin' },
+    { text: proof.items[2], href: SITE.social.youtube, icon: 'youtube' },
   ];
   if (SITE.automatedChecks !== null) facts.splice(1, 0, { text: fill(proof.checks, { n: SITE.automatedChecks }) });
 
@@ -47,8 +52,8 @@ export function About({ lang }: { lang: Lang }) {
           </ul>
           <h3 className="mt-10 text-2xl">{about.factsTitle}</h3>
           <ul className="facts mt-4">
-            {about.facts.map((f) => (
-              <li key={f}>{f}</li>
+            {about.facts.map((f, i) => (
+              <li key={f}><Icon name={FACT_ICONS[i]} />{f}</li>
             ))}
           </ul>
           <h3 className="mt-12 text-2xl">{proof.title}</h3>
@@ -59,12 +64,13 @@ export function About({ lang }: { lang: Lang }) {
                   <a
                     href={f.href}
                     {...(f.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
-                    className="link flex min-h-14 items-center py-3 text-lg font-bold text-blue"
+                    className="link proof-row text-blue"
                   >
+                    {f.icon && <Icon name={f.icon} />}
                     {f.text}
                   </a>
                 ) : (
-                  <span className="flex min-h-14 items-center py-3 text-lg font-bold">{f.text}</span>
+                  <span className="proof-row">{f.text}</span>
                 )}
               </li>
             ))}

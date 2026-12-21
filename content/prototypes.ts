@@ -76,6 +76,3 @@ export const PROTOTYPES: readonly Prototype[] = [
     forWho: { en: 'Owners getting ready for a business loan', id: 'Pemilik usaha yang bersiap mengajukan pinjaman' },
   },
 ];
-
-export const protoHref = (slug: string) => `/prototypes/${slug}/`;
-export const protoPoster = (slug: string, small = false) => `/prototypes/${slug}/poster${small ? '-480' : ''}.webp`;
