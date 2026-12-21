@@ -4,7 +4,7 @@ Situs portofolio LVL1000AI (Aldy Alfarisy). Tidak lagi memakai label "Applied AI
 
 ## Aturan yang tidak boleh dilanggar (PLAN 2)
 1. Tanpa harga di mana pun.
-2. Tanpa angka karangan, testimoni, logo klien, atau klien karangan. Tujuh sistem selalu disebut **demo**.
+2. Tanpa angka karangan, testimoni, logo klien, atau klien karangan. Tiga sistem (POS EVO, HRMS, Sanctuary) selalu disebut **working demo**, tujuh desain di `content/prototypes.ts` disebut **design prototype**. Harga dan kutipan contoh di dalam `public/prototypes/` adalah isi prototype dan boleh tetap ada (keputusan Bos 21 Des 2026); halaman situs sendiri tetap tanpa harga dan testimoni.
 3. Proyek terlarang tidak tampil: Sokara FORGE, ScriptSkin MLBB, patch TikTok LIVE Studio, ePlus AI Toolkit / googleAI, Ytplayer, optimizer emulator.
 4. Tanpa em dash dan en dash. Tanpa frasa generik AI (seamless, unlock, empower, revolutionize, game-changer, "not just X but Y").
 5. Isi tidak bergantung pada 3D. WebGL mati atau `prefers-reduced-motion` = semua isi dan tombol tetap ada.
@@ -28,6 +28,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 ## Demo
 - `node scripts/check-demos.cjs [slug]`: menjalankan langkah "Try it" di demo live. Jalankan sebelum mengirim tautan ke klien. Langkahnya di `scripts/demo-flows.cjs`, dan harus sama dengan `tryIt` di `content/demos.ts`.
 - `node scripts/demo-shots.cjs [slug]`: memotret ulang momen penting tiga demo utama dari demo live. Menulis `public/demos/*/moment-*.webp` dan `content/shots.json` (posisi sorotan). Label EN untuk HRMS dan POS diterjemahkan di skrip ini.
+- `node scripts/prototypes.mjs [folder DesignFigcraft]`: menyalin 7 design prototype ke `public/prototypes/<slug>/` (file asli tidak disentuh), menyisipkan bilah "Design prototype ... Back to portfolio", dan membuat poster dari `gallery/*.jpg`. Jalankan lagi setelah desain di DesignFigcraft berubah. `check-copy` melewati `out/prototypes/`.
 - `down: true` di `content/demos.ts` menyembunyikan langkah dan tombol demo yang rusak. Hapus setelah `check-demos` bilang OK.
 
 ## Desain (antislop)

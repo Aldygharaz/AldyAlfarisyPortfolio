@@ -156,8 +156,13 @@ test('sheet tabs jump to their demo, with the result readable', async ({ page })
 
 test('demo section stays short and each demo explains itself', async ({ page, isMobile }) => {
   await page.goto('/?no3d');
-  const tall = await page.locator('#work').evaluate((el) => el.getBoundingClientRect().height / innerHeight);
+  // tur tiga working demo saja; galeri design prototype punya anggarannya sendiri
+  const [tall, gallery] = await page.evaluate(() => {
+    const more = document.getElementById('demo-more')!.getBoundingClientRect().height;
+    return [(document.getElementById('work')!.getBoundingClientRect().height - more) / innerHeight, more / innerHeight];
+  });
   expect(tall).toBeLessThanOrEqual(isMobile ? 6 : 5.5);
+  expect(gallery).toBeLessThanOrEqual(isMobile ? 6.5 : 3.5);
   for (const card of await page.locator('article.demo-card').all()) {
     await card.scrollIntoViewIfNeeded();
     // satu tujuan saja, yaitu langkah mencobanya

@@ -4,7 +4,7 @@ export const en = {
   meta: {
     title: 'Aldy Alfarisy · LVL1000AI · Simple apps for small businesses',
     description:
-      'I build small web apps for businesses that have outgrown their spreadsheets. First version in 3 days, fixed scope in writing, 30 days of free bug fixes. Seven demo systems to try.',
+      'I build small web apps for businesses that have outgrown their spreadsheets. First version in 3 days, fixed scope in writing, 30 days of free bug fixes. Three working demos and seven design prototypes to try.',
     ogLocale: 'en_US',
   },
   nav: {
@@ -23,7 +23,7 @@ export const en = {
     h1: 'I turn your spreadsheets into simple apps your team actually uses.',
     sub: "I'm Aldy Alfarisy. I build small web apps for businesses that have outgrown their spreadsheets. Remote from Indonesia, in English.",
     promises: ['First version in 3 days', 'Fixed scope in writing', '30 days of free bug fixes'],
-    figureNote: 'Three of my seven demos. Try them below.',
+    figureNote: 'Three of my working demos. Try them below.',
     ctaPrimary: 'Chat on WhatsApp',
     ctaSecondary: 'Try the demos',
     whatsappText: "Hi Aldy, I'd like to talk about my spreadsheet.",
@@ -38,9 +38,9 @@ export const en = {
   },
   work: {
     title: 'Which one sounds like your week?',
-    note: 'These are demos. I build yours around how your business works.',
+    note: 'Three working demos you can use, then seven design prototypes. I build yours around how your business works.',
     forWho: 'For',
-    demo: 'Demo',
+    demo: 'Working demo',
     screen: '{name} on a laptop',
     phone: '{name} on a phone',
     real: 'Screen taken from the demo.',
@@ -50,8 +50,11 @@ export const en = {
     look: 'Read how it works',
     tabs: 'Demos by problem',
     pick: 'Pick a problem',
-    more: 'Four more',
-    moreTitle: 'Four more problems, four more demos',
+    more: 'Prototypes',
+    moreTitle: 'Seven more problems, seven design prototypes',
+    moreNote: 'Clickable designs, each with one part you can try. There is no working app behind them yet.',
+    prototype: 'Design prototype',
+    openPrototype: 'Open the prototype',
   },
   how: {
     title: 'How I work',
@@ -82,7 +85,7 @@ export const en = {
   proof: {
     title: 'What I can show you',
     items: [
-      '7 demo systems',
+      '3 working demos and 7 design prototypes',
       'Freelance analyst for overseas clients, 2023 to 2024',
       '3.4K subscribers on my YouTube channel',
     ],
@@ -104,7 +107,7 @@ export const en = {
   },
   caseStudy: {
     back: 'All demos',
-    demoLabel: 'Demo system I built to show how I work.',
+    demoLabel: 'A working demo I built to show how I work.',
     situation: 'A common situation',
     situationNote: 'A general picture, not a client story.',
     what: 'What I built',
