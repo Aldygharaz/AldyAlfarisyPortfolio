@@ -1,13 +1,11 @@
 import Link from 'next/link';
-import { Icon } from './Icon';
 import { Logo } from './Logo';
 import { MobileMenu } from './MobileMenu';
 import { NavSpy } from './NavSpy';
-import { FLAG, getDict, otherLang, pathFor, routes, type Lang, type PageKey } from '@/lib/i18n';
+import { getDict, pathFor, routes, type Lang, type PageKey } from '@/lib/i18n';
 
 export function Header({ lang, page }: { lang: Lang; page: PageKey }) {
   const t = getDict(lang);
-  const alt = otherLang(lang);
   // Di beranda cukup jangkar biasa: tidak ada navigasi ulang, dan ?3d di alamat tetap terbawa.
   const to = (id: string) => (page.kind === 'home' ? `#${id}` : routes.section(lang, id));
   const links = [
@@ -39,17 +37,18 @@ export function Header({ lang, page }: { lang: Lang; page: PageKey }) {
             ))}
           </ul>
           <MobileMenu label={t.nav.menu} links={links} />
-          <Link
-            prefetch={false}
-            href={pathFor(page, alt)}
-            hrefLang={alt}
-            lang={alt}
-            aria-label={`${t.nav.switchLangShort}, ${t.nav.switchLang}`}
-            className="nav-link ml-1 min-w-11 justify-center gap-2"
-          >
-            <Icon name={FLAG[alt]} />
-            {t.nav.switchLangShort}
-          </Link>
+          {/* EN dan ID selalu di tempat yang sama. Yang aktif diisi warna, yang lain tautan. Tanpa bendera (DESIGN.md). */}
+          <div className="lang">
+            {(['en', 'id'] as const).map((l) =>
+              l === lang ? (
+                <span key={l} aria-current="true" className="nav-link">{l.toUpperCase()}</span>
+              ) : (
+                <Link key={l} prefetch={false} href={pathFor(page, l)} hrefLang={l} lang={l} aria-label={`${t.nav.switchLangShort}, ${t.nav.switchLang}`} className="nav-link">
+                  {t.nav.switchLangShort}
+                </Link>
+              ),
+            )}
+          </div>
         </nav>
       </div>
       {page.kind === 'home' && <NavSpy />}

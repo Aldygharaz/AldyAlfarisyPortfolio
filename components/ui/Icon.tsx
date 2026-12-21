@@ -28,8 +28,7 @@ function subscribe(fn: () => void) {
  */
 export function Icon({ name, alone }: { name: IconName; alone?: boolean }) {
   const show = useSyncExternalStore(subscribe, () => ready, () => false);
-  const cls = name.startsWith('flag-') ? 'ico flag' : 'ico';
   const use = <use href={`/icons.svg#${name}`} />;
-  if (!show && alone) return <noscript><svg className={cls} aria-hidden="true">{use}</svg></noscript>;
-  return <svg className={cls} aria-hidden="true">{show && use}</svg>;
+  if (!show && alone) return <noscript><svg className="ico" aria-hidden="true">{use}</svg></noscript>;
+  return <svg className="ico" aria-hidden="true">{show && use}</svg>;
 }

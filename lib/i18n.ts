@@ -22,9 +22,6 @@ export function pathFor(page: PageKey, lang: Lang): string {
   return page.kind === 'home' ? routes.home(lang) : routes.work(lang, page.slug);
 }
 
-/** Bendera di tombol bahasa. Amerika untuk EN karena ejaan situsnya Amerika. */
-export const FLAG = { en: 'flag-us', id: 'flag-id' } as const;
-
 export function otherLang(lang: Lang): Lang {
   return lang === 'en' ? 'id' : 'en';
 }

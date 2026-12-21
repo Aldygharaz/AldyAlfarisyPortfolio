@@ -38,6 +38,7 @@ Teks tidak pernah berbagi tempat dengan sel.
 | Dinding hasil tepat di bawah hero | Keputusan Bos 22 Des 2026: pengunjung harus langsung melihat contoh hasil. Idenya dari situs lain, yang dipakai hanya susunannya; warna, sudut siku, dan gambarnya milik sendiri. |
 | Ikon Lucide, garis 2,25 dengan ujung siku | Pilihan Bos 22 Des 2026. Ditebalkan dan dibuat siku supaya menyatu dengan sel dan tidak terlihat seperti template. Lihat bagian Ikon. |
 | Tombol WhatsApp di kanan bawah | Keputusan Bos 22 Des 2026: pengunjung bisa langsung menghubungi dari mana saja. Kapsul putih sekeluarga dengan navbar, lingkaran hijau asli WhatsApp supaya langsung dikenali. Versi kotak siku hijau tua ditolak Bos ("jelek banget"). Layar lebar: terbuka dengan tulisannya di awal halaman, melipat saat digulir, terbuka lagi saat hover atau fokus. HP: lingkarannya saja. Tanpa balon sapaan dan tanpa denyut. Di beranda duduk di atas tab sheet. |
+| Bahasa: EN dan ID berdampingan, yang aktif diisi `--head`, tanpa bendera | Bendera Indonesia di halaman Inggris terbaca sebagai "situs ini berbahasa Indonesia", dan bendera Amerika janggal untuk pembaca Inggris dan Australia. Diganti 22 Des 2026. |
 | Dasar putih | Sheet itu putih. Pembacanya pemilik usaha, bukan pengguna terminal. Karena itu temanya tetap, tanpa mode gelap. |
 | Kuning `#FFD84A`, hanya untuk sel bermasalah dan seleksi teks | Di spreadsheet, kuning berarti "ada yang harus dicek". Satu aksen, satu arti. |
 | Archivo, satu keluarga untuk semua teks | Sumbu lebarnya (62 sampai 125) dipakai bercerita: "level 1" sempit seperti sel yang kepenuhan, "level 1000" lebar. |
@@ -69,7 +70,7 @@ Sumber: `styles/tokens.css`. Salinan untuk 3D: `lib/tokens.ts`.
 | `--wa`, `--wa-deep` | `#25D366`, `#1DA851` | Hanya lingkaran tombol WhatsApp melayang, dan saat ditekan. Warna merek; tulisannya memakai `--ink` di atas putih |
 
 ## Ikon
-Sumber: `scripts/icons.mjs` menulis `public/icons.svg` dari Lucide (ISC), Bootstrap Icons untuk logo merek (MIT), dan Flag Icons (MIT). Ikon hanya dipakai kalau membantu orang paham lebih cepat, dan selalu didampingi teks, kecuali sosmed di footer dan tombol WhatsApp melayang (namanya di `aria-label`).
+Sumber: `scripts/icons.mjs` menulis `public/icons.svg` dari Lucide (ISC) dan Bootstrap Icons untuk logo merek (MIT). Ikon hanya dipakai kalau membantu orang paham lebih cepat, dan selalu didampingi teks, kecuali sosmed di footer dan tombol WhatsApp melayang (namanya di `aria-label`).
 
 | Tempat | Ikon dan alasannya |
 |---|---|
@@ -78,7 +79,6 @@ Sumber: `scripts/icons.mjs` menulis `public/icons.svg` dari Lucide (ISC), Bootst
 | Janji hero | Kalender (3 hari), dokumen (tertulis), kunci pas (perbaikan) |
 | WhatsApp, LinkedIn, YouTube, GitHub | Logo aslinya, bentuknya tidak diubah |
 | Fakta About | Pin (lokasi), aksara (bahasa), WhatsApp, jam (balasan) |
-| Bahasa | Bendera bahasa tujuan, dengan tulisannya karena bendera menandai negara, bukan bahasa |
 
 Sengaja tanpa ikon: cara kerja (sudah bernomor), judul bagian, "What you can count on", menu. Tidak pernah memakai bintang, petir, robot, atau roket.
 

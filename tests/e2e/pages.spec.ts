@@ -108,6 +108,8 @@ test('hero promises, and how I work never counts in weeks', async ({ page }) => 
 
 test('language switch keeps the same case study', async ({ page }) => {
   await page.goto('/work/hrms');
+  await expect(page.locator('header .lang > *')).toHaveText(['EN', 'ID']);
+  await expect(page.locator('header .lang [aria-current]')).toHaveText('EN');
   await page.locator('header a[hreflang="id"]').click();
   await expect(page).toHaveURL(/\/id\/karya\/hrms$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'id');

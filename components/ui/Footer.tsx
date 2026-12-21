@@ -4,7 +4,7 @@ import { Logo } from './Logo';
 import { SITE } from '@/content/site';
 import { STACK } from '@/content/stack';
 import { WhatsAppButton } from './WhatsAppButton';
-import { FLAG, getDict, otherLang, pathFor, type Lang, type PageKey } from '@/lib/i18n';
+import { getDict, otherLang, pathFor, type Lang, type PageKey } from '@/lib/i18n';
 
 const SOCIAL = [
   ['LinkedIn', 'linkedin', SITE.social.linkedin],
@@ -32,7 +32,7 @@ export function Footer({ lang, page }: { lang: Lang; page: PageKey }) {
             </li>
           ))}
           <li>
-            <Link className="link" prefetch={false} href={pathFor(page, alt)} hrefLang={alt} lang={alt}><Icon name={FLAG[alt]} />{t.nav.switchLang}</Link>
+            <Link className="link" prefetch={false} href={pathFor(page, alt)} hrefLang={alt} lang={alt}>{t.nav.switchLang}</Link>
           </li>
         </ul>
       </div>

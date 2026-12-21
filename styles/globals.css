@@ -146,11 +146,6 @@
     width: 1.25em;
     height: 1.25em;
   }
-  .flag {
-    width: 1.5rem;
-    height: 1.125rem;
-    outline: 1px solid var(--line);
-  }
   .btn .ico {
     margin-right: 0.6em;
   }
@@ -189,6 +184,19 @@
   }
   .nav-link:hover {
     background: var(--head);
+  }
+  .lang {
+    display: flex;
+    margin-left: 0.25rem;
+  }
+  .lang .nav-link {
+    min-width: 2.75rem;
+    justify-content: center;
+    padding-inline: 0.6rem;
+  }
+  .lang [aria-current] {
+    background: var(--head);
+    font-weight: 700;
   }
   .nav-link[data-on] {
     background: var(--cell);
