@@ -772,6 +772,26 @@
   background: var(--paper);
   border: 2px solid var(--ink);
 }
+.step-row > div {
+  padding: 1.5rem 1.25rem;
+}
+.step-row h3 {
+  font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+}
+.step-row p {
+  max-width: 34ch;
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.375;
+}
+@media (min-width: 768px) {
+  .step-row > div {
+    padding: 2.25rem 2rem;
+  }
+  .step-row p {
+    font-size: 1.4rem;
+  }
+}
 .step-no {
   display: grid;
   place-items: center;
@@ -899,6 +919,50 @@
     transform: scaleX(1);
   }
 }
+.ask {
+  position: relative;
+  z-index: 2;
+  padding-block: 4.5rem;
+  background: var(--head);
+}
+.ask dl {
+  margin-top: 2.5rem;
+  border-top: 2px solid var(--ink);
+}
+.ask dl > div {
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--ink);
+}
+.ask dt {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.ask dd {
+  max-width: 52ch;
+  margin-top: 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+@media (min-width: 900px) {
+  .ask {
+    padding-block: 7rem;
+  }
+  .ask dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2rem;
+    align-items: baseline;
+    padding-block: 1.75rem;
+  }
+  .ask dt {
+    font-size: 1.6rem;
+  }
+  .ask dd {
+    margin-top: 0;
+    font-size: 1.3rem;
+  }
+}
 .contact {
   padding-block: 5rem;
 }
@@ -939,11 +1003,11 @@
   background: var(--paper);
 }
 .want-3d .contact {
-  padding-block: 85svh 6rem;
+  padding-block: 62svh 6rem;
 }
 /* Tautan menu dan tab mendarat tepat saat dinding selesai membentuk adegannya */
 .want-3d .contact {
-  scroll-margin-top: -55svh;
+  scroll-margin-top: -32svh;
 }
 .want-3d .step-row {
   transition: outline-color 200ms linear;
@@ -995,7 +1059,7 @@
     margin-bottom: -42svh;
   }
   .want-3d .contact {
-    padding-block: 70svh 9rem;
+    padding-block: 50svh 9rem;
   }
 }
 
@@ -1049,6 +1113,34 @@
   gap: 0.625rem;
   padding-inline: 0.5rem;
   font-weight: 600;
+}
+
+/* ---------- Halaman 404 ---------- */
+.lost {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 2rem clamp(1.125rem, 4vw, 3.5rem);
+  font-size: 1.25rem;
+}
+.lost h1 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.6rem, 9vw, 8rem);
+  font-stretch: 62%;
+}
+.lost > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+}
+.lost .link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-weight: 700;
 }
 
 /* ---------- WhatsApp di kanan bawah dan footer ---------- */

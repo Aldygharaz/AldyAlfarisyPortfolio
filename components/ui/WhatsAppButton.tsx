@@ -1,4 +1,5 @@
 import { Icon } from './Icon';
+import { ABOUT } from '@/content/about';
 import { whatsappUrl } from '@/content/site';
 import { getDict, type Lang } from '@/lib/i18n';
 
@@ -11,7 +12,7 @@ export function WhatsAppButton({ lang, aboveTabs }: { lang: Lang; aboveTabs: boo
   return (
     <a className="wa" data-above-tabs={aboveTabs || undefined} href={whatsappUrl(t.hero.whatsappText)} target="_blank" rel="noopener">
       <span className="wa-text">
-        <span><b>{t.hero.ctaPrimary}</b> {t.about.facts[3]}</span>
+        <span><b>{t.hero.ctaPrimary}</b> {ABOUT[lang].about.facts[3]}</span>
       </span>
       <span className="wa-disc"><Icon name="whatsapp" alone /></span>
     </a>

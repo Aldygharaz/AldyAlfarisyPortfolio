@@ -37,13 +37,15 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - Tidak ada: gradasi, glow, blur, bayangan, sudut membulat (kecuali navbar kapsul, keputusan Bos 19 Des 2026, dan tombol WhatsApp melayang, 22 Des 2026), monospace, label kapital di atas judul, panah di tombol.
 
 ## Catatan teknis
-- Satu sumber: teks di `content/en.ts` dan `content/id.ts`, demo di `content/demos.ts`, fakta di `content/site.ts`, token warna di `styles/tokens.css`, rute EN/ID di `lib/i18n.ts`.
+- Satu sumber: teks di `content/en.ts` dan `content/id.ts` (About, tanya jawab, dan 404 di `content/about.ts`, `ask.ts`, `not-found.ts`), demo di `content/demos.ts`, fakta di `content/site.ts`, token warna di `styles/tokens.css`, rute EN/ID di `lib/i18n.ts`.
 - Scene 3D (`components/story/`): `states.ts` = isi tiap keadaan per sel, `timeline.ts` = urutan, tempat, dan arah kamera per pemberhentian, `shaders.ts` = perpindahan di GPU, `sheet-scene.ts` = mesin. Satu kanvas untuk seluruh beranda.
 - Pemberhentian = elemen dengan `data-stop` di DOM. Kuncinya harus ada di `STOPS` (`timeline.ts`). Posisi dibaca dari `data-text`, jadi mengubah tinggi bagian tidak merusak urutan. Titik gulirnya ditulis ke `data-stops` di `.journey` untuk skrip dan tes.
 - Menambah keadaan: tambah entri di `DEFS` (`states.ts`). Teks tidak boleh berbagi tempat dengan sel; jalankan `npx playwright test contrast`.
 - Demo utama: dinding mendarat di `[data-screen]` (`components/ui/Moment.tsx`), lalu scene memasang `data-landed` dan gambar HTML-nya tampil. Tanpa 3D, gambar, sorotan, dan kalimatnya langsung ada.
+- Tanya jawab (`content/ask.ts`, `components/sections/Ask.tsx`) berisi kebijakan nyata Bos soal harga, waktu, dan perawatan. Jangan mengubah janjinya tanpa keputusan Bos.
 - Dinding hasil (`components/sections/Showcase.tsx`) adalah pemberhentian `showcase`; ledakan folder terjadi di perjalanan ke sana. Karya baru harus masuk `ORDER` di file itu.
 - HTML beranda (brotli, dengan header) harus di bawah sekitar 14,6 KB, yaitu satu kiriman pertama jaringan. Lewat sedikit saja, LCP di HP naik 0,2 s. Ukur: `curl -s -o /dev/null -w "%{size_download}+%{size_header}" -H "Accept-Encoding: br" localhost:4173`.
+- JavaScript khusus beranda juga punya batas: di atas sekitar 9,5 KB terkompres, LCP di HP naik 0,15 s (diukur 22 Des 2026). Jadi komponen klien menerima teks satu bahasa lewat prop, bukan mengimpor kamus dua bahasa; komponen klien yang isinya tetap memakai `'use no memo'`; berkas kecil digabung lewat `minChunkSize` di `next.config.ts`. Halaman 404 ikut terkirim di data setiap halaman, jadi markup-nya dibuat ringkas (`.lost`) dan tetap komponen server.
 - LCP di HP peka terhadap ukuran HTML beranda dan apa pun yang dimuat sebelum judul tercatat. Yang berat menunggu lewat `lib/after-title.ts`; daftar panjang dijadikan komponen klien (`ProtoList`, `ShowWall`, `FolderCells`) supaya tidak dikirim dua kali.
 - Scene berhenti menggambar kalau tidak ada gulir atau kursor.
 - 3D baru disiapkan setelah font siap dan LCP tercatat (`SheetCanvas.tsx`), supaya elemen LCP tetap H1.

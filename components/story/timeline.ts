@@ -66,6 +66,8 @@ export const STOPS: Record<string, Stop> = {
   'how-3': { state: 'build', arc: 1.5, place: { side: 'left', shape: 'wall', yaw: 0.46, pitch: 0.26, fill: 0.94, dx: -0.02 } },
   'how-4': { state: 'done', arc: 1, place: { side: 'left', shape: 'wall', yaw: 0.2, pitch: 0.14, fill: 1 } },
   about: { state: 'about', arc: 1.5, by: 0.58, place: { side: 'right', shape: 'wall', yaw: 0.3, pitch: 0.03, fill: 1.55, stand: true } },
+  // sheet yang sama dengan About, tertutup bidang tanya jawab. Perjalanan ke kontak baru mulai saat bidang itu lewat.
+  ask: { state: 'about', place: { side: 'right', shape: 'wall', yaw: 0.3, pitch: 0.03, fill: 1.55, stand: true } },
   contact: { state: 'one', via: 'strip', arc: 1.5 },
 };
 

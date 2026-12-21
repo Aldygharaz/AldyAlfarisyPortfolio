@@ -106,6 +106,18 @@ test('hero promises, and how I work never counts in weeks', async ({ page }) => 
   }
 });
 
+test('the questions before contact are answered in the open, in both languages', async ({ page }) => {
+  for (const [route, deposit, hosting] of [['/?no3d', /deposit/, /first year of hosting is included/], ['/id?no3d', /DP di awal/, /hosting tahun pertama sudah termasuk/]] as const) {
+    await page.goto(route);
+    const ask = page.locator('#ask');
+    await expect(page.locator('#ask + #contact')).toHaveCount(1);
+    await expect(ask.locator('dt')).toHaveCount(5);
+    for (const dd of await ask.locator('dd').all()) await expect(dd).toBeVisible();
+    await expect(ask).toContainText(deposit);
+    await expect(ask).toContainText(hosting);
+  }
+});
+
 test('language switch keeps the same case study', async ({ page }) => {
   await page.goto('/work/hrms');
   await expect(page.locator('header .lang > *')).toHaveText(['EN', 'ID']);

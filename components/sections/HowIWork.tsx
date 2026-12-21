@@ -18,9 +18,9 @@ export function HowIWork({ lang }: { lang: Lang }) {
             <div className="band" data-text>
               <div className="step-row">
                 <span aria-hidden="true" className="step-no">{i + 1}</span>
-                <div className="px-5 py-6 md:px-8 md:py-9">
-                  <h3 className="text-[clamp(1.9rem,3.4vw,3.2rem)]" style={{ fontStretch: WIDTH[i] }}>{s.title}</h3>
-                  <p className="mt-3 max-w-[34ch] text-lg leading-snug md:text-[1.4rem]">{s.body}</p>
+                <div>
+                  <h3 style={{ fontStretch: WIDTH[i] }}>{s.title}</h3>
+                  <p>{s.body}</p>
                 </div>
               </div>
             </div>
