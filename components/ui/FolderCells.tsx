@@ -1,3 +1,4 @@
+'use client';
 import { FolderShot } from './FolderShot';
 import { FOLDER, FOLDER_DEMOS, folderPart, SCREEN_H, SCREEN_W, SCREENS, type FolderPart } from '@/components/story/folder';
 
@@ -8,7 +9,7 @@ const CH = 3;
 const parts = ['tab', 'body', 'lip', 'edge'] as const;
 type Drawn = (typeof parts)[number];
 // Satu persegi per deret sel yang bersambung di satu baris, bukan satu per sel: HTML beranda tetap kecil
-// (path ini ikut dua kali, di markup dan di data React). Celah antarsel digambar pola GRID di atasnya.
+// (komponen klien, supaya path ini tidak ikut lagi di data React). Celah antarsel digambar pola GRID di atasnya.
 const paths = Object.fromEntries(parts.map((p) => [p, ''])) as Record<Drawn, string>;
 // front = semua bagian di depan tangkapan layar, untuk pola celah kedua
 let front = '';

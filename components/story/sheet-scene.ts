@@ -219,6 +219,7 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
       const r = texts[i];
       const y = r.top + sy;
       if (key === 'hero') return top;
+      if (key === 'showcase') return y;
       if (key.startsWith('line-')) return y + r.height / 2 - vh * (wide ? 0.5 : 0.8);
       const screen = screens.get(key as TexId)?.getBoundingClientRect();
       // mendarat begitu layarnya terlihat utuh, sebelum pengunjung mulai membaca
@@ -256,7 +257,7 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
       const screen = screens.get(key as TexId);
       if (screen) return onScreen(screen);
       if (key === 'hero') return hero;
-      if (key === 'line-1') return { k: wide ? vh / 17 : vw / 15, cx: vw * (wide ? 0.62 : 0.5), cy: vh * (wide ? 0.5 : 0.36), yaw: 0.42, pitch: 0.5, x: 3, y: 2 };
+      if (key === 'showcase' || key === 'line-1') return { k: wide ? vh / 17 : vw / 15, cx: vw * (wide ? 0.62 : 0.5), cy: vh * (wide ? 0.5 : 0.36), yaw: 0.42, pitch: 0.5, x: 3, y: 2 };
       if (key === 'line-2') return { k: wide ? vh / 25 : vw / 21, cx: vw * (wide ? 0.62 : 0.5), cy: vh * (wide ? 0.5 : 0.36), yaw: -0.3, pitch: 0.16, x: -4, y: 7 };
       if (key === 'line-3')
         return { k: wide ? Math.min((vw * 0.58) / 64, (vh * 0.8) / ROWS) : (vw * 0.94) / 64, cx: vw * (wide ? 0.685 : 0.5), cy: vh * (wide ? 0.53 : 0.4), yaw: wide ? -0.2 * side : 0, pitch: wide ? 0.05 : 0, x: 0, y: 0 };

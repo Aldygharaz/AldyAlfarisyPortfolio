@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { Moment } from '@/components/ui/Moment';
+import { ProtoList } from '@/components/ui/ProtoList';
 import { SheetTabs } from '@/components/ui/SheetTabs';
 import { DEMOS, getDemo, type DemoSlug } from '@/content/demos';
-import { PROTOTYPES, protoHref, protoPoster } from '@/content/prototypes';
+import { PROTOTYPES } from '@/content/prototypes';
 import { getDict, routes, type Lang } from '@/lib/i18n';
 
 // Urutan dari yang paling cepat dimengerti orang yang belum pernah melihat situs ini.
@@ -43,22 +44,12 @@ export function Work({ lang }: { lang: Lang }) {
         <div className="wrap">
           <h3 className="title">{t.moreTitle}</h3>
           <p className="mt-3 max-w-[60ch] text-lg">{t.moreNote}</p>
-          <ul className="proto-list">
-            {PROTOTYPES.map((p) => (
-              <li key={p.slug} className="proto">
-                <a href={protoHref(p.slug)} className="proto-pic" tabIndex={-1} aria-hidden="true">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={protoPoster(p.slug)} srcSet={`${protoPoster(p.slug, true)} 480w, ${protoPoster(p.slug)} 960w`} sizes="(min-width: 900px) 45vw, 92vw" width={960} height={600} loading="lazy" decoding="async" alt="" />
-                </a>
-                <div className="proto-text">
-                  <p className="text-xl font-bold leading-snug md:text-2xl">{p.problem[lang]}</p>
-                  <p className="mt-2">{t.forWho} {p.forWho[lang].toLowerCase()}</p>
-                  <p className="mt-3">{t.prototype}: {p.name}</p>
-                  <a href={protoHref(p.slug)} aria-label={`${t.openPrototype}: ${p.name}`} className="more-link link">{t.openPrototype}</a>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <ProtoList
+            items={PROTOTYPES.map((p) => [p.slug, p.name, p.problem[lang], p.forWho[lang].toLowerCase()])}
+            forWho={t.forWho}
+            kind={t.prototype}
+            open={t.openPrototype}
+          />
         </div>
       </div>
       <SheetTabs label={t.tabs} pick={t.pick} tabs={[...main.map((d) => ({ id: `demo-${d.slug}`, name: d.moment!.tab[lang] })), { id: 'demo-more', name: t.more }]} />

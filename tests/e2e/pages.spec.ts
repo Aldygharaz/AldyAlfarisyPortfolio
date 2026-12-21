@@ -36,6 +36,36 @@ test('home shows three working demos and seven design prototypes, each labeled',
   for (let i = 0; i < 7; i++) await expect(protos.nth(i)).toContainText('Design prototype');
 });
 
+test('the wall under the hero shows all ten works, each labeled and opening', async ({ page, request }) => {
+  for (const [route, work] of [['/?no3d', '/work/'], ['/id?no3d', '/id/karya/']]) {
+    await page.goto(route);
+    const tiles = page.locator('#hero + #showcase .show-wall a');
+    await expect(tiles).toHaveCount(10);
+    await expect(tiles.filter({ hasText: 'Working demo' })).toHaveCount(3);
+    await expect(tiles.filter({ hasText: 'Design prototype' })).toHaveCount(7);
+    const hrefs = await tiles.evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
+    expect(hrefs.sort()).toEqual([...SLUGS.map((s) => work + s), ...PROTOS.map((s) => `/prototypes/${s}/`)].sort());
+    for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200);
+    await expect(tiles.locator('img')).toHaveCount(10); // dimuat setelah judul tercatat
+    for (const img of await tiles.locator('img').all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((n: HTMLImageElement) => n.naturalWidth)).toBeGreaterThan(0);
+    }
+    // nama dan label tidak terpotong tepi layar, walaupun dindingnya miring
+    const cut = await tiles.locator('b, i').evaluateAll((all) => all.filter((e) => e.getBoundingClientRect().left < 0 || e.getBoundingClientRect().right > innerWidth).map((e) => e.textContent));
+    expect(cut).toEqual([]);
+  }
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the wall still has its pictures and links', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.show-wall a')).toHaveCount(10);
+    await expect(page.locator('.show-wall img')).toHaveCount(10);
+  });
+});
+
 test('each prototype opens with the bar back to the portfolio', async ({ page }) => {
   for (const slug of PROTOS) {
     const errors: string[] = [];
@@ -106,8 +136,9 @@ test('no horizontal overflow at any width', async ({ page }) => {
     for (const width of [320, 360, 480, 640, 768, 900, 1024, 1280, 1920]) {
       await page.setViewportSize({ width, height: 800 });
       const wide = await page.evaluate(() =>
-        [...document.querySelectorAll('h1, h2, h3, p, a, li')]
-          .filter((el) => !el.closest('.sr-only, .skip-link, [hidden], [data-tabs]') && el.getBoundingClientRect().right > innerWidth + 1)
+        // gambar di dinding hasil memang keluar dari tepi layar, tapi nama dan labelnya tidak boleh
+        [...document.querySelectorAll('h1, h2, h3, p, a, li, .show-wall b, .show-wall i')]
+          .filter((el) => !el.closest('.sr-only, .skip-link, [hidden], [data-tabs]') && !el.matches('.show-wall a, .show-wall li') && el.getBoundingClientRect().right > innerWidth + 1)
           .map((el) => el.textContent?.slice(0, 40)),
       );
       expect(wide, `${route} ${width}`).toEqual([]);
@@ -136,7 +167,7 @@ test('mobile menu opens, closes with Escape, and reaches every section', async (
 test('tap targets in header, footer and cards are at least 44px', async ({ page }) => {
   await page.goto('/?no3d');
   const small = await page.evaluate(() =>
-    [...document.querySelectorAll('header a, header button, footer a, .demo-card a, .proto a.more-link, [data-tabs] a, #hero a, #contact a, #about a')]
+    [...document.querySelectorAll('header a, header button, footer a, .demo-card a, .show-wall a, .proto a.more-link, [data-tabs] a, #hero a, #contact a, #about a')]
       .filter((el) => (el as HTMLElement).offsetParent !== null || getComputedStyle(el).position === 'fixed')
       .map((el) => ({ t: el.textContent, r: el.getBoundingClientRect() }))
       .filter(({ r }) => r.width > 0 && (r.height < 44 || r.width < 44))

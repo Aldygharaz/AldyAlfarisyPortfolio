@@ -1,9 +1,8 @@
 // Menyalin 7 design prototype dari folder DesignFigcraft ke public/prototypes/<slug>/.
 // File asli tidak disentuh. Tiap salinan mendapat bilah "Design prototype" di atasnya.
-// Pakai: node scripts/prototypes.mjs [folder DesignFigcraft]
+// Pakai: node scripts/prototypes.mjs [folder DesignFigcraft], lalu node scripts/proto-shots.cjs untuk gambarnya.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import sharp from 'sharp';
 
 const SRC = process.argv[2] ?? process.env.PROTO_SRC ?? 'C:/Users/RDZ/Documents/DesignFigcraft';
 const LIST = {
@@ -30,8 +29,5 @@ for (const [slug, dir] of Object.entries(LIST)) {
   // Aset bersama (grain.svg) ditanam langsung, karena folder _shared tidak ikut disalin
   const own = html.replace(/\.\.\/\.\.\/_shared\/([\w.-]+\.svg)/g, (_, f) => `data:image/svg+xml;base64,${readFileSync(join(SRC, '_shared', f)).toString('base64')}`);
   writeFileSync(join(out, 'index.html'), own.replace(body[0], `${body[0]}\n${BAR}`));
-  const jpg = join(SRC, 'gallery', `${dir}.jpg`);
-  await sharp(jpg).resize(960).webp({ quality: 74 }).toFile(join(out, 'poster.webp'));
-  await sharp(jpg).resize(480).webp({ quality: 72 }).toFile(join(out, 'poster-480.webp'));
   console.log(`✓ ${slug}`);
 }

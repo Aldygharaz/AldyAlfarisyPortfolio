@@ -1,9 +1,10 @@
+import type { ReactNode } from 'react';
 import { FolderCells } from '@/components/ui/FolderCells';
 import { whatsappUrl } from '@/content/site';
 import { getDict, type Lang } from '@/lib/i18n';
 
-/** Hero: kalimat di tengah dan satu folder dari sel. Saat digulir, folder meledak jadi sheet, lalu sheet jadi aplikasi. */
-export function Story({ lang }: { lang: Lang }) {
+/** Hero: kalimat di tengah dan satu folder dari sel. Saat digulir, folder meledak jadi sheet, lalu (setelah dinding hasil, children) sheet jadi aplikasi. */
+export function Story({ lang, children }: { lang: Lang; children: ReactNode }) {
   const t = getDict(lang);
   return (
     <div className="story on-sky">
@@ -30,6 +31,8 @@ export function Story({ lang }: { lang: Lang }) {
           <a className="link inline-flex min-h-11 items-center" href="#work">{t.hero.figureNote}</a>
         </p>
       </section>
+
+      {children}
 
       <section id="levelup" aria-labelledby="levelup-title">
         <h2 id="levelup-title" className="sr-only">{t.levelUp.title}</h2>
