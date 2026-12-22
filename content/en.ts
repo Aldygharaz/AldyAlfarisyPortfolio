@@ -69,33 +69,6 @@ export const en = {
       { title: 'Tested, secured, handed over', body: 'Logins, access per person and daily backups are checked before you get it. Bugs in the first 30 days are fixed free.' },
     ],
   },
-  about: {
-    title: "Who you'll work with",
-    paragraphs: [
-      "I studied economics and ran a small food business on my own Excel sheet, then built dashboards for overseas clients as a freelance analyst. I know what it's like when the whole business lives in one file.",
-      'Today I write the spec, design the data and test every screen. AI coding agents type the code, and I review and fix it before you see it.',
-    ],
-    trustTitle: 'What you can count on',
-    trust: [
-      { title: 'One person, start to finish.', body: 'The person on the call is the person who builds and supports it.' },
-      { title: 'You own everything.', body: 'The code, the data and the accounts are in your name.' },
-      { title: 'Plain English.', body: 'No jargon. You see working screens, not reports.' },
-      { title: 'An honest no.', body: "If a better spreadsheet solves it, I'll tell you." },
-    ],
-    factsTitle: 'Working with me',
-    facts: ['Based in Indonesia (GMT+7)', 'Works in English', 'Talk on WhatsApp', 'Same-day replies on weekdays'],
-    photoAlt: 'Aldy Alfarisy in a dark suit, holding out his hand',
-  },
-  proof: {
-    title: 'What I can show you',
-    items: [
-      '3 working demos and 7 design prototypes',
-      'Freelance analyst for overseas clients, 2023 to 2024',
-      '3.4K subscribers on my YouTube channel',
-    ],
-    // {n} diisi dari SITE.automatedChecks. Selama null, baris ini tidak tampil.
-    checks: 'Every release runs {n} automated checks',
-  },
   contact: {
     h2: 'Send me the one task that eats most of your week.',
     sub: "I'll tell you honestly whether a system is worth it.",
@@ -126,11 +99,6 @@ export const en = {
     ctaBody: 'Send me the spreadsheet it would replace.',
     next: 'Next demo',
     openDemo: 'Open the demo',
-  },
-  notFound: {
-    title: 'Page not found',
-    body: 'This page does not exist.',
-    home: 'Back to the home page',
   },
 } as const;
 

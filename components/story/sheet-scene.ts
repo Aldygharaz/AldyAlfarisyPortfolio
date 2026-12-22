@@ -224,6 +224,8 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
       const screen = screens.get(key as TexId)?.getBoundingClientRect();
       // mendarat begitu layarnya terlihat utuh, sebelum pengunjung mulai membaca
       if (screen) return screen.bottom + sy - (vh - tabs) + Math.min(24, vh * 0.03);
+      // perpindahan ke kontak baru mulai saat celah di bawah tanya jawab sudah terbuka, supaya terlihat
+      if (key === 'ask') return y + r.height - vh * 0.7;
       if (key === 'contact') return mail.getBoundingClientRect().bottom + sy - vh * (wide ? 0.62 : 0.6);
       if (wide) return y + Math.min(r.height, vh * 0.7) / 2 - (vh + header - tabs) / 2;
       // layar kecil: teks duduk di bawah, dinding di ruang kosong di atasnya

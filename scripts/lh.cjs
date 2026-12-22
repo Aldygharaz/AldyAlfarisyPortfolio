@@ -16,7 +16,7 @@ for (const route of process.argv.slice(2)) {
   const r = JSON.parse(fs.readFileSync(out, 'utf8'));
   const a = r.audits;
   console.log(route, process.env.PRESET || 'mobile', Object.values(r.categories).map((c) => `${c.id} ${Math.round(c.score * 100)}`).join(', '),
-    '| FCP', a['first-contentful-paint'].displayValue, 'LCP', a['largest-contentful-paint'].displayValue, 'CLS', a['cumulative-layout-shift'].displayValue, 'TBT', a['total-blocking-time'].displayValue,
+    '| FCP', a['first-contentful-paint'].displayValue, 'LCP', a['largest-contentful-paint'].displayValue, `(${Math.round(a['largest-contentful-paint'].numericValue)} ms)`, 'CLS', a['cumulative-layout-shift'].displayValue, 'TBT', a['total-blocking-time'].displayValue,
     '|', a['largest-contentful-paint-element']?.details?.items?.[0]?.items?.[0]?.node?.selector);
   if (process.env.NET) for (const i of a['network-requests'].details.items) console.log('  ', Math.round(i.transferSize / 1024) + 'KB', i.priority, Math.round(i.networkRequestTime), Math.round(i.networkEndTime), i.url.replace('http://localhost:4173', ''));
   if (process.env.TASKS) console.log('  tugas panjang', (a['long-tasks'].details?.items || []).map((i) => `${Math.round(i.startTime)}+${Math.round(i.duration)} ${i.url.split('/').pop()}`).join(' | '));

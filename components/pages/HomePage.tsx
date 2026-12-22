@@ -1,5 +1,8 @@
 import { Shell } from '@/components/Shell';
 import { About } from '@/components/sections/About';
+import { ABOUT } from '@/content/about';
+import { ASK } from '@/content/ask';
+import { Ask } from '@/components/sections/Ask';
 import { Contact } from '@/components/sections/Contact';
 import { HowIWork } from '@/components/sections/HowIWork';
 import { Showcase } from '@/components/sections/Showcase';
@@ -19,7 +22,8 @@ export function HomePage({ lang }: { lang: Lang }) {
         <Story lang={lang}><Showcase lang={lang} /></Story>
         <Work lang={lang} />
         <HowIWork lang={lang} />
-        <About lang={lang} />
+        <About {...ABOUT[lang]} />
+        <Ask t={ASK[lang]} />
         <Contact lang={lang} />
       </div>
     </Shell>

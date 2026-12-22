@@ -1,14 +1,17 @@
+'use client';
+
 import { CellReveal } from '@/components/ui/CellReveal';
 import { Icon } from '@/components/ui/Icon';
+import type { ABOUT } from '@/content/about';
 import type { IconName } from '@/content/icons';
 import { SITE } from '@/content/site';
-import { fill, getDict, type Lang } from '@/lib/i18n';
+import { fill } from '@/lib/fill';
 
 // urutannya sama dengan about.facts
 const FACT_ICONS = ['map-pin', 'languages', 'whatsapp', 'clock'] as const;
 
-export function About({ lang }: { lang: Lang }) {
-  const { about, proof } = getDict(lang);
+export function About({ about, proof }: (typeof ABOUT)['en']) {
+  'use no memo'; // isinya tidak pernah berubah, jadi kode memo hanya memperbesar berkas halaman
   // Tiap bukti bertaut ke tempat yang bisa diperiksa sendiri oleh pembaca.
   const facts: { text: string; href?: string; icon?: IconName }[] = [
     { text: proof.items[0], href: '#work' },

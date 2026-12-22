@@ -8,6 +8,7 @@ type Item = [slug: string, name: string, problem: string, forWho: string];
  * Komponen klien hanya supaya markup-nya tidak dikirim dua kali di data React: ukuran HTML beranda menentukan LCP di HP.
  */
 export function ProtoList({ items, forWho, kind, open }: { items: Item[]; forWho: string; kind: string; open: string }) {
+  'use no memo'; // isinya tidak pernah berubah, jadi kode memo hanya memperbesar berkas halaman
   return (
     <ul className="proto-list">
       {items.map(([slug, name, problem, who]) => {

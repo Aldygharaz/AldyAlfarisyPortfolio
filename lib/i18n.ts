@@ -2,6 +2,7 @@ import { en, type Dict } from '@/content/en';
 import { id } from '@/content/id';
 import type { Lang } from '@/content/demos';
 
+export { fill } from './fill';
 export type { Lang };
 export const LANGS: readonly Lang[] = ['en', 'id'];
 
@@ -24,8 +25,4 @@ export function pathFor(page: PageKey, lang: Lang): string {
 
 export function otherLang(lang: Lang): Lang {
   return lang === 'en' ? 'id' : 'en';
-}
-
-export function fill(template: string, vars: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
 }
