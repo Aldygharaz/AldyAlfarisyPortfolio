@@ -1065,6 +1065,52 @@
 
 /* Kelas panjang ditulis di sini, bukan di markup: markup terkirim dua kali (HTML dan data React),
    dan HTML beranda harus muat di kiriman pertama jaringan (sekitar 14,6 KB) supaya LCP di HP di bawah 2,5 s. */
+/* Gaya teks demo dan kontak ditulis di sini, bukan sebagai kelas panjang: tiap kelas terkirim dua kali di HTML beranda */
+.demo-top > p {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.5556;
+}
+.demo-end > p:first-child {
+  max-width: 34ch;
+  font-size: 1.125rem;
+  line-height: 1.375;
+}
+.contact h2 {
+  max-width: 16ch;
+  font-size: clamp(2.3rem, 6.6vw, 6rem);
+  font-stretch: 112%;
+}
+.contact-sub,
+.contact-note {
+  max-width: 40ch;
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.contact-note {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.5556;
+}
+@media (min-width: 768px) {
+  .demo-top > p {
+    margin-top: 1.25rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  .demo-end > p:first-child {
+    font-size: 1.35rem;
+  }
+  .contact-sub {
+    font-size: 1.5rem;
+    line-height: 1.3333;
+  }
+  .contact-note {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+}
 .contact-chat {
   --sel-gap: var(--sky);
   display: inline-flex;

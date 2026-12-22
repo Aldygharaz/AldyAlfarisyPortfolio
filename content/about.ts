@@ -4,8 +4,8 @@ export const ABOUT = {
     about: {
       title: "Who you'll work with",
       paragraphs: [
-        "I studied economics and ran a small food business on my own Excel sheet, then built dashboards for overseas clients as a freelance analyst. I know what it's like when the whole business lives in one file.",
-        'Today I write the spec, design the data and test every screen. AI coding agents type the code, and I review and fix it before you see it.',
+        "In 2019 I ran a small business selling dory fish and chips. Sales, profit and losses all went into my own Excel sheet, and keeping that up was the hard part. I know what it's like when the whole business lives in one file.",
+        'I studied economics and later built dashboards for overseas clients as a freelance analyst. Today I write the spec, design the data and test every screen. AI coding agents type the code, and I review and fix it before you see it.',
       ],
       trustTitle: 'What you can count on',
       trust: [
@@ -33,8 +33,8 @@ export const ABOUT = {
     about: {
       title: 'Siapa yang Anda ajak kerja',
       paragraphs: [
-        'Saya kuliah ekonomi dan pernah menjalankan usaha makanan kecil dengan sheet Excel saya sendiri, lalu membuat dashboard untuk klien luar negeri sebagai analis freelance. Saya tahu rasanya kalau seluruh usaha hidup di satu file.',
-        'Sekarang saya menulis spesifikasi, merancang data, dan menguji setiap layar. AI coding agent yang mengetik kodenya, lalu saya periksa dan perbaiki sebelum Anda lihat.',
+        'Tahun 2019 saya berjualan fish and chips ikan dory. Transaksi, untung, dan rugi saya catat di sheet Excel sendiri, dan justru mencatatnya itu yang paling repot. Saya tahu rasanya kalau seluruh usaha hidup di satu file.',
+        'Saya kuliah ekonomi, lalu membuat dashboard untuk klien luar negeri sebagai analis freelance. Sekarang saya menulis spesifikasi, merancang data, dan menguji setiap layar. AI coding agent yang mengetik kodenya, lalu saya periksa dan perbaiki sebelum Anda lihat.',
       ],
       trustTitle: 'Yang bisa Anda pegang',
       trust: [
