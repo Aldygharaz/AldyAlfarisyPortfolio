@@ -23,7 +23,7 @@ export const en = {
     h1: 'I turn your spreadsheets into simple apps your team actually uses.',
     sub: "I'm Aldy Alfarisy. I build small web apps for businesses that have outgrown their spreadsheets. Remote from Indonesia, in English.",
     promises: ['First version in 3 days', 'Fixed scope in writing', '30 days of free bug fixes'],
-    figureNote: 'Three of my working demos. Try them below.',
+    figureNote: 'Step inside',
     ctaPrimary: 'Chat on WhatsApp',
     ctaSecondary: 'Try the demos',
     whatsappText: "Hi Aldy, I'd like to talk about my spreadsheet.",
@@ -33,12 +33,11 @@ export const en = {
     note: 'Three working demos and seven design prototypes. Pick one to look around.',
   },
   levelUp: {
-    title: 'From sheet to system',
-    lines: [
-      'Five people edit the same sheet. Someone breaks a formula. Nobody knows when.',
-      'I map how the work actually flows, then build the rules the sheet never had.',
-      "What's left is a small app your team opens every morning.",
-    ],
+    title: 'Walk in. Which one is yours?',
+    note: 'Tap a room to step inside.',
+    all: 'All rooms',
+    enter: 'Step inside',
+    rooms: ['Front desk', 'Shop counter', 'Back office'],
   },
   work: {
     title: 'Which one sounds like your week?',

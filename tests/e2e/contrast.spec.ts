@@ -2,10 +2,18 @@ import { expect, test, type Page } from '@playwright/test';
 
 /*
  * Kontras yang benar-benar terlihat saat digulir. Axe hanya membaca CSS, jadi teks di atas kanvas 3D luput darinya.
- * 1. Semua teks yang tampil: latar sebenarnya dipotret tanpa teks, lalu dihitung (4,5:1, atau 3:1 untuk teks besar).
- * 2. Blok kalimat: tepinya harus terpisah minimal 3:1 dari piksel di sekelilingnya.
+ * Semua teks yang tampil: latar sebenarnya dipotret tanpa teks, lalu dihitung (4,5:1, atau 3:1 untuk teks besar).
  */
 async function audit(page: Page) {
+  // papan di tiap ruangan ikut bergerak saat toko baru terbuka: tunggu sampai diam setengah detik, supaya letak teks dan gambarnya sama
+  await page.evaluate(async () => {
+    const where = () => [...document.querySelectorAll('[data-door]')].map((e) => e.getAttribute('style')).join();
+    for (let was = '', still = 0, i = 0; still < 5 && i < 100; i++) {
+      await new Promise((ok) => setTimeout(ok, 100));
+      still = where() === was ? still + 1 : 0;
+      was = where();
+    }
+  });
   const boxes = await page.evaluate(() => {
     const out: { t: string; x: number; y: number; w: number; h: number; c: string; big: boolean }[] = [];
     const walk = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
@@ -13,7 +21,7 @@ async function audit(page: Page) {
     while (walk.nextNode()) {
       const node = walk.currentNode;
       const el = node.parentElement!;
-      if (!node.textContent!.trim() || el.closest('script, .sr-only, [aria-hidden="true"], [data-tabs]') || !el.checkVisibility()) continue;
+      if (!node.textContent!.trim() || el.closest('script, .sr-only, .want-3d .shop li:not([data-on]), [aria-hidden="true"], [data-tabs]') || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       const s = getComputedStyle(el);
@@ -28,15 +36,12 @@ async function audit(page: Page) {
     }
     return out;
   });
-  const rings = await page.evaluate(() =>
-    [...document.querySelectorAll('.step-cell')].map((e) => e.getBoundingClientRect()).filter((r) => r.top > 70 && r.bottom < innerHeight - 14 && r.left > 12).map((r) => ({ x: r.left, y: r.top, w: r.width, h: r.height })),
-  );
   // tombol WhatsApp melayang menutupi teks hanya sesaat selama digulir, jadi disembunyikan dari hitungan
   const hide = await page.addStyleTag({ content: '.wa { visibility: hidden !important } main * { color: transparent !important; text-decoration-color: transparent !important; transition: none !important }' });
   const png = (await page.screenshot()).toString('base64');
   await hide.evaluate((e) => (e as Element).remove());
   return page.evaluate(
-    async ({ png, boxes, rings }) => {
+    async ({ png, boxes }) => {
       const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());
       const k = img.width / innerWidth;
       const cv = new OffscreenCanvas(img.width, img.height);
@@ -64,17 +69,9 @@ async function audit(page: Page) {
         const low = all[Math.floor(all.length * 0.01)];
         if (low < (b.big ? 3 : 4.5)) bad.push(`"${b.t}" ${low.toFixed(2)}:1`);
       }
-      for (const r of rings) {
-        // garis putih 4px di luar kotak, lalu sekelilingnya. Salah satu dari garis atau isi harus kontras dengan sekeliling.
-        const fill = read(r.x + 4, r.y + 4, 4, 4)[0];
-        const edge = read(r.x - 2.5, r.y + r.h / 2, 1, 1)[0];
-        const around = [...read(r.x, r.y - 11, r.w, 3), ...read(r.x - 11, r.y, 3, r.h), ...read(r.x, r.y + r.h + 12, r.w - 20, 1)];
-        const ok = around.filter((l) => Math.max(ratio(l, fill), Math.min(ratio(l, edge), ratio(edge, fill))) >= 3).length / around.length;
-        if (ok < 0.98) bad.push(`tepi kalimat menyatu dengan latar (${Math.round(ok * 100)}%)`);
-      }
       return bad;
     },
-    { png, boxes, rings },
+    { png, boxes },
   );
 }
 

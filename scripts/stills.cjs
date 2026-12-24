@@ -7,7 +7,7 @@ const sharp = require('sharp');
 const { mkdirSync, readdirSync } = require('fs');
 const { chromium } = require('playwright');
 
-const HIDE = '.wa,header.fixed,.hero-copy,.step-cell{visibility:hidden!important}';
+const HIDE = '.wa,header.fixed,.hero-copy,.shop-head,.shop-tabs,.shop-doors,.shop ul{visibility:hidden!important}';
 
 (async () => {
   for (const d of ['public/story', 'public/og']) mkdirSync(d, { recursive: true });
@@ -29,20 +29,33 @@ const HIDE = '.wa,header.fixed,.hero-copy,.step-cell{visibility:hidden!important
   };
 
   let p;
-  for (const [suffix, opts] of [
-    ['', { viewport: { width: 1600, height: 1000 } }],
-    ['-m', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }],
-  ]) {
-    p = await open3d(opts);
-    await p.addStyleTag({ content: HIDE });
-    for (const i of [1, 2, 3]) {
-      await p.evaluate((i) => {
-        const c = document.querySelectorAll('.step-cell')[i - 1].getBoundingClientRect();
-        scrollTo({ top: c.top + scrollY + c.height / 2 - innerHeight * (innerWidth >= 900 ? 0.5 : 0.8), behavior: 'instant' });
-      }, i);
-      await p.waitForTimeout(1800);
-      await save(await p.screenshot(), `public/story/step-${i}${suffix}.webp`, 80);
-    }
+  // toko tertutup di hero: dipotret di kotak seukuran gambarnya, supaya letaknya sama dengan versi 3D
+  p = await open3d({ viewport: { width: 1600, height: 1400 } });
+  await p.addStyleTag({ content: `${HIDE}.hero-note{visibility:hidden}.hero-figure{width:1050px;height:800px;margin-inline:auto!important}` });
+  await p.waitForTimeout(1500);
+  await save(await p.locator('.hero-figure').screenshot(), 'public/story/shop.webp', 72);
+  // Toko Mini: dari dalam tiap ruangan, untuk pengunjung tanpa 3D
+  p = await open3d({ viewport: { width: 1600, height: 1000 } });
+  await p.evaluate(() => document.querySelector('.shop').scrollIntoView({ behavior: 'instant' }));
+  await p.waitForSelector('.shop[data-open]');
+  for (const i of [0, 1, 2]) {
+    await p.evaluate((i) => document.querySelector(`[data-room="${i}"]`).click(), i);
+    await p.waitForSelector(`.shop[data-at="${i}"]`);
+    await p.waitForTimeout(800);
+    const hide = await p.addStyleTag({ content: HIDE });
+    await save(await p.screenshot({ clip: { x: 576, y: 180, width: 960, height: 720 } }), `public/story/room-${i + 1}.webp`, 78);
+    await hide.evaluate((n) => n.remove());
+  }
+
+  // How I work: ruangan di tiap langkah
+  p = await open3d({ viewport: { width: 1600, height: 1000 } });
+  await p.evaluate(() => document.getElementById('how').scrollIntoView({ behavior: 'instant' }));
+  await p.waitForSelector('.how[data-ready]');
+  await p.addStyleTag({ content: '.wa,header.fixed,[data-tabs],.how ol,.how-title{visibility:hidden!important}' });
+  for (const i of [0, 1, 2, 3]) {
+    await p.evaluate((i) => { const r = document.querySelectorAll('#how [data-text]')[i].getBoundingClientRect(); scrollTo({ top: r.top + scrollY + r.height / 2 - innerHeight * 0.52, behavior: 'instant' }); }, i);
+    await p.waitForTimeout(2500);
+    await save(await p.screenshot({ clip: { x: 24, y: 200, width: 800, height: 667 } }), `public/story/work-${i + 1}.webp`, 74);
   }
 
   // gambar bagikan 1200 x 630
@@ -56,7 +69,7 @@ const HIDE = '.wa,header.fixed,.hero-copy,.step-cell{visibility:hidden!important
     console.log(file);
     await q.context().close();
   };
-  await og('/', 'public/og/home.jpg', '.wa,header.fixed,.hero .btn,.hero .link{display:none!important}:root{--header-h:0rem!important}', '?3d');
+  await og('/', 'public/og/home.jpg', '.wa,header.fixed,.hero-sub,.hero-ctas,.hero-promises,.hero-note{display:none!important}:root{--header-h:0rem!important}', '?3d');
   for (const slug of readdirSync('public/demos')) {
     await og(`/work/${slug}`, `public/og/${slug}.jpg`, '.wa,header.fixed,article>header a{display:none!important}:root{--header-h:0rem!important}');
   }

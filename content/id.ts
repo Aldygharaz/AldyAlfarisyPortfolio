@@ -25,7 +25,7 @@ export const id: Dict = {
     h1: 'Spreadsheet Anda saya ubah jadi aplikasi sederhana yang benar-benar dipakai tim.',
     sub: 'Saya Aldy Alfarisy. Saya membuat aplikasi web kecil untuk usaha yang sudah kewalahan dengan spreadsheet-nya. Jarak jauh dari Indonesia, dalam bahasa Indonesia atau Inggris.',
     promises: ['Versi pertama dalam 3 hari', 'Scope tertulis dan tetap', 'Perbaikan bug gratis 30 hari'],
-    figureNote: 'Tiga working demo saya. Coba di bawah.',
+    figureNote: 'Masuk ke dalam',
     ctaPrimary: 'Chat di WhatsApp',
     ctaSecondary: 'Coba demonya',
     whatsappText: 'Halo Aldy, saya mau ngobrol soal spreadsheet saya.',
@@ -35,12 +35,11 @@ export const id: Dict = {
     note: 'Tiga working demo dan tujuh design prototype. Pilih satu dan lihat-lihat isinya.',
   },
   levelUp: {
-    title: 'Dari sheet ke sistem',
-    lines: [
-      'Lima orang mengedit sheet yang sama. Ada yang merusak rumus. Tidak ada yang tahu kapan.',
-      'Saya petakan alur kerja yang sebenarnya, lalu membangun aturan yang tidak pernah dimiliki sheet itu.',
-      'Hasilnya aplikasi kecil yang dibuka tim Anda tiap pagi.',
-    ],
+    title: 'Silakan masuk. Mana yang mirip usaha Anda?',
+    note: 'Ketuk ruangannya untuk masuk.',
+    all: 'Semua',
+    enter: 'Masuk',
+    rooms: ['Meja depan', 'Kasir', 'Kantor'],
   },
   work: {
     title: 'Mana yang mirip dengan minggu Anda?',

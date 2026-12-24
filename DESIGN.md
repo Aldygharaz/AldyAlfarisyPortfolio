@@ -5,13 +5,13 @@ Design Read: situs portofolio sekaligus penawaran jasa, untuk pemilik usaha keci
 Dial: ENERGY 3 / RHYTHM 3 / MOTION 3
 
 ## Ide
-Satu sheet berubah jadi satu sistem. Objeknya satu: dinding 1.920 sel. Orangnya selalu foto asli, tidak pernah sel, dan hanya di About.
+Satu usaha kecil dibereskan. Hero, tiga ruangan, dan cara kerja memakai satu benda, toko kecil; demo, About, dan kontak memakai dinding 1.920 sel. Orangnya selalu foto asli, tidak pernah sel, dan hanya di About.
 
-1. **Hero.** Kalimat polos di tengah, di bawahnya satu folder dari sel. Dari dalamnya menyembul tangkapan layar tiga demo utama (Sanctuary, HRMS, POS EVO), sedikit dikipas dan berlapis. Sisi depan punya lekuk di tengah, bibir terang, dan tepi bawah gelap supaya terlihat tebal. Begitu mulai digulir, folder meledak jadi sheet berantakan: satu-satunya gerak besar di halaman. Tanpa 3D, folder yang sama tampil sebagai SVG (`components/ui/FolderCells.tsx`, bentuknya dari `components/story/folder.ts`). Di bawah tombol, tiga janji pendek (versi pertama 3 hari, scope tertulis, bug gratis 30 hari) diawali ikonnya. Di bawah folder, tautan kecil ke demo.
-2. **Dinding hasil.** Tepat di bawah hero, semua karya (tiga working demo, tujuh design prototype) sebagai satu dinding gambar yang miring 5 derajat (HP 2 derajat): baris 3, 4, 3 di layar lebar, dua kolom di HP. Tiap gambar satu tautan, dengan nama dan labelnya. Judulnya rata, dindingnya diam, latarnya putih solid. Folder meledak sebelum dinding ini menutupinya, dan sheet berantakan sudah menunggu di baliknya.
-3. **Tiga kalimat.** Sheet berantakan, sheet rapi, lalu sel berganti jadi layar Sokara POS EVO dalam satu gelombang.
+1. **Hero.** Kalimat polos di tengah, di bawahnya satu toko kecil dengan papan nama LVL1000AI, tenda biru putih, jendela, dan pintu. Selama satu layar gulir, atap dan dindingnya mengayun terbuka seperti rumah boneka, lalu dua ruangan lain merapat di sampingnya: satu-satunya gerak besar di halaman. Tanpa 3D, tokonya gambar diam (`public/story/shop.webp`). Di bawah tombol, tiga janji pendek (versi pertama 3 hari, scope tertulis, bug gratis 30 hari) diawali ikonnya. Di bawah toko, tautan kecil "Step inside", yang hilang begitu toko mulai membuka. Menggantikan folder yang meledak (terlalu ramai), pilihan Bos 25 Des 2026.
+2. **Toko Mini.** Tiga ruangan kecil seperti kotak yang terbuka: meja depan, kasir, kantor. Berjajar di layar lebar, bertumpuk di HP. Tiap ruangan punya papan di tepi lantainya (nama ruangan dan "Step inside" di bidang biru), dan saat toko baru terbuka ketiganya terangkat bergantian satu kali, supaya pengunjung tahu bisa dimasuki (permintaan Bos 25 Des 2026). Tombol pindah ruangan baru tampil di dalam. Ketuk ruangan atau papannya, kamera masuk sampai ke layar demonya, dan satu kartu berisi masalah, untuk siapa, dan satu tombol. Langsung sesudah toko di hero membuka, di kanvas yang sama. Setinggi satu layar, gulirnya tidak ditahan. Tanpa 3D: tiga gambar dengan kalimat dan tombol yang sama. Dipilih Bos 25 Des 2026 menggantikan Satu Meja, yang terasa berat.
+3. **Dinding hasil.** Setelah tiga ruangan, semua karya (tiga working demo, tujuh design prototype) sebagai satu dinding gambar yang miring 5 derajat (HP 2 derajat): baris 3, 4, 3 di layar lebar, dua kolom di HP. Tiap gambar satu tautan, dengan nama dan labelnya. Judulnya rata, dindingnya diam, latarnya putih solid.
 4. **Demo.** Tiga demo utama, satu per layar. Layar demo datang sebagai satu bidang utuh yang sedikit miring, lalu mendarat rata tepat di tempat tangkapan layar dan berganti jadi gambar HTML biasa. Sesudah itu diam. Sesudahnya tujuh design prototype (Tabwell, Tillkeep, Chatcart, RoomKeep, DoneYet, PayTally, Fundable) tanpa 3D: layar desktop dengan layar HP di pojok kanan bawahnya (garis `--ink` 2px), kolom kanan turun sedikit, masalahnya, untuk siapa, label "Design prototype". Tabwell selebar dua kolom karena paling kuat. Tiga sistem yang jalan disebut "Working demo", supaya tidak ada yang mengira prototype sudah jadi aplikasi.
-5. **Cara kerja.** Contoh sheet, lembar spesifikasi, aplikasi yang sedang disusun, aplikasi jadi. Empat langkah: panggilan gratis, scope tertulis, versi pertama dalam 3 hari dengan update harian, lalu diuji, diamankan, dan diserahkan dengan perbaikan bug 30 hari. Tidak pernah menyebut hitungan minggu (dijaga `check-copy`).
+5. **Cara kerja.** Satu ruangan di samping kartunya, dibangun satu tahap per langkah: duduk bareng dengan kopi dan selembar sheet, denah biru digelar, perabot turun tepat di garis denahnya, lalu kunci diserahkan dan lampunya menyala. Empat langkah: panggilan gratis, scope tertulis, versi pertama dalam 3 hari dengan update harian, lalu diuji, diamankan, dan diserahkan dengan perbaikan bug 30 hari. Tanpa 3D: satu gambar per langkah. Menggantikan kotak-kotak Excel, pilihan Bos 25 Des 2026. Tidak pernah menyebut hitungan minggu (dijaga `check-copy`).
 6. **About.** Foto setengah badan dengan tangan terulur. Saat masuk layar, kisi sel putih di atasnya membuka dalam gelombang (sekali, sekitar 0,9 s), lalu garis sel terpilih muncul. Dinding mengecil di tempatnya. Isinya: cerita singkat, cara kerja dengan AI, empat janji "What you can count on" sebagai baris tabel bergaris 1px, fakta praktis (GMT+7, balas di hari yang sama), lalu bukti.
 7. **Sebelum Anda bertanya.** Lima jawaban di bidang `--head`: harga, lama pengerjaan, sesudah selesai, data lama, aplikasi jadi. Baris tabel bergaris, pertanyaan di kiri dan jawaban di kanan, semuanya terbuka tanpa klik. Tanpa angka harga. Tepat sebelum kontak, karena hal-hal inilah yang menahan orang menghubungi.
 8. **Kontak.** Semua sel menjadi satu baris, lalu masuk ke satu sel: Chat on WhatsApp. Email hanya tautan kecil.
@@ -28,7 +28,7 @@ Ukurannya: dalam 5 detik, orang yang belum tahu apa-apa bisa menjawab ini untuk 
 Teks tidak pernah berbagi tempat dengan sel.
 - Layar lebar: teks dan dinding bersebelahan. Dinding baru menyeberang saat tidak ada teks di jalurnya.
 - Layar kecil: teks duduk di bidang warna rata (`.band`) yang bergulir di atas dinding.
-- Tiga kalimat pembuka memakai blok `--ink` solid dengan garis putih, dan sel di sekitarnya dikosongkan.
+- Di Toko Mini, teks duduk di kartu putih bergaris, tidak pernah langsung di atas ruangan.
 - Dijaga `tests/e2e/contrast.spec.ts`: 61 titik gulir, dipotret, dihitung per piksel.
 
 ## Keputusan dan alasannya
@@ -36,7 +36,7 @@ Teks tidak pernah berbagi tempat dengan sel.
 |---|---|
 | Palet "Langit pagi": bidang biru awan terang, biru pekat hanya untuk tombol | Bos: biru pekat terasa berat. Bidang terang dengan teks gelap terasa tenang dan mahal. Diganti 19 Des 2026. |
 | Navbar kapsul melayang. Sudut membulat hanya di sini dan di tombol WhatsApp | Pilihan Bos dari referensi. Garis 1px, tanpa bayangan dan blur. Menu aktif diisi `--cell` mengikuti bagian yang dibaca (`NavSpy`). |
-| Dinding hasil tepat di bawah hero | Keputusan Bos 22 Des 2026: pengunjung harus langsung melihat contoh hasil. Idenya dari situs lain, yang dipakai hanya susunannya; warna, sudut siku, dan gambarnya milik sendiri. |
+| Dinding hasil setelah tiga ruangan | Keputusan Bos 22 Des 2026: pengunjung harus langsung melihat contoh hasil. Digeser satu layar ke bawah 25 Des 2026, supaya toko yang membuka langsung menjadi ruangannya. Idenya dari situs lain, yang dipakai hanya susunannya; warna, sudut siku, dan gambarnya milik sendiri. |
 | Ikon Lucide, garis 2,25 dengan ujung siku | Pilihan Bos 22 Des 2026. Ditebalkan dan dibuat siku supaya menyatu dengan sel dan tidak terlihat seperti template. Lihat bagian Ikon. |
 | Tombol WhatsApp di kanan bawah | Keputusan Bos 22 Des 2026: pengunjung bisa langsung menghubungi dari mana saja. Kapsul putih sekeluarga dengan navbar, lingkaran hijau asli WhatsApp supaya langsung dikenali. Versi kotak siku hijau tua ditolak Bos ("jelek banget"). Layar lebar: terbuka dengan tulisannya di awal halaman, melipat saat digulir, terbuka lagi saat hover atau fokus. HP: lingkarannya saja. Tanpa balon sapaan dan tanpa denyut. Di beranda duduk di atas tab sheet. |
 | Bahasa: EN dan ID berdampingan, yang aktif diisi `--head`, tanpa bendera | Bendera Indonesia di halaman Inggris terbaca sebagai "situs ini berbahasa Indonesia", dan bendera Amerika janggal untuk pembaca Inggris dan Australia. Diganti 22 Des 2026. |
@@ -46,7 +46,8 @@ Teks tidak pernah berbagi tempat dengan sel.
 | Tanpa monospace | Spreadsheet memakai huruf proporsional. Monospace di sini cuma kostum "tech". |
 | Sudut siku | Sel tidak membulat. |
 | Sel terpilih (garis biru dan gagang kotak di pojok kanan bawah) untuk hover, fokus, level di header, dan alamat email | Motif identitas: gestur yang dikenal semua orang yang pernah memakai spreadsheet. |
-| Tanpa bayangan, blur, gradasi, glow | Kedalaman hanya ada di sel 3D. Permukaan lain datar. |
+| Tanpa bayangan, blur, gradasi, glow | Kedalaman hanya ada di dalam 3D. Permukaan lain datar. |
+| Kayu, kuningan, dan bayangan lembut hanya di dalam kanvas toko | Bos ingin kesan simpel mewah dan benda yang langsung dikenali orang awam. Aturan datar tetap berlaku untuk semua UI. |
 | Tab sheet di dasar layar selama tur demo | Cara pindah sheet yang sudah dikenal semua pemakai spreadsheet, sekaligus penanda posisi. Isinya masalah, bukan nama produk. |
 | Tanpa angka level di header | Empat dari empat pembaca baru mengira angka itu bug atau skor permainan. Dihapus 19 Des 2026. |
 | Latar berganti per bagian: langit, kepala kolom, putih, langit | Ritme. Pergantian terjadi di batas bagian, jadi warna teks tidak berubah di tengah kalimat. |
@@ -60,7 +61,7 @@ Sumber: `styles/tokens.css`. Salinan untuk 3D: `lib/tokens.ts`.
 | Nama | Nilai | Pakai |
 |---|---|---|
 | `--sky` | `#EAF4FF` | Bidang hero, demo, kontak, kepala studi kasus |
-| `--cell` | `#3D8BFF` | Sel aksen di 3D dan folder, menu aktif |
+| `--cell` | `#3D8BFF` | Sel aksen di 3D, menu aktif |
 | `--blue` | `#1F6FEB` | Tombol (teks putih, 4,6:1), tautan di atas putih |
 | `--blue-deep` | `#1658C9` | Tombol saat ditekan |
 | `--ink` | `#0B1F3A` | Teks |

@@ -1,18 +1,22 @@
-import type { ReactNode } from 'react';
-import { FolderCells } from '@/components/ui/FolderCells';
+import { HeroShop } from '@/components/ui/HeroShop';
 import { Icon } from '@/components/ui/Icon';
+import { ShopRooms } from '@/components/ui/ShopRooms';
+import { getDemo } from '@/content/demos';
 import { whatsappUrl } from '@/content/site';
-import { getDict, type Lang } from '@/lib/i18n';
+import { getDict, routes, type Lang } from '@/lib/i18n';
 
+// urutannya sama dengan levelUp.rooms dan DEMO di shop-scene.ts
+const ROOMS = ['sanctuary', 'pos-evo', 'hrms'];
 // urutannya sama dengan hero.promises
 const PROMISE_ICONS = ['calendar-check', 'file-check', 'wrench'] as const;
 
-/** Hero: kalimat di tengah dan satu folder dari sel. Saat digulir, folder meledak jadi sheet, lalu (setelah dinding hasil, children) sheet jadi aplikasi. */
-export function Story({ lang, children }: { lang: Lang; children: ReactNode }) {
+/** Hero: kalimat di tengah dan satu toko kecil. Saat digulir, tokonya membuka jadi tiga ruangan yang bisa dimasuki (shop-scene.ts, satu kanvas untuk keduanya). */
+export function Story({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   return (
     <div className="story on-sky">
-      <section id="hero" data-stop="hero" className="hero" aria-labelledby="hero-title">
+      <div className="walk" aria-hidden="true"><canvas /></div>
+      <section id="hero" className="hero" aria-labelledby="hero-title">
         <div className="wrap">
           <div className="hero-copy">
             <h1 id="hero-title">{t.hero.h1}</h1>
@@ -29,31 +33,28 @@ export function Story({ lang, children }: { lang: Lang; children: ReactNode }) {
           </div>
         </div>
         <div className="hero-figure" data-figure>
-          <FolderCells className="hero-folder" />
+          <HeroShop />
         </div>
         <p className="hero-note">
-          <a className="link inline-flex min-h-11 items-center" href="#work">{t.hero.figureNote}</a>
+          <a className="link inline-flex min-h-11 items-center" href="#levelup">{t.hero.figureNote}</a>
         </p>
       </section>
 
-      {children}
-
-      <section id="levelup" aria-labelledby="levelup-title">
-        <h2 id="levelup-title" className="sr-only">{t.levelUp.title}</h2>
-        <ol>
-          {t.levelUp.lines.map((line, i) => (
-            <li key={line} className="step" data-stop={`line-${i + 1}`}>
-              <picture className="step-still">
-                <source media="(max-width: 899px)" srcSet={`/story/step-${i + 1}-m.webp`} width={780} height={1688} />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/story/step-${i + 1}.webp`} alt="" width={1600} height={1000} loading="lazy" decoding="async" />
-              </picture>
-              <div className="wrap relative">
-                <p className="sel step-cell" data-text>{line}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+      {/* Toko Mini: dengan 3D tiga ruangan yang bisa dimasuki (shop-scene.ts), tanpa 3D tiga gambar dengan kalimat dan tombol yang sama */}
+      <section id="levelup" className="shop" aria-labelledby="levelup-title">
+        <div className="shop-head">
+          <h2 id="levelup-title">{t.levelUp.title}</h2>
+          <p>{t.levelUp.note}</p>
+        </div>
+        <ShopRooms
+          tabs={[t.levelUp.all, ...t.levelUp.rooms]}
+          cards={ROOMS.map((slug) => {
+            const d = getDemo(slug)!;
+            return [`${routes.work(lang, slug)}#try`, d.moment!.title[lang], d.forWho[lang]];
+          })}
+          cta={t.work.tryDemo}
+          enter={t.levelUp.enter}
+        />
       </section>
     </div>
   );

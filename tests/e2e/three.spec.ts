@@ -25,7 +25,7 @@ test('3D layer never blocks clicks on content', async ({ page }) => {
 
 test('hero text always sits on a light background while it scrolls away', async ({ page }) => {
   await ready(page);
-  await page.addStyleTag({ content: '.hero-copy *, .step-cell { visibility: hidden !important }' });
+  await page.addStyleTag({ content: '.hero-copy * { visibility: hidden !important }' });
   const bottom = await page.locator('.hero-copy').evaluate((el) => el.getBoundingClientRect().bottom);
   for (const part of [0, 0.35, 0.7, 0.92]) {
     await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), (bottom - 56) * part);
@@ -52,15 +52,26 @@ test('hero text always sits on a light background while it scrolls away', async 
   }
 });
 
-test('folder bursts within one screen of scroll, before the wall covers it', async ({ page }) => {
+test('the shop opens into three rooms within one screen of scroll, and closes again', async ({ page }) => {
   await ready(page);
-  const { stops, wall } = await page.evaluate(() => ({
-    stops: document.querySelector<HTMLElement>('[data-journey]')!.dataset.stops!.split(' ').map(Number),
-    wall: document.getElementById('showcase')!.getBoundingClientRect().top + scrollY,
-  }));
-  // ledakan selesai di 60% jalan ke pemberhentian ini (buildMoves), saat dinding hasil baru menutup separuh layar
-  expect(Math.abs(stops[1] - wall)).toBeLessThanOrEqual(2);
-  expect(stops[1]).toBeLessThan((page.viewportSize()!.height) * 1.35);
+  const story = page.locator('.story');
+  const shop = page.locator('.shop');
+  await expect(shop).toHaveAttribute('data-ready', '');
+  await expect(shop).not.toHaveAttribute('data-open');
+  await expect(page.locator('#hero .hero-note')).toHaveCSS('opacity', '1');
+  const far = await shop.evaluate((el) => el.getBoundingClientRect().top + scrollY);
+  expect(far).toBeLessThan(page.viewportSize()!.height * 1.35);
+  await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), far);
+  await expect(shop).toHaveAttribute('data-open', '', { timeout: 30_000 });
+  // ajakan di hero tidak lewat di atas toko yang membuka
+  await expect(story).toHaveAttribute('data-moved', '');
+  // digulir balik saat masih di dalam ruangan: keluar dulu, lalu tokonya menutup
+  await page.getByRole('button', { name: 'Back office' }).click();
+  await expect(shop).toHaveAttribute('data-in', '');
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(shop).not.toHaveAttribute('data-open', '', { timeout: 30_000 });
+  await expect(shop).not.toHaveAttribute('data-in');
+  await expect(story).not.toHaveAttribute('data-moved', '', { timeout: 30_000 });
 });
 
 test('scene stops drawing when nothing changes', async ({ page }) => {
@@ -72,6 +83,11 @@ test('scene stops drawing when nothing changes', async ({ page }) => {
     WebGL2RenderingContext.prototype.drawElementsInstanced = function (...a) {
       w.draws++;
       return orig.apply(this, a);
+    };
+    const shop = WebGL2RenderingContext.prototype.drawElements;
+    WebGL2RenderingContext.prototype.drawElements = function (...a) {
+      w.draws++;
+      return shop.apply(this, a);
     };
   });
   await ready(page);
@@ -94,19 +110,101 @@ test('scene stops drawing when nothing changes', async ({ page }) => {
   expect(await draws()).toBe(last);
 });
 
+test('the rooms open by tab, by tap and close again, then rest', async ({ page }) => {
+  test.setTimeout(100_000);
+  await ready(page);
+  // yang hanya membaca hero tidak mengunduh layar demo yang tajam
+  expect(await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => /\/demos\/.*\/poster\.webp/.test(e.name)).map((e) => e.name))).toEqual([]);
+  const shop = page.locator('.shop');
+  await page.evaluate(() => document.querySelector('.shop')!.scrollIntoView({ behavior: 'instant' }));
+  await expect(shop).toHaveAttribute('data-open', '', { timeout: 60_000 });
+  // tiap ruangan punya papan ajakan yang terlihat utuh, tidak bertumpuk, dan duduk di ruangannya
+  await expect(shop).toHaveAttribute('data-at', '-1', { timeout: 60_000 });
+  const doors = shop.locator('[data-door]');
+  const spots = [];
+  for (const door of await doors.all()) {
+    await expect(door).toBeInViewport({ ratio: 1 });
+    spots.push((await door.boundingBox())!);
+  }
+  for (const [a, b] of [[0, 1], [1, 2]]) expect(spots[a].x + spots[a].width <= spots[b].x || spots[a].y + spots[a].height <= spots[b].y).toBe(true);
+  expect(Math.min(...spots.map((s) => s.height))).toBeGreaterThanOrEqual(44);
+  for (const [i, name] of ['Front desk', 'Shop counter', 'Back office'].entries()) {
+    await page.getByRole('button', { name }).click();
+    await expect(shop).toHaveAttribute('data-at', String(i), { timeout: 30_000 });
+    await expect(page.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'true');
+    await expect(shop.locator('li[data-on]')).toHaveCount(1);
+    await expect(shop.locator('li').nth(i).getByRole('link')).toBeInViewport({ ratio: 1 });
+  }
+  await expect.poll(() => shop.evaluate((el) => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(3);
+  await page.keyboard.press('Escape');
+  await expect(shop).toHaveAttribute('data-at', '-1', { timeout: 30_000 });
+  await expect(page.getByRole('button', { name: 'Back office Step inside' })).toBeFocused();
+  await expect(shop.locator('h2')).toBeVisible();
+  // ruangan tengah diketuk langsung
+  const box = (await page.locator('.walk canvas').boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.62);
+  await expect(shop).toHaveAttribute('data-at', '1', { timeout: 30_000 });
+});
+
+test('the rooms fall back to pictures when they cannot load', async ({ page }) => {
+  await page.route('**/shop/rooms.bin', (r) => r.abort());
+  await ready(page);
+  await page.locator('.shop').scrollIntoViewIfNeeded();
+  await expect(page.locator('.shop')).toHaveClass(/flat/, { timeout: 30_000 });
+  await expect(page.locator('.shop li img').first()).toBeVisible();
+  await expect(page.locator('.shop li a')).toHaveCount(3);
+  await expect(page.locator('.hero-figure img')).toBeVisible();
+});
+
+test('the room in How I work is built one step at a time', async ({ page }) => {
+  test.setTimeout(100_000);
+  await ready(page);
+  const how = page.locator('#how');
+  await page.evaluate(() => document.getElementById('how')!.scrollIntoView({ behavior: 'instant' }));
+  await expect(how).toHaveAttribute('data-ready', '', { timeout: 60_000 });
+  for (const i of [0, 1, 2, 3, 0]) {
+    await page.evaluate((i) => {
+      const r = document.querySelectorAll('#how [data-text]')[i].getBoundingClientRect();
+      window.scrollTo({ top: r.top + scrollY + (innerWidth >= 900 ? r.height / 2 - innerHeight * 0.52 : r.height + 84 - innerHeight), behavior: 'instant' });
+    }, i);
+    await expect(how).toHaveAttribute('data-at', `${i}.00`, { timeout: 30_000 });
+    await expect(how.locator('h3').nth(i)).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test('How I work falls back to pictures when the room cannot load', async ({ page }) => {
+  await page.route('**/shop/work.bin', (r) => r.abort());
+  await ready(page);
+  await page.evaluate(() => document.getElementById('how')!.scrollIntoView({ behavior: 'instant' }));
+  await expect(page.locator('#how')).toHaveClass(/flat/, { timeout: 30_000 });
+  await expect(page.locator('#how li img').first()).toBeVisible();
+});
+
+test('the rooms scroll away with their section, never cut by the wall', async ({ page }) => {
+  await ready(page);
+  await page.evaluate(() => window.scrollTo({ top: document.getElementById('showcase')!.getBoundingClientRect().top + scrollY - innerHeight / 2, behavior: 'instant' }));
+  const gap = await page.evaluate(() => document.querySelector('.walk canvas')!.getBoundingClientRect().bottom - document.getElementById('showcase')!.getBoundingClientRect().top);
+  expect(Math.abs(gap)).toBeLessThanOrEqual(1);
+});
+
 test('without 3D all content and pictures stay', async ({ page }) => {
   await page.goto('/?no3d');
   await page.waitForTimeout(1500);
   await expect(page.locator('html')).not.toHaveClass(/want-3d|has-3d/);
-  // folder hero tampil sebagai SVG, foto About tetap ada
-  await expect(page.locator('.hero-folder')).toBeVisible();
+  // toko di hero tampil sebagai gambar diam, foto About tetap ada
+  await expect.poll(() => page.locator('.hero-figure img').evaluate((n: HTMLImageElement) => n.naturalWidth)).toBeGreaterThan(0);
   for (const img of await page.locator('.about-photo').all()) {
     await img.scrollIntoViewIfNeeded();
     await expect(img).toBeVisible();
     await expect.poll(() => img.evaluate((n: HTMLImageElement) => n.naturalWidth)).toBeGreaterThan(0);
   }
-  await expect(page.locator('.step-still img')).toHaveCount(3);
-  for (const img of await page.locator('.step-still img').all()) {
+  await expect(page.locator('.shop li img')).toHaveCount(3);
+  for (const img of await page.locator('.shop li img').all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((n: HTMLImageElement) => n.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.locator('#how li img')).toHaveCount(4);
+  for (const img of await page.locator('#how li img').all()) {
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((n: HTMLImageElement) => n.naturalWidth)).toBeGreaterThan(0);
   }
@@ -127,7 +225,7 @@ test('falls back to still pictures when the 3D chunk fails', async ({ page }) =>
   });
   await page.goto('/');
   await expect(page.locator('html')).not.toHaveClass(/want-3d/, { timeout: 15000 });
-  await expect(page.locator('.step-still').first()).toBeVisible();
+  await expect(page.locator('.shop li img').first()).toBeVisible();
 });
 
 test.describe('reduced motion', () => {
@@ -151,6 +249,7 @@ test('case study pages do not load 3D', async ({ page }) => {
 });
 
 test('sheet tabs jump to their demo, with the result readable', async ({ page }) => {
+  test.setTimeout(60_000);
   await ready(page);
   await page.locator('#work').scrollIntoViewIfNeeded();
   for (const [name, id] of [['Bad shifts', 'hrms'], ['Double booking', 'sanctuary'], ['No internet', 'pos-evo']]) {
@@ -160,7 +259,8 @@ test('sheet tabs jump to their demo, with the result readable', async ({ page })
     await expect(tab).toHaveAttribute('aria-current', 'true', { timeout: 8000 });
     const demo = page.locator(`#demo-${id}`);
     await expect(demo.locator('.demo-title')).toBeInViewport({ ratio: 1 });
-    await expect(demo.locator('[data-screen][data-landed] img')).toBeInViewport({ ratio: 0.9 });
+    // tanpa kartu grafis, lompatan pertama menunggu meja selesai disiapkan
+    await expect(demo.locator('[data-screen][data-landed] img')).toBeInViewport({ ratio: 0.9, timeout: 15_000 });
     await expect.poll(() => demo.locator('img').evaluate((n) => getComputedStyle(n).opacity)).toBe('1');
   }
 });

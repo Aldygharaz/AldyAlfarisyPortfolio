@@ -36,10 +36,10 @@ test('home shows three working demos and seven design prototypes, each labeled',
   for (let i = 0; i < 7; i++) await expect(protos.nth(i)).toContainText('Design prototype');
 });
 
-test('the wall under the hero shows all ten works, each labeled and opening', async ({ page, request }) => {
+test('the wall after the rooms shows all ten works, each labeled and opening', async ({ page, request }) => {
   for (const [route, work] of [['/?no3d', '/work/'], ['/id?no3d', '/id/karya/']]) {
     await page.goto(route);
-    const tiles = page.locator('#hero + #showcase .show-wall a');
+    const tiles = page.locator('.story + #showcase .show-wall a');
     await expect(tiles).toHaveCount(10);
     await expect(tiles.filter({ hasText: 'Working demo' })).toHaveCount(3);
     await expect(tiles.filter({ hasText: 'Design prototype' })).toHaveCount(7);
@@ -100,7 +100,7 @@ test('hero promises, and how I work never counts in weeks', async ({ page }) => 
     await page.goto(route);
     const items = page.locator('#hero .hero-promises li');
     await expect(items).toHaveText([...promises]);
-    await expect(page.locator('#hero .hero-note a')).toHaveAttribute('href', '#work');
+    await expect(page.locator('#hero .hero-note a')).toHaveAttribute('href', '#levelup');
     await expect(page.locator('#how')).not.toContainText(/week|minggu/i);
     await expect(page.locator('#about .trust li')).toHaveCount(4);
   }

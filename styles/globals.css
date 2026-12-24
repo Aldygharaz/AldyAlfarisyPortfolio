@@ -217,9 +217,36 @@
   }
 }
 
-/* ---------- Cerita: hero dan tiga kalimat ---------- */
+/* ---------- Cerita: toko di hero yang membuka jadi tiga ruangan ----------
+   Satu kanvas menempel di layar di belakang #hero dan #levelup (shop-scene.ts). Teksnya bergulir biasa di atasnya. */
 .story {
+  --screen: max(100svh, 38rem);
   position: relative;
+  z-index: 2;
+}
+.walk {
+  display: none;
+}
+/* bingkainya setinggi hero dan ruangan; kanvasnya menempel di dalamnya, lalu ikut bergulir pergi bersama ruangan */
+.want-3d .walk {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.walk canvas {
+  display: block;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: var(--screen);
+  opacity: 0;
+  transition: opacity 400ms linear;
+}
+.story:has([data-ready]) .walk canvas {
+  opacity: 1;
+}
+.story:has(.flat) .walk {
+  display: none;
 }
 .stage {
   display: none;
@@ -307,19 +334,40 @@
 }
 .hero-figure {
   position: relative;
-  margin: 1.5rem clamp(1.125rem, 4vw, 3.5rem) 2rem;
+  margin: 1.25rem clamp(1.125rem, 4vw, 3.5rem) 0.5rem;
 }
-/* folder SVG mengisi tempat yang sama dengan folder 3D; setelah 3D tampil, kanvas yang menggambarnya */
-.hero-folder {
+/* gambar diam di tempat yang sama persis dengan toko 3D (shop-scene.ts); setelah 3D tampil, kanvas yang menggambarnya */
+.hero-figure img {
   position: absolute;
-  /* 86% kotaknya, sama dengan ukuran folder 3D di sheet-scene.ts */
-  inset: 7%;
-  width: 86%;
-  height: 86%;
-  transition: opacity 400ms linear;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: appear 500ms linear;
 }
-.has-3d .hero-folder {
+.story:has([data-ready]) .hero-figure img {
+  visibility: hidden;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+/* begitu toko mulai membuka, ajakannya selesai dan tidak lewat di atas gambarnya */
+.hero-note {
+  transition: opacity 150ms linear;
+}
+.story[data-moved] .hero-note {
   opacity: 0;
+}
+/* ketukan di luar teks sampai ke tokonya */
+.want-3d .hero,
+.want-3d .hero .wrap {
+  pointer-events: none;
+}
+.want-3d .hero-copy,
+.want-3d .hero-note a {
+  pointer-events: auto;
 }
 
 @media (min-width: 900px) {
@@ -346,7 +394,7 @@
   }
 }
 
-/* ---------- Dinding hasil: 10 karya langsung setelah hero, disusun miring ---------- */
+/* ---------- Dinding hasil: 10 karya setelah tiga ruangan, disusun miring ---------- */
 .showcase {
   position: relative;
   z-index: 2;
@@ -446,58 +494,191 @@
   }
 }
 
-.step {
+/* ---------- Toko Mini: tiga ruangan ----------
+   Tanpa 3D (atau .flat): tiga gambar berjajar dengan kalimat dan tombolnya. Dengan 3D: satu layar, kartunya muncul di dalam ruangan. */
+.shop {
   position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: min(100svh, 60rem);
-  padding-block: 5rem 3.5rem;
+  z-index: 2;
+  padding: calc(var(--header-h) + 2.5rem) clamp(1.125rem, 4vw, 3.5rem) 4rem;
+  background: var(--sky);
 }
-.step-cell {
-  /* gelap dengan garis putih: terpisah jelas dari sel putih, sel kuning, dan bidang biru */
-  background: var(--ink);
-  color: #fff;
-  --sel: #fff;
-  --sel-gap: var(--ink);
-  max-width: 29rem;
-  padding: clamp(1.25rem, 2.4vw, 2.25rem);
-  font-size: clamp(1.4rem, 2.5vw, 2.3rem);
-  font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -0.01em;
-  outline-width: 4px;
-}
-.step:nth-child(1) .step-cell {
-  font-stretch: 75%;
-}
-.step:nth-child(2) .step-cell {
-  font-stretch: 96%;
-}
-.step:nth-child(3) .step-cell {
-  font-stretch: 112%;
-}
-.step-still {
-  position: absolute;
-  inset: 0;
-}
-.step-still img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.want-3d .step-still {
+.shop-tabs,
+.shop-doors,
+.shop-head p {
   display: none;
 }
-.want-3d .step {
-  min-height: 135svh;
-  align-items: flex-start;
-  padding-block: 86svh 0;
+.shop-head {
+  text-align: center;
+}
+.shop h2 {
+  font-size: clamp(1.75rem, 3.2vw, 3.25rem);
+  font-weight: 800;
+  font-stretch: 105%;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.shop ul {
+  display: grid;
+  max-width: 84rem;
+  margin: 2.5rem auto 0;
+  gap: 2.5rem 1.5rem;
+}
+.shop li img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.25rem;
+}
+.shop h3 {
+  font-size: clamp(1.375rem, 1.9vw, 1.875rem);
+  font-weight: 800;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.shop li p {
+  margin: 0.5rem 0 1.25rem;
+  color: var(--ink-2);
 }
 @media (min-width: 900px) {
-  .step,
-  .want-3d .step {
-    align-items: center;
-    padding-block: 5rem;
+  .shop ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.want-3d .shop:not(.flat) {
+  height: var(--screen);
+  scroll-margin-top: calc(-1 * var(--header-h)); /* mendarat tepat satu layar, menunya di atas ruangan */
+  background: none;
+  pointer-events: none;
+}
+/* judul dan tombolnya baru tampil setelah toko terbuka, supaya tidak lewat di atas gambarnya */
+.want-3d .shop:not(.flat) > * {
+  opacity: 0;
+  transition: opacity 250ms linear;
+}
+.want-3d .shop[data-open] > * {
+  opacity: 1;
+}
+.want-3d .shop[data-in] .shop-tabs,
+.want-3d .shop[data-open] .shop-doors button {
+  pointer-events: auto;
+}
+.want-3d .shop:not(.flat) .shop-head {
+  position: relative;
+}
+.want-3d .shop:not(.flat) .shop-head p {
+  display: block;
+  margin-top: 0.5rem;
+}
+.shop[data-in] .shop-head,
+.shop[data-in] .shop-doors,
+.want-3d .shop:not(.flat, [data-in]) .shop-tabs {
+  visibility: hidden;
+}
+.want-3d .shop:not(.flat) .shop-tabs {
+  position: absolute;
+  inset: calc(var(--header-h) + 1.25rem) 0 auto;
+  display: flex;
+  width: fit-content;
+  max-width: calc(100% - 2.25rem);
+  margin-inline: auto;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+/* papan di tepi depan tiap ruangan: nama ruangannya dan ajakan masuk. Letaknya diisi shop-scene.ts */
+.want-3d .shop:not(.flat) .shop-doors {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: clip; /* ruangan yang masih datang dari samping tidak melebarkan halaman di HP */
+}
+.shop-doors button {
+  position: absolute;
+  top: -0.75rem;
+  left: 0;
+  display: flex;
+  align-items: stretch;
+  min-height: 2.75rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+.shop-doors span,
+.shop-doors b {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.75rem;
+}
+.shop-doors b {
+  background: var(--blue);
+  color: var(--paper);
+}
+.shop-doors [data-hot] b,
+.shop-doors button:hover b {
+  background: var(--ink);
+}
+@media (min-width: 900px) {
+  .shop-doors button {
+    top: 0.75rem;
+    min-height: 3.25rem;
+    font-size: 1.0625rem;
+  }
+  .shop-doors span,
+  .shop-doors b {
+    padding-inline: 1.125rem;
+  }
+}
+.shop-tabs button {
+  min-height: 2.75rem;
+  padding: 0.25rem clamp(0.5rem, 2.2vw, 1.25rem);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+}
+.shop-tabs button + button {
+  border-left: 1px solid var(--line);
+}
+.shop-tabs button:hover {
+  background: var(--head);
+}
+.shop-tabs button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.want-3d .shop:not(.flat) ul {
+  position: absolute;
+  inset: auto clamp(1.125rem, 4vw, 3.5rem) 8.75rem;
+  margin: 0;
+}
+.want-3d .shop:not(.flat) li {
+  grid-area: 1 / 1;
+  align-self: end;
+  padding: 1.25rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  visibility: hidden;
+}
+.want-3d .shop:not(.flat) li[data-on] {
+  visibility: visible;
+  pointer-events: auto;
+  transition: visibility 0s 700ms;
+}
+.want-3d .shop:not(.flat) li img {
+  display: none;
+}
+@media (min-width: 900px) {
+  .want-3d .shop:not(.flat) ul {
+    grid-template-columns: none;
+    width: min(27vw, 26rem);
+    inset: auto auto 12svh clamp(1.125rem, 4vw, 3.5rem);
+  }
+  .want-3d .shop:not(.flat) li {
+    padding: 1.75rem;
   }
 }
 
@@ -511,7 +692,6 @@
   z-index: 1;
 }
 .hero-copy,
-.step > .wrap,
 .scene > *,
 .tour-head,
 .demo-card,
@@ -731,6 +911,10 @@
 }
 
 /* Dengan 3D: bingkai kosong menunggu, dinding mendarat, gambarnya muncul, lalu sorotannya */
+/* Toko Mini hanya setinggi satu layar, jadi gambar demo cukup dekat untuk diunduh sebelum judul tercatat. Ditahan sampai 3D siap. */
+.want-3d:not(.has-3d) .tour .moment-pic img {
+  display: none;
+}
 .has-3d .tour .moment-pic img,
 .has-3d .tour .mark,
 .has-3d .tour .callout {
@@ -756,7 +940,38 @@
   }
 }
 .how {
+  position: relative;
+  z-index: 2;
   padding-block: 4rem;
+}
+.how .scene > img {
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin-inline: auto;
+}
+.how-stage {
+  display: none;
+}
+.want-3d .how:not(.flat) .how-stage {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.how-stage canvas {
+  display: block;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  opacity: 0;
+  transition: opacity 400ms linear;
+}
+.how[data-ready] .how-stage canvas {
+  opacity: 1;
+}
+.want-3d .how:not(.flat) .scene > img {
+  display: none;
 }
 .how-title {
   padding-inline: max(clamp(1.125rem, 4vw, 3.5rem), calc((100% - 84rem) / 2 + 3.5rem));
@@ -984,21 +1199,25 @@
   padding: 1.75rem var(--gutter) 2rem;
 }
 .want-3d .how {
-  padding-block: 0;
+  padding-block: 0 7rem; /* ruangan yang selesai masih utuh saat kartu terakhir dibaca */
 }
-.want-3d .how .band {
-  background: var(--head);
+.want-3d .how:not(.flat) .band {
+  background: none; /* kartunya sudah punya bidang sendiri */
 }
 .want-3d .how-title {
   padding-block: 2.5rem;
   background: var(--head);
 }
-/* teks About punya bidang sendiri: dinding yang menuju kontak bisa lewat di belakangnya */
+/* toko yang membesar lewat di belakang teks hero, tidak di atasnya */
 .want-3d .hero-copy,
 .want-3d .hero-note a {
-  /* sel yang meledak lewat di belakang teks hero, tidak di atasnya */
   background: var(--sky);
 }
+/* satu layar gulir per langkah */
+.want-3d .how .scene {
+  min-height: 100svh;
+}
+/* teks About punya bidang sendiri: dinding yang menuju kontak bisa lewat di belakangnya */
 .want-3d .about .band {
   background: var(--paper);
 }
@@ -1031,9 +1250,6 @@
   opacity: 1;
 }
 @media (min-width: 900px) {
-  .want-3d .how {
-    scroll-margin-top: -24svh;
-  }
   .want-3d .scene {
     justify-content: center;
     min-height: 130svh;
@@ -1049,14 +1265,14 @@
     padding: 0 var(--gutter) 0 0;
   }
   .want-3d .how {
-    padding-top: 45svh;
+    padding-top: 14svh;
   }
   .want-3d .how-title {
     width: 46%;
     margin-left: auto;
     padding: 0;
     background: none;
-    margin-bottom: -42svh;
+    margin-bottom: -26svh;
   }
   .want-3d .contact {
     padding-block: 50svh 9rem;

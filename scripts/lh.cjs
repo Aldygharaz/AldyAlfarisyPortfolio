@@ -7,7 +7,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 const out = path.join(os.tmpdir(), `lh-${process.pid}.json`);
 for (const route of process.argv.slice(2)) {
-  const args = ['-y', 'lighthouse@12', `http://localhost:4173${route}`, '--quiet', '--output=json', `--output-path=${out}`,
+  const args = ['-y', 'lighthouse@12', `http://localhost:${process.env.PORT || 4173}${route}`, '--quiet', '--output=json', `--output-path=${out}`,
     '"--chrome-flags=--headless=new --use-gl=angle --use-angle=d3d11 --ignore-gpu-blocklist --enable-gpu"'];
   // REAL=1: jaringan dan CPU benar-benar diperlambat, bukan dihitung dari simulasi
   if (process.env.REAL) args.push('--throttling-method=devtools');

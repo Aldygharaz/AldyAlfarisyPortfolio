@@ -1,4 +1,4 @@
-import { PAGE, ROWS, WALL_W, CELL_W, type StateId } from './states';
+import { ROWS, WALL_W, type StateId } from './states';
 
 /** Tempat dinding di layar: kotak piksel, sudut pandang, dan titik dunia yang dilihat. */
 export interface View {
@@ -14,7 +14,7 @@ export interface View {
   pinned?: boolean;
 }
 
-/** Satu perpindahan. Mulai dan selesai dihitung dalam satuan pemberhentian (0 = hero, 1 = dinding hasil, dst). */
+/** Satu perpindahan. Mulai dan selesai dihitung dalam satuan pemberhentian (0 = dinding hasil, 1 = demo pertama, dst). */
 export interface Move {
   a: StateId;
   b: StateId;
@@ -28,7 +28,6 @@ export interface Move {
 
 interface Place {
   side: 'right' | 'left';
-  shape: 'wall' | 'page';
   yaw: number;
   pitch: number;
   fill?: number;
@@ -49,29 +48,19 @@ interface Stop {
 }
 
 // Kuncinya sama dengan atribut data-stop di DOM. Urutan mengikuti DOM, bukan objek ini.
-// Selain ledakan folder, lengkungan dibatasi 1,5 dan tidak ada sel yang berbalik: dua pembaca baru mengira garis-garis sel yang berbalik itu rusak.
+// Lengkungan dibatasi 1,5 dan tidak ada sel yang berbalik: dua pembaca baru mengira garis-garis sel yang berbalik itu rusak.
 export const STOPS: Record<string, Stop> = {
-  hero: { state: 'folder' },
-  // satu-satunya gerak besar: folder meledak jadi sheet berantakan, lalu menunggu di balik dinding hasil
-  showcase: { state: 'messy', arc: 4 },
-  'line-1': { state: 'messy' },
-  'line-2': { state: 'sheet' },
-  'line-3': { state: 'pos', arc: 1.5 },
+  // toko dan dinding hasil menutupi seluruh layar. Di baliknya sel sudah jadi aplikasi
+  showcase: { state: 'pos' },
   // tiga demo mendarat di [data-screen], jadi tidak punya Place
   sanctuary: { state: 'sanctuary', via: 'sanctuary-in', arc: 1.5 },
   hrms: { state: 'hrms', via: 'hrms-in', arc: 1.5 },
   'pos-evo': { state: 'pos-evo', via: 'pos-evo-in', arc: 1.5 },
-  'how-1': { state: 'sample', arc: 1.5, place: { side: 'left', shape: 'wall', yaw: 0.32, pitch: 0.2, fill: 1.35, dx: -0.1 } },
-  'how-2': { state: 'spec', arc: 1.5, place: { side: 'left', shape: 'page', yaw: 0.3, pitch: 0.1 } },
-  'how-3': { state: 'build', arc: 1.5, place: { side: 'left', shape: 'wall', yaw: 0.46, pitch: 0.26, fill: 0.94, dx: -0.02 } },
-  'how-4': { state: 'done', arc: 1, place: { side: 'left', shape: 'wall', yaw: 0.2, pitch: 0.14, fill: 1 } },
-  about: { state: 'about', arc: 1.5, by: 0.58, place: { side: 'right', shape: 'wall', yaw: 0.3, pitch: 0.03, fill: 1.55, stand: true } },
+  about: { state: 'about', arc: 1.5, by: 0.58, place: { side: 'right', yaw: 0.3, pitch: 0.03, fill: 1.55, stand: true } },
   // sheet yang sama dengan About, tertutup bidang tanya jawab. Perjalanan ke kontak baru mulai saat bidang itu lewat.
-  ask: { state: 'about', place: { side: 'right', shape: 'wall', yaw: 0.3, pitch: 0.03, fill: 1.55, stand: true } },
+  ask: { state: 'about', place: { side: 'right', yaw: 0.3, pitch: 0.03, fill: 1.55, stand: true } },
   contact: { state: 'one', via: 'strip', arc: 1.5 },
 };
-
-const SIZE = { wall: [WALL_W, ROWS], page: [PAGE.cols * CELL_W, PAGE.rows] } as const;
 
 export interface Frame {
   w: number;
@@ -84,11 +73,11 @@ export interface Frame {
 }
 
 export function placeView(p: Place, f: Frame): View {
-  const [w, h] = SIZE[p.shape];
+  const [w, h] = [WALL_W, ROWS];
   const box = f.wide
     ? { x: p.side === 'right' ? f.w * 0.45 : 0, w: f.w * (p.side === 'right' ? 0.55 : 0.52), y: f.header, h: f.h - f.header - f.tabs }
     : { x: 0, w: f.w, y: f.header, h: f.clear - f.header };
-  const fill = (p.fill ?? 1) * (p.shape === 'wall' ? 0.95 : 0.88);
+  const fill = (p.fill ?? 1) * 0.95;
   // sosok yang berdiri boleh lebih lebar dari tempatnya, tapi kepalanya tidak boleh terpotong
   const k = Math.min((box.w * fill) / w, (box.h * (p.stand ? 0.96 : fill)) / h);
   const calm = f.wide ? 1 : 0.7;
@@ -110,10 +99,7 @@ export function buildMoves(keys: string[], views: View[], strip: View, vh: numbe
     const vb = views[i];
     const flip = s.flip ?? 0;
     const arc = s.arc ?? 0;
-    if (keys[i] === 'showcase') {
-      // folder meledak begitu pengunjung mulai menggulir, sebelum dinding hasil menutupinya
-      moves.push({ a, b: s.state, from: base + 0.02, to: base + 0.6, flip, arc, va, vb });
-    } else if (keys[i] === 'contact') {
+if (keys[i] === 'contact') {
       moves.push({ a, b: 'strip', from: base + 0.2, to: base + 0.74, flip, arc, va, vb: strip });
       moves.push({ a: 'strip', b: 'one', from: base + 0.84, to: base + 0.99, flip: 0, arc: 0, va: strip, vb: strip });
     } else if (s.via) {
