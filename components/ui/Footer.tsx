@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { Icon } from './Icon';
 import { Logo } from './Logo';
 import { SITE } from '@/content/site';
-import { STACK } from '@/content/stack';
 import { WhatsAppButton } from './WhatsAppButton';
 import { getDict, otherLang, pathFor, type Lang, type PageKey } from '@/lib/i18n';
 
@@ -21,9 +20,6 @@ export function Footer({ lang, page }: { lang: Lang; page: PageKey }) {
         <div className="max-w-2xl">
           <Logo />
           <p className="mt-4">{t.footer.rights}</p>
-          <p className="mt-1 text-on-ink">
-            {t.footer.tools}: {STACK.map((s) => s.name).join(', ')}.
-          </p>
         </div>
         <ul className="foot-links">
           {SOCIAL.map(([name, icon, href]) => (

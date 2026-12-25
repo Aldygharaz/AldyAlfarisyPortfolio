@@ -146,6 +146,22 @@ test('the rooms open by tab, by tap and close again, then rest', async ({ page }
   await expect(shop).toHaveAttribute('data-at', '1', { timeout: 30_000 });
 });
 
+test('a room stays open when its button is pressed while the page is still moving away', async ({ page }) => {
+  test.setTimeout(100_000);
+  await ready(page);
+  const shop = page.locator('.shop');
+  await page.evaluate(() => document.querySelector('.shop')!.scrollIntoView({ behavior: 'instant' }));
+  await expect(shop).toHaveAttribute('data-at', '-1', { timeout: 60_000 });
+  await page.evaluate(() => {
+    window.scrollBy({ top: -innerHeight * 0.7, behavior: 'instant' });
+    document.querySelector<HTMLElement>('[data-door="1"]')!.click();
+  });
+  await expect(shop).toHaveAttribute('data-at', '1', { timeout: 30_000 });
+  // kembali ke hero tetap menutup ruangannya, tanpa menunggu
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(shop).not.toHaveAttribute('data-in', '');
+});
+
 test('the rooms fall back to pictures when they cannot load', async ({ page }) => {
   await page.route('**/shop/rooms.bin', (r) => r.abort());
   await ready(page);

@@ -16,17 +16,17 @@ export const PROTOTYPES: readonly Prototype[] = [
     slug: 'tabwell',
     name: 'Tabwell',
     problem: {
-      en: 'Customers buy on credit, and asking for the money back feels awkward.',
-      id: 'Pelanggan berutang, dan menagihnya terasa canggung.',
+      en: 'Customers owe you money, and asking for it feels awkward.',
+      id: 'Pelanggan berutang, mau menagih rasanya tidak enak.',
     },
-    forWho: { en: 'Shops that let regulars pay later', id: 'Toko yang membolehkan pelanggan bayar belakangan' },
+    forWho: { en: 'Shops that let regulars pay later', id: 'Toko yang pelanggannya boleh bayar belakangan' },
   },
   {
     slug: 'tillkeep',
     name: 'Tillkeep',
     problem: {
       en: 'The register freezes when the internet drops.',
-      id: 'Kasir macet saat internet mati.',
+      id: 'Internet mati, kasirnya ikut macet.',
     },
     forWho: { en: 'Small shops and cafes', id: 'Toko kecil dan kafe' },
   },
@@ -34,8 +34,8 @@ export const PROTOTYPES: readonly Prototype[] = [
     slug: 'chatcart',
     name: 'Chatcart',
     problem: {
-      en: 'Orders come in by chat and get copied by hand, with the wrong size or address.',
-      id: 'Pesanan masuk lewat chat dan disalin manual, lalu ukuran atau alamatnya salah.',
+      en: 'Chat orders are copied by hand, and the size or address comes out wrong.',
+      id: 'Pesanan dari chat disalin satu per satu, lalu ukuran atau alamatnya salah.',
     },
     forWho: { en: 'Sellers who take orders by chat', id: 'Penjual yang menerima pesanan lewat chat' },
   },
@@ -44,7 +44,7 @@ export const PROTOTYPES: readonly Prototype[] = [
     name: 'RoomKeep',
     problem: {
       en: 'Rent reminders get lost in chat, and an empty room goes unnoticed.',
-      id: 'Pengingat sewa tenggelam di chat, dan kamar kosong tidak ketahuan.',
+      id: 'Tagihan sewa tenggelam di chat, dan kamar kosong tidak ketahuan.',
     },
     forWho: { en: 'Owners of rooms and small rentals', id: 'Pemilik kos dan unit sewa' },
   },
@@ -53,7 +53,7 @@ export const PROTOTYPES: readonly Prototype[] = [
     name: 'DoneYet',
     problem: {
       en: 'Customers keep calling to ask if their order is ready.',
-      id: 'Pelanggan terus menelepon menanyakan apakah pesanannya sudah jadi.',
+      id: 'Pelanggan menelepon terus, menanyakan pesanannya sudah jadi atau belum.',
     },
     forWho: { en: 'Laundries, repair shops and tailors', id: 'Laundry, bengkel, dan penjahit' },
   },
@@ -62,9 +62,9 @@ export const PROTOTYPES: readonly Prototype[] = [
     name: 'PayTally',
     problem: {
       en: 'Wages are worked out by hand, and staff advances get forgotten.',
-      id: 'Gaji dihitung manual, dan kasbon karyawan terlupa.',
+      id: 'Gaji masih dihitung manual, dan kasbon karyawan suka terlupa.',
     },
-    forWho: { en: 'Owners who pay staff every week', id: 'Pemilik usaha yang menggaji karyawan tiap pekan' },
+    forWho: { en: 'Owners who pay staff every week', id: 'Pemilik usaha yang menggaji karyawan tiap minggu' },
   },
   {
     slug: 'fundable',

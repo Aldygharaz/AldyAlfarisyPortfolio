@@ -37,7 +37,12 @@ export function Work({ lang }: { lang: Lang }) {
               </div>
               <Moment d={d} lang={lang} />
               <div className="demo-end">
-                <p>{d.moment!.does[lang]}</p>
+                <dl>
+                  <dt>{t.sheet}</dt>
+                  <dd>{d.moment!.sheet![lang]}</dd>
+                  <dt>{t.app}</dt>
+                  <dd>{d.moment!.app![lang]}</dd>
+                </dl>
                 <Link prefetch={false} href={`${routes.work(lang, d.slug)}#try`} aria-label={`${t.tryDemo}: ${d.name}`} className="btn mt-6">{t.tryDemo}</Link>
                 <WorkTag slug={d.slug} name={d.name} kind={t.demo} demo />
               </div>
@@ -53,7 +58,6 @@ export function Work({ lang }: { lang: Lang }) {
           <ProtoList
             items={PROTOTYPES.map((p) => [p.slug, p.name, p.problem[lang], p.forWho[lang].toLowerCase()])}
             forWho={t.forWho}
-            kind={t.prototype}
             open={t.openPrototype}
           />
         </div>

@@ -96,6 +96,7 @@ async function mountShop(section: HTMLElement, canvas: HTMLCanvasElement, cancel
     let focus = -1;
     let open = 0; // 0 = toko tertutup di hero, 1 = tiga ruangan
     let want = 0;
+    let far = 0; // posisi gulir terjauh sejak masuk ruangan: selama belum mundur, halaman masih menuju ke sini
     const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
     const lift = [0, 0, 0];
     let hover = -1;
@@ -186,10 +187,12 @@ async function mountShop(section: HTMLElement, canvas: HTMLCanvasElement, cancel
       t0 = -1;
     };
 
+    const scrolled = () => Math.min(1, Math.max(0, -walk.getBoundingClientRect().top / Math.max(1, section.offsetTop)));
     const measure = () => {
-      want = Math.min(1, Math.max(0, -walk.getBoundingClientRect().top / Math.max(1, section.offsetTop)));
+      want = scrolled();
+      if (focus >= 0) far = Math.max(far, want);
       // di dalam ruangan, geseran kecil tidak menutup toko; setengah jalan ke hero baru dianggap pergi
-      if (want > 0.995 || (focus >= 0 && want > 0.5)) want = 1;
+      if (want > 0.995 || (focus >= 0 && (want > 0.5 || want === far))) want = 1;
     };
     measure();
     open = want;
@@ -324,6 +327,7 @@ async function mountShop(section: HTMLElement, canvas: HTMLCanvasElement, cancel
     const onTab = (e: Event) => go(Number((e.currentTarget as HTMLElement).dataset.room));
     /** Lewat tombol: bagian ini dipaskan ke layar dulu, karena pembaca layar suka menggeser halaman sebelum menekan. */
     const go = (i: number) => {
+      far = scrolled();
       enter(i);
       if (Math.abs(section.getBoundingClientRect().top) > 2) section.scrollIntoView({ behavior: calm ? 'instant' : 'smooth' });
     };

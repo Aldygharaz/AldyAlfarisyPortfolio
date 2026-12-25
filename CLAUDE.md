@@ -36,6 +36,14 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - Filter: skill di `.claude/skills/antislop*` (dari github.com/miqdadbadjuber/anti-slop, v4.1.0, MIT). Audit disimpan di `anti-slop/`.
 - Tidak ada: gradasi, glow, blur, bayangan, sudut membulat (kecuali navbar kapsul, keputusan Bos 19 Des 2026, dan tombol WhatsApp melayang, 22 Des 2026), monospace, label kapital di atas judul, panah di tombol.
 
+## Tulisan (keputusan Bos 25 Des 2026)
+- Suaranya: Aldy ngobrol dengan pemilik toko. Kalimat pendek, kata sehari-hari, masalah dulu lalu hasilnya, dan satu ajakan (chat WhatsApp, lalu telepon gratis 30 menit).
+- ID: "Excel" (bukan spreadsheet), "error" (bukan bug), "Anda". EN: "register" (bukan cashier atau till), "spreadsheet". Tidak ada "scope", "roster", "audit log", atau nama tools di beranda.
+- EN ditulis ulang, tidak diterjemahkan kata per kata. Jumlah kata beranda jangan melebihi sekarang (EN sekitar 1.050, ID sekitar 925).
+- `moment.sheet` dan `moment.app` di `content/demos.ts` = "Di Excel" dan "Di aplikasi". `problem` tampil di tiga ruangan, `headline` hanya untuk judul di hasil pencarian.
+- Label "Design prototype" di galeri cukup sekali di kalimat pembukanya; di dinding hasil tetap ada di setiap karya.
+- Judul hero dua baris (`\n` di teksnya): pertanyaan, lalu jawaban. Kalimat di bawahnya menyebut hasil untuk pembaca.
+
 ## Catatan teknis
 - Satu sumber: teks di `content/en.ts` dan `content/id.ts` (About, tanya jawab, dan 404 di `content/about.ts`, `ask.ts`, `not-found.ts`), demo di `content/demos.ts`, fakta di `content/site.ts`, token warna di `styles/tokens.css`, rute EN/ID di `lib/i18n.ts`.
 - Scene 3D (`components/story/`): `states.ts` = isi tiap keadaan per sel, `timeline.ts` = urutan, tempat, dan arah kamera per pemberhentian, `shaders.ts` = perpindahan di GPU, `sheet-scene.ts` = mesin. Satu kanvas dari dinding hasil sampai kontak; hero dengan tiga ruangan dan How I work punya kanvasnya masing-masing.
