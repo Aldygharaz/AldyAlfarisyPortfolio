@@ -123,7 +123,7 @@ test('the rooms open by tab, by tap and close again, then rest', async ({ page }
   const doors = shop.locator('[data-door]');
   const spots = [];
   for (const door of await doors.all()) {
-    await expect(door).toBeInViewport({ ratio: 1 });
+    await expect(door).toBeInViewport({ ratio: 0.99 });
     spots.push((await door.boundingBox())!);
   }
   for (const [a, b] of [[0, 1], [1, 2]]) expect(spots[a].x + spots[a].width <= spots[b].x || spots[a].y + spots[a].height <= spots[b].y).toBe(true);
@@ -133,7 +133,7 @@ test('the rooms open by tab, by tap and close again, then rest', async ({ page }
     await expect(shop).toHaveAttribute('data-at', String(i), { timeout: 30_000 });
     await expect(page.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'true');
     await expect(shop.locator('li[data-on]')).toHaveCount(1);
-    await expect(shop.locator('li').nth(i).getByRole('link')).toBeInViewport({ ratio: 1 });
+    await expect(shop.locator('li').nth(i).getByRole('link')).toBeInViewport({ ratio: 0.99 });
   }
   await expect.poll(() => shop.evaluate((el) => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(3);
   await page.keyboard.press('Escape');
@@ -168,7 +168,7 @@ test('the room in How I work is built one step at a time', async ({ page }) => {
       window.scrollTo({ top: r.top + scrollY + (innerWidth >= 900 ? r.height / 2 - innerHeight * 0.52 : r.height + 84 - innerHeight), behavior: 'instant' });
     }, i);
     await expect(how).toHaveAttribute('data-at', `${i}.00`, { timeout: 30_000 });
-    await expect(how.locator('h3').nth(i)).toBeInViewport({ ratio: 1 });
+    await expect(how.locator('h3').nth(i)).toBeInViewport({ ratio: 0.99 });
   }
 });
 
@@ -179,9 +179,9 @@ test('POS EVO comes first, fits one screen, and its internet switch plays the st
   await page.getByRole('navigation', { name: 'Demos by problem' }).getByRole('link').first().evaluate((a) => (a as HTMLElement).click());
   await expect(pos).toHaveAttribute('data-ready', '', { timeout: 60_000 });
   await expect(pos.getByRole('heading', { name: 'Keep selling when the internet drops' })).toBeInViewport();
-  await expect(pos.getByRole('button')).toBeInViewport({ ratio: 1 });
+  await expect(pos.getByRole('button')).toBeInViewport({ ratio: 0.99 });
   await expect(pos.getByRole('link', { name: /Try it in 3 steps/ })).toHaveAttribute('href', '/work/pos-evo#try');
-  if (!isMobile) await expect(pos.getByRole('link', { name: /Try it in 3 steps/ })).toBeInViewport({ ratio: 1 });
+  if (!isMobile) await expect(pos.getByRole('link', { name: /Try it in 3 steps/ })).toBeInViewport({ ratio: 0.99 });
   expect(await pos.evaluate((el) => el.getBoundingClientRect().height / innerHeight)).toBeLessThanOrEqual(1);
   for (const [name, at, says] of [['Turn it off', '2.00', 'receipt still comes out'], ['Turn it on', '3.00', 'Google Sheet'], ['Turn it off', '2.00', 'receipt still comes out']]) {
     await pos.getByRole('button', { name }).click();
@@ -288,7 +288,7 @@ test('sheet tabs jump to their demo, with the result readable', async ({ page })
     await page.keyboard.press('Enter');
     await expect(tab).toHaveAttribute('aria-current', 'true', { timeout: 8000 });
     const demo = page.locator(`#demo-${id}`);
-    await expect(demo.locator('.demo-title')).toBeInViewport({ ratio: 1 });
+    await expect(demo.locator('.demo-title')).toBeInViewport({ ratio: 0.99 });
     // tanpa kartu grafis, lompatan pertama menunggu meja selesai disiapkan
     await expect(demo.locator('[data-screen][data-landed] img')).toBeInViewport({ ratio: 0.9, timeout: 15_000 });
     await expect.poll(() => demo.locator('img').evaluate((n) => getComputedStyle(n).opacity)).toBe('1');

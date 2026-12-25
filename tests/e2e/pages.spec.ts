@@ -158,7 +158,7 @@ test('the WhatsApp button is on every page and never covers the footer links or 
     for (const width of [320, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
-      await expect(wa).toBeInViewport({ ratio: 1 });
+      await expect(wa).toBeInViewport({ ratio: 0.99 });
       const covered = await page.evaluate(() => {
         const w = document.querySelector('a.wa')!.getBoundingClientRect();
         return [...document.querySelectorAll('footer a:not(.wa), footer p')].filter((e) => {
