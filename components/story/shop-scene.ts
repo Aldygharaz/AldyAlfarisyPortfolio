@@ -412,21 +412,24 @@ export async function mountStory(canvas: HTMLCanvasElement, onReady: () => void,
     if (cancelled()) return void close?.();
     const { mountSheet } = await import('./sheet-scene');
     const stop = await mountSheet(canvas, onReady, cancelled);
-    // ruangan di How I work baru diunduh saat tinggal dua layar lagi
-    const how = document.getElementById('how')!;
-    let end: (() => void) | undefined;
-    const near = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      near.disconnect();
-      import('./how-scene')
-        .then(({ mountHow }) => mountHow(how, cancelled))
-        .then((x) => (cancelled() ? x?.() : (end = x)))
-        .catch(() => how.classList.add('flat'));
+    // cerita POS dan How I work baru diunduh saat tinggal dua layar lagi
+    const ends: (() => void)[] = [];
+    const load = { 'demo-pos-evo': () => import('./pos-scene'), how: () => import('./how-scene') };
+    const near = new IntersectionObserver((list) => {
+      for (const e of list) {
+        if (!e.isIntersecting) continue;
+        near.unobserve(e.target);
+        const el = e.target as HTMLElement;
+        load[el.id as keyof typeof load]()
+          .then(({ mount }) => mount(el, cancelled))
+          .then((x) => void (cancelled() ? x?.() : x && ends.push(x)))
+          .catch(() => el.classList.add('flat'));
+      }
     }, { rootMargin: '200% 0px' });
-    near.observe(how);
+    for (const id of Object.keys(load)) near.observe(document.getElementById(id)!);
     return () => {
       near.disconnect();
-      end?.();
+      ends.forEach((x) => x());
       close?.();
       stop?.();
     };

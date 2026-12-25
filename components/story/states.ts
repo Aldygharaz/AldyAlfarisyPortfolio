@@ -110,7 +110,7 @@ interface Look {
 }
 
 /** 'app' = dashboard POS sebelum demo pertama. Sisanya momen penting tiap demo utama. */
-export type TexId = 'app' | 'sanctuary' | 'hrms' | 'pos-evo';
+export type TexId = 'app' | 'sanctuary' | 'hrms';
 export interface StateInfo {
   tex?: TexId;
   /** ukuran satu sel di gambar */
@@ -147,8 +147,6 @@ const DEFS = {
   sanctuary: { tex: 'sanctuary', uv: uvScreen, make: screen },
   'hrms-in': { tex: 'hrms', uv: uvScreen, make: screen },
   hrms: { tex: 'hrms', uv: uvScreen, make: screen },
-  'pos-evo-in': { tex: 'pos-evo', uv: uvScreen, make: screen },
-  'pos-evo': { tex: 'pos-evo', uv: uvScreen, make: screen },
 
   // ---------- penutup ----------
   // About memakai foto asli: dinding mengecil di tempatnya, lalu tumbuh lagi jadi baris di kontak

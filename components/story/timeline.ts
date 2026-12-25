@@ -14,7 +14,7 @@ export interface View {
   pinned?: boolean;
 }
 
-/** Satu perpindahan. Mulai dan selesai dihitung dalam satuan pemberhentian (0 = dinding hasil, 1 = demo pertama, dst). */
+/** Satu perpindahan. Mulai dan selesai dihitung dalam satuan pemberhentian (0 = akhir cerita POS, 1 = demo pertama, dst). */
 export interface Move {
   a: StateId;
   b: StateId;
@@ -50,12 +50,11 @@ interface Stop {
 // Kuncinya sama dengan atribut data-stop di DOM. Urutan mengikuti DOM, bukan objek ini.
 // Lengkungan dibatasi 1,5 dan tidak ada sel yang berbalik: dua pembaca baru mengira garis-garis sel yang berbalik itu rusak.
 export const STOPS: Record<string, Stop> = {
-  // toko dan dinding hasil menutupi seluruh layar. Di baliknya sel sudah jadi aplikasi
-  showcase: { state: 'pos' },
-  // tiga demo mendarat di [data-screen], jadi tidak punya Place
+  // toko, dinding hasil, dan cerita POS menutupi seluruh layar. Di baliknya sel sudah jadi aplikasi
+  start: { state: 'pos' },
+  // dua demo mendarat di [data-screen], jadi tidak punya Place
   sanctuary: { state: 'sanctuary', via: 'sanctuary-in', arc: 1.5 },
   hrms: { state: 'hrms', via: 'hrms-in', arc: 1.5 },
-  'pos-evo': { state: 'pos-evo', via: 'pos-evo-in', arc: 1.5 },
   about: { state: 'about', arc: 1.5, by: 0.58, place: { side: 'right', yaw: 0.3, pitch: 0.03, fill: 1.55, stand: true } },
   // sheet yang sama dengan About, tertutup bidang tanya jawab. Perjalanan ke kontak baru mulai saat bidang itu lewat.
   ask: { state: 'about', place: { side: 'right', yaw: 0.3, pitch: 0.03, fill: 1.55, stand: true } },

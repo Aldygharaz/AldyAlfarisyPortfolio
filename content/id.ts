@@ -39,6 +39,7 @@ export const id: Dict = {
     note: 'Ketuk ruangannya untuk masuk.',
     all: 'Semua',
     enter: 'Masuk',
+    first: 'Mulai di sini',
     rooms: ['Meja depan', 'Kasir', 'Kantor'],
   },
   work: {
@@ -60,6 +61,11 @@ export const id: Dict = {
     moreNote: 'Desain yang bisa diklik, masing-masing dengan satu bagian yang bisa dicoba. Belum ada aplikasi yang jalan di baliknya.',
     prototype: 'Design prototype',
     openPrototype: 'Buka prototype-nya',
+  },
+  pos: {
+    signs: [['Internet menyala', 'Matikan'], ['Internet mati', 'Nyalakan']],
+    says: ['Coba matikan internetnya. Kasir ini tetap jualan.', 'Pelanggan tetap membayar, dan struknya tetap keluar.', 'Penjualan yang menunggu sudah masuk ke Google Sheet Anda.'],
+    note: '',
   },
   how: {
     title: 'Cara saya bekerja',

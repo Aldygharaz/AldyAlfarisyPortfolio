@@ -174,7 +174,7 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
   const marks = [...root.querySelectorAll<HTMLElement>('[data-stop]')];
   const keys = marks.map((el) => el.dataset.stop!);
   const how = root.querySelector<HTMLElement>('#how')!;
-  const cover = root.querySelector<HTMLElement>('[data-stop="showcase"]')!;
+  const cover = root.querySelector<HTMLElement>('[data-stop="start"]')!;
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let vw = 1;
   let vh = 1;
@@ -218,7 +218,7 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
       const key = keys[i];
       const r = texts[i];
       const y = r.top + sy;
-      if (key === 'showcase') return cover.getBoundingClientRect().bottom + sy - vh;
+      if (key === 'start') return cover.getBoundingClientRect().bottom + sy - vh;
       const screen = screens.get(key as TexId)?.getBoundingClientRect();
       // mendarat begitu layarnya terlihat utuh, sebelum pengunjung mulai membaca
       if (screen) return screen.bottom + sy - (vh - tabs) + Math.min(24, vh * 0.03);
@@ -242,7 +242,7 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
       const place = STOPS[key].place;
       const screen = screens.get(key as TexId);
       if (screen) return onScreen(screen);
-      if (key === 'showcase')
+      if (key === 'start')
         return { k: wide ? Math.min((vw * 0.58) / 64, (vh * 0.8) / ROWS) : (vw * 0.94) / 64, cx: vw * (wide ? 0.685 : 0.5), cy: vh * (wide ? 0.53 : 0.4), yaw: wide ? -0.2 * side : 0, pitch: wide ? 0.05 : 0, x: 0, y: 0 };
       if (!place) return strip;
       const clear = texts[i].top + sy - stops[i];
@@ -324,7 +324,7 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
     tilt.y += (tilt.ty - tilt.y) * (1 - Math.exp(-dt * 5));
     if (hover.want === 0 && hover.on < 0.004) hover.on = 0;
 
-    // toko, dinding hasil, dan How I work menutupi layar: tidak ada yang perlu digambar. Gambar baru diunduh saat dinding hasil hampir lewat
+    // toko, dinding hasil, cerita POS, dan How I work menutupi layar: tidak ada yang perlu digambar. Gambar baru diunduh saat cerita POS hampir lewat
     const rest = cover.getBoundingClientRect().bottom - vh;
     near = rest < vh;
     const room = how.getBoundingClientRect(); // How I work punya kanvasnya sendiri

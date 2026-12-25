@@ -2,7 +2,8 @@
 'use no memo';
 
 /** Papan di tiap ruangan (tombol masuk), tombol pindah saat sudah di dalam, dan kartunya. Komponen klien supaya markup-nya tidak dikirim dua kali; semua gerak ada di shop-scene.ts. */
-export function ShopRooms({ tabs, cards, cta, enter }: { tabs: string[]; cards: string[][]; cta: string; enter: string }) {
+export function ShopRooms({ tabs, cards, cta, enter, first }: { tabs: string[]; cards: string[][]; cta: string; enter: string; first: string }) {
+  // ruangan kasir (tengah) adalah demo andalan, jadi papannya mengajak mulai dari sana
   return (
     <>
       <div className="shop-tabs" role="group" aria-labelledby="levelup-title">
@@ -12,7 +13,7 @@ export function ShopRooms({ tabs, cards, cta, enter }: { tabs: string[]; cards: 
       </div>
       <div className="shop-doors">
         {tabs.slice(1).map((x, i) => (
-          <button key={x} data-door={i}><span>{x}</span> <b>{enter}</b></button>
+          <button key={x} data-door={i}><span>{x}</span> <b>{i === 1 ? first : enter}</b></button>
         ))}
       </div>
       <ul>

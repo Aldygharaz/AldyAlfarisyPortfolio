@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Moment } from '@/components/ui/Moment';
+import { PosStory } from './PosStory';
 import { ProtoList } from '@/components/ui/ProtoList';
 import { SheetTabs } from '@/components/ui/SheetTabs';
 import { WorkTag } from '@/components/ui/WorkTag';
@@ -7,19 +8,23 @@ import { DEMOS, getDemo, type DemoSlug } from '@/content/demos';
 import { PROTOTYPES } from '@/content/prototypes';
 import { getDict, routes, type Lang } from '@/lib/i18n';
 
-// Urutan dari yang paling cepat dimengerti orang yang belum pernah melihat situs ini.
-const MAIN: DemoSlug[] = ['sanctuary', 'hrms', 'pos-evo'];
+// POS EVO tampil lebih dulu dan paling besar (PosStory), pilihan Bos 25 Des 2026.
+const MAIN: DemoSlug[] = ['sanctuary', 'hrms'];
 
-if (MAIN.length !== DEMOS.length) throw new Error('Ada demo yang tidak tampil di beranda');
+if (MAIN.length !== DEMOS.length - 1) throw new Error('Ada demo yang tidak tampil di beranda');
 
 export function Work({ lang }: { lang: Lang }) {
   const t = getDict(lang).work;
+  const pos = getDemo('pos-evo')!;
   const main = MAIN.map((slug) => getDemo(slug)!);
   return (
     <section id="work" aria-labelledby="work-title" className="tour on-sky" data-tour>
-      <div className="wrap tour-head">
-        <h2 id="work-title" className="title">{t.title}</h2>
-        <p className="mt-3 text-lg md:text-xl">{t.note}</p>
+      <div className="tour-first" data-stop="start">
+        <div className="wrap tour-head">
+          <h2 id="work-title" className="title">{t.title}</h2>
+          <p className="mt-3 text-lg md:text-xl">{t.note}</p>
+        </div>
+        <PosStory lang={lang} />
       </div>
 
       <ol>
@@ -53,7 +58,7 @@ export function Work({ lang }: { lang: Lang }) {
           />
         </div>
       </div>
-      <SheetTabs label={t.tabs} pick={t.pick} tabs={[...main.map((d) => ({ id: `demo-${d.slug}`, name: d.moment!.tab[lang] })), { id: 'demo-more', name: t.more }]} />
+      <SheetTabs label={t.tabs} pick={t.pick} tabs={[pos, ...main].map((d) => ({ id: `demo-${d.slug}`, name: d.moment!.tab[lang] })).concat({ id: 'demo-more', name: t.more })} />
     </section>
   );
 }

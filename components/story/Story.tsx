@@ -54,6 +54,7 @@ export function Story({ lang }: { lang: Lang }) {
           })}
           cta={t.work.tryDemo}
           enter={t.levelUp.enter}
+          first={t.levelUp.first}
         />
       </section>
     </div>

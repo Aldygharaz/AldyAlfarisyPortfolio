@@ -15,7 +15,7 @@ def kemas(dari, ke, mutu, lebar=2048):
     im = Image.fromarray((np.clip(s(isikan(x, isi)), 0, 1) * 255 + .5).astype('u1'))
     im = im.resize((lebar,) * 2, Image.LANCZOS); im.save(T + ke + '.webp', quality=mutu, method=6); im.resize((lebar // 2,) * 2, Image.LANCZOS).save(T + ke + '-m.webp', quality=min(mutu + 4, 78), method=6)
     open(T + ke + '.bin', 'wb').write(gzip.compress(open(O + dari + '.bin', 'rb').read(), 9, mtime=0))
-kemas('toko', 'rooms', int(sys.argv[1]) if len(sys.argv) > 1 else 78); kemas('kerja', 'work', 72, 1536); kemas('muka', 'front', 72, 1536)  # hampir semuanya bidang polos, dan papan namanya bentuk, bukan gambar
+kemas('internet', 'pos', 72, 1536); kemas('toko', 'rooms', int(sys.argv[1]) if len(sys.argv) > 1 else 78); kemas('kerja', 'work', 72, 1536); kemas('muka', 'front', 72, 1536)  # hampir semuanya bidang polos, dan papan namanya bentuk, bukan gambar
 a = np.load(O + 'alas.npy').mean(2); a = a / np.median(np.concatenate([a[:6].ravel(), a[-6:].ravel(), a[:, :6].ravel(), a[:, -6:].ravel()])); y, z = np.mgrid[-1:1:256j, -1:1:256j]; k = np.clip((1 - np.maximum(abs(y), abs(z))) / .22, 0, 1); k = k * k * (3 - 2 * k); a = 1 - (1 - np.clip(a, 0, 1)) * k * .8
 Image.fromarray((s(a) * 255 + .5).astype('u1')).save(T + 'ground.webp', quality=70, method=6)
 print({f: round(os.path.getsize(T + f) / 1024) for f in sorted(os.listdir(T))}, 'KB')

@@ -47,15 +47,26 @@ const HIDE = '.wa,header.fixed,.hero-copy,.shop-head,.shop-tabs,.shop-doors,.sho
     await hide.evaluate((n) => n.remove());
   }
 
-  // How I work: ruangan di tiap langkah
+  // POS: menyala, mati, menyala lagi (NetSwitch.tsx). How I work: ruangannya di tiap langkah
   p = await open3d({ viewport: { width: 1600, height: 1000 } });
-  await p.evaluate(() => document.getElementById('how').scrollIntoView({ behavior: 'instant' }));
-  await p.waitForSelector('.how[data-ready]');
   await p.addStyleTag({ content: '.wa,header.fixed,[data-tabs],.how ol,.how-title{visibility:hidden!important}' });
-  for (const i of [0, 1, 2, 3]) {
-    await p.evaluate((i) => { const r = document.querySelectorAll('#how [data-text]')[i].getBoundingClientRect(); scrollTo({ top: r.top + scrollY + r.height / 2 - innerHeight * 0.52, behavior: 'instant' }); }, i);
-    await p.waitForTimeout(2500);
-    await save(await p.screenshot({ clip: { x: 24, y: 200, width: 800, height: 667 } }), `public/story/work-${i + 1}.webp`, 74);
+  await p.evaluate(() => document.getElementById('demo-pos-evo').scrollIntoView({ behavior: 'instant' }));
+  await p.waitForSelector('#demo-pos-evo[data-ready]');
+  for (const i of [1, 3, 4]) {
+    if (i > 1) await p.locator('.net').click();
+    await p.waitForTimeout(4500);
+    const r = await p.locator('.pos-stage').boundingBox();
+    const side = Math.min(r.width, r.height);
+    await save(await p.screenshot({ clip: { x: r.x + (r.width - side) / 2, y: r.y, width: side, height: side } }), `public/story/pos-${i}.webp`, 74);
+  }
+  for (const [id, name, clip] of [['how', 'work', { x: 24, y: 200, width: 800, height: 667 }]]) {
+    await p.evaluate((id) => document.getElementById(id).scrollIntoView({ behavior: 'instant' }), id);
+    await p.waitForSelector(`#${id}[data-ready]`);
+    for (const i of [0, 1, 2, 3]) {
+      await p.evaluate(([id, i]) => { const r = document.querySelectorAll(`#${id} [data-text]`)[i].getBoundingClientRect(); scrollTo({ top: r.top + scrollY + r.height / 2 - innerHeight * 0.52, behavior: 'instant' }); }, [id, i]);
+      await p.waitForTimeout(2500);
+      await save(await p.screenshot({ clip }), `public/story/${name}-${i + 1}.webp`, 74);
+    }
   }
 
   // gambar bagikan 1200 x 630

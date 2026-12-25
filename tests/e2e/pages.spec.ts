@@ -28,7 +28,7 @@ for (const route of ROUTES) {
 
 test('home shows three working demos and seven design prototypes, each labeled', async ({ page }) => {
   await page.goto('/');
-  const demos = page.locator('article.demo-card');
+  const demos = page.locator('#demo-pos-evo, article.demo-card'); // POS punya ceritanya sendiri
   await expect(demos).toHaveCount(3);
   for (let i = 0; i < 3; i++) await expect(demos.nth(i)).toContainText('Working demo');
   const protos = page.locator('.proto');

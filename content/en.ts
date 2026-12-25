@@ -37,6 +37,7 @@ export const en = {
     note: 'Tap a room to step inside.',
     all: 'All rooms',
     enter: 'Step inside',
+    first: 'Start here',
     rooms: ['Front desk', 'Shop counter', 'Back office'],
   },
   work: {
@@ -58,6 +59,11 @@ export const en = {
     moreNote: 'Clickable designs, each with one part you can try. There is no working app behind them yet.',
     prototype: 'Design prototype',
     openPrototype: 'Open the prototype',
+  },
+  pos: {
+    signs: [['Internet is on', 'Turn it off'], ['Internet is off', 'Turn it on']],
+    says: ['Go on, turn off the internet. This till keeps selling.', 'The customer still pays, and the receipt still comes out.', 'The sales that waited are now in your Google Sheet.'],
+    note: 'The demo itself is in Indonesian. The steps tell you which button to press.',
   },
   how: {
     title: 'How I work',

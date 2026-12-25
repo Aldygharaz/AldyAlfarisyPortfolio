@@ -172,6 +172,36 @@ test('the room in How I work is built one step at a time', async ({ page }) => {
   }
 });
 
+test('POS EVO comes first, fits one screen, and its internet switch plays the story', async ({ page, isMobile }) => {
+  test.setTimeout(100_000);
+  await ready(page);
+  const pos = page.locator('#demo-pos-evo');
+  await page.getByRole('navigation', { name: 'Demos by problem' }).getByRole('link').first().evaluate((a) => (a as HTMLElement).click());
+  await expect(pos).toHaveAttribute('data-ready', '', { timeout: 60_000 });
+  await expect(pos.getByRole('heading', { name: 'Keep selling when the internet drops' })).toBeInViewport();
+  await expect(pos.getByRole('button')).toBeInViewport({ ratio: 1 });
+  await expect(pos.getByRole('link', { name: /Try it in 3 steps/ })).toHaveAttribute('href', '/work/pos-evo#try');
+  if (!isMobile) await expect(pos.getByRole('link', { name: /Try it in 3 steps/ })).toBeInViewport({ ratio: 1 });
+  expect(await pos.evaluate((el) => el.getBoundingClientRect().height / innerHeight)).toBeLessThanOrEqual(1);
+  for (const [name, at, says] of [['Turn it off', '2.00', 'receipt still comes out'], ['Turn it on', '3.00', 'Google Sheet'], ['Turn it off', '2.00', 'receipt still comes out']]) {
+    await pos.getByRole('button', { name }).click();
+    await expect(pos).toContainText(says);
+    await expect(pos).toHaveAttribute('data-at', at, { timeout: 30_000 });
+  }
+});
+
+test('the internet switch still works with pictures when the room cannot load', async ({ page }) => {
+  await page.route('**/shop/pos.bin', (r) => r.abort());
+  await ready(page);
+  const pos = page.locator('#demo-pos-evo');
+  await pos.evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(pos).toHaveClass(/flat/, { timeout: 30_000 });
+  await expect(pos.locator('img')).toBeVisible();
+  await pos.getByRole('button', { name: 'Turn it off' }).click();
+  await expect(pos.locator('img')).toHaveAttribute('src', '/story/pos-3.webp');
+  await expect.poll(() => pos.locator('img').evaluate((n: HTMLImageElement) => n.naturalWidth)).toBeGreaterThan(0);
+});
+
 test('How I work falls back to pictures when the room cannot load', async ({ page }) => {
   await page.route('**/shop/work.bin', (r) => r.abort());
   await ready(page);
@@ -203,12 +233,12 @@ test('without 3D all content and pictures stay', async ({ page }) => {
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((n: HTMLImageElement) => n.naturalWidth)).toBeGreaterThan(0);
   }
-  await expect(page.locator('#how li img')).toHaveCount(4);
-  for (const img of await page.locator('#how li img').all()) {
+  await expect(page.locator('.how li img, .pos img')).toHaveCount(5); // How I work dan POS
+  for (const img of await page.locator('.how li img, .pos img').all()) {
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((n: HTMLImageElement) => n.naturalWidth)).toBeGreaterThan(0);
   }
-  await expect(page.locator('article.demo-card')).toHaveCount(3);
+  await expect(page.locator('article.demo-card')).toHaveCount(2);
   for (const img of await page.locator('[data-screen] img').all()) {
     await img.scrollIntoViewIfNeeded();
     await expect(img).toBeVisible();
@@ -252,7 +282,7 @@ test('sheet tabs jump to their demo, with the result readable', async ({ page })
   test.setTimeout(60_000);
   await ready(page);
   await page.locator('#work').scrollIntoViewIfNeeded();
-  for (const [name, id] of [['Bad shifts', 'hrms'], ['Double booking', 'sanctuary'], ['No internet', 'pos-evo']]) {
+  for (const [name, id] of [['Bad shifts', 'hrms'], ['Double booking', 'sanctuary']]) {
     const tab = page.getByRole('navigation', { name: 'Demos by problem' }).getByRole('link', { name });
     await tab.focus();
     await page.keyboard.press('Enter');

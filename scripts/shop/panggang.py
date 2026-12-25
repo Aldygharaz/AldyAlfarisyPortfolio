@@ -45,9 +45,9 @@ if NAMA == 'toko':
 kepala, badan, tot = [], b'', 0
 def pisah(a):
     d = np.diff(a.astype(np.int64), axis=0, prepend=0); d = ((d + 32768) & 0xffff) - 32768; z = (((d << 1) ^ (d >> 63)) & 0xffff).T.ravel().astype('<u2'); return (z & 255).astype('u1').tobytes() + (z >> 8).astype('u1').tobytes()
-for o in O:
+for q_, o in zip(RUANG, O):
     me = o.data; me.calc_loop_triangles(); C = len(me.loops); co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); vi = np.empty(C, int); me.loops.foreach_get('vertex_index', vi); uv = np.empty(C * 2); me.uv_layers['bake'].data.foreach_get('uv', uv)
-    P = co[vi][:, [0, 2, 1]] * [1, 1, -1]; q = np.concatenate([np.round(P / 4 * 8191), np.round(np.clip(uv.reshape(-1, 2), 0, 1) * 8191)], 1).astype(np.int32)
+    P = co[vi][:, [0, 2, 1]] * [1, 1, -1] - [0, getattr(q_, 'turun', 0), 0]; assert np.abs(P).max() < 4, 'di luar 4 m: beri turun'; q = np.concatenate([np.round(P / 4 * 8191), np.round(np.clip(uv.reshape(-1, 2), 0, 1) * 8191)], 1).astype(np.int32)
     un, inv = np.unique(q, axis=0, return_inverse=True); inv = inv.ravel(); tri = np.empty(len(me.loop_triangles) * 3, int); me.loop_triangles.foreach_get('loops', tri); ix = inv[tri]
     T3 = un[ix.reshape(-1, 3)][:, :, :3]; ok = np.abs(np.cross(T3[:, 1] - T3[:, 0], T3[:, 2] - T3[:, 0])).sum(1) > 0; ix = ix.reshape(-1, 3)[ok].ravel()
     urut = np.full(len(un), -1); _, awal = np.unique(ix, return_index=True); pakai = ix[np.sort(awal)]; urut[pakai] = np.arange(len(pakai)); un = un[pakai]; ix = urut[ix]; assert len(un) < 65536

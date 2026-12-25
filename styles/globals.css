@@ -416,6 +416,12 @@
 .show-wall li {
   width: calc((100% - var(--gap)) / 2);
 }
+.show-wall li:first-child {
+  width: 100%;
+}
+.show-wall li:first-child .show-pic {
+  border-width: 4px;
+}
 .show-wall a {
   display: grid;
   justify-items: center;
@@ -478,19 +484,36 @@
   .showcase {
     padding-block: 6rem 4rem;
   }
-  /* baris 3, 4, 3: tiap baris selebar dinding */
+  /* karya andalan di tengah atas dan dua kali lebih besar, dua di tiap sisinya, lima di bawahnya */
   .show-wall {
     --gap: 1.5vw;
-    row-gap: 2rem;
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 2rem 0;
     width: 102vw;
     margin: calc(2.5rem + 4.6vw) -1vw 4.6vw;
     rotate: -5deg;
   }
   .show-wall li {
-    width: calc((100% - 2 * var(--gap) - 1px) / 3);
+    width: auto;
+    padding-inline: calc(var(--gap) / 2);
+    grid-column: span 4;
   }
-  .show-wall li:nth-child(n + 4):nth-child(-n + 7) {
-    width: calc((100% - 3 * var(--gap) - 1px) / 4);
+  .show-wall li:nth-child(-n + 5) {
+    grid-column: span 5;
+  }
+  .show-wall li:first-child {
+    align-self: center;
+    grid-area: 1 / 6 / 3 / 16;
+  }
+  .show-wall li:first-child b {
+    font-size: 1.5rem;
+  }
+}
+/* baris berlima di layar tablet: labelnya diberi jarak dari tepi, karena dindingnya miring */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .show-wall {
+    padding-inline: 3.5vw;
   }
 }
 
@@ -564,6 +587,9 @@
 }
 .want-3d .shop:not(.flat) .shop-head {
   position: relative;
+  width: fit-content;
+  margin-inline: auto;
+  background: var(--sky); /* kalau gulirnya berhenti di tengah jalan, ruangan lewat di belakang judulnya */
 }
 .want-3d .shop:not(.flat) .shop-head p {
   display: block;
@@ -617,9 +643,14 @@
   background: var(--blue);
   color: var(--paper);
 }
+.shop-doors [data-door='1'] b {
+  background: var(--mark);
+  color: var(--ink);
+}
 .shop-doors [data-hot] b,
 .shop-doors button:hover b {
   background: var(--ink);
+  color: var(--paper);
 }
 @media (min-width: 900px) {
   .shop-doors button {
@@ -725,9 +756,6 @@
 .demo {
   padding-block: 3.5rem;
 }
-.demo:first-child {
-  padding-top: 2rem;
-}
 .demo-title {
   font-size: clamp(2.1rem, 9.2vw, 3rem);
   font-stretch: 108%;
@@ -810,10 +838,6 @@
     min-height: calc(100svh - var(--header-h));
     align-items: center;
     padding-block: 3rem 5.5rem;
-  }
-  .demo:first-child {
-    min-height: 0;
-    padding-top: 2.5rem;
   }
   .demo-card {
     display: grid;
@@ -990,7 +1014,7 @@
 .step-row > div {
   padding: 1.5rem 1.25rem;
 }
-.step-row h3 {
+.step-row :is(h3, h4) {
   font-size: clamp(1.9rem, 3.4vw, 3.2rem);
 }
 .step-row p {
@@ -1276,6 +1300,121 @@
   }
   .want-3d .contact {
     padding-block: 50svh 9rem;
+  }
+}
+
+/* ---------- Cerita POS: demo andalan ---------- */
+.tour-first {
+  position: relative;
+  z-index: 2;
+  background: var(--sky);
+}
+.pos {
+  display: grid;
+  justify-items: start;
+  margin-top: 2.5rem;
+  padding: 2rem max(clamp(1.125rem, 4vw, 3.5rem), calc((100% - 84rem) / 2 + 3.5rem)) 2.5rem;
+}
+.pos-top p {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+}
+.pos-room {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.pos-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(15rem, 42svh, 26rem);
+}
+.pos-stage > * {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pos-stage img {
+  object-fit: contain;
+}
+.pos-stage canvas {
+  opacity: 0;
+  transition: opacity 400ms linear;
+}
+.pos[data-ready] canvas {
+  opacity: 1;
+}
+.want-3d .pos:not(.flat) .pos-stage img,
+:is(html:not(.want-3d) .pos, .pos.flat) canvas {
+  display: none;
+}
+/* sakelar internet: papan yang sama dengan papan ruangan, tapi lebih besar */
+.net {
+  display: flex;
+  min-height: 3.5rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+}
+.net > * {
+  display: flex;
+  align-items: center;
+  padding-inline: 1.125rem;
+}
+.net b {
+  background: var(--mark);
+}
+@media (hover: hover) {
+  .net:hover b {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+.pos-room p {
+  min-height: 2.75em;
+  max-width: 34ch;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.375;
+  text-wrap: balance;
+}
+@media (scripting: none) {
+  .net {
+    display: none;
+  }
+}
+@media (min-width: 900px) {
+  /* satu layar: kalimat dan tombol di kiri, ruangan dan sakelarnya di kanan */
+  .pos {
+    grid-template: 1fr 1fr / minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 2rem;
+    row-gap: 2rem;
+    height: clamp(34rem, calc(100svh - 7.5rem), 54rem);
+    padding-block: 1rem;
+  }
+  .pos-top {
+    align-self: end;
+  }
+  .pos-room {
+    grid-area: 1 / 2 / 3 / 3;
+    margin: 0;
+  }
+  .pos-stage {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+  .pos-room p {
+    min-height: 1.375em;
+    max-width: none;
   }
 }
 
