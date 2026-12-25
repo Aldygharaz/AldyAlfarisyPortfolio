@@ -11,3 +11,4 @@ tests/**/*-snapshots/*-actual.png
 !.env.example
 blender/source/*.blend1
 docs/screens/*.json
+__pycache__/

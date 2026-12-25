@@ -16,10 +16,10 @@ export function SheetCanvas() {
     let dispose: (() => void) | undefined;
     let gone = false;
     const start = () => {
-      import('./sheet-scene')
-        .then(async ({ mountSheet }) => {
+      import('./shop-scene')
+        .then(async ({ mountStory }) => {
           if (gone || !canvas.current) return;
-          const stop = await mountSheet(canvas.current, () => root.classList.add('has-3d'), () => gone);
+          const stop = await mountStory(canvas.current, () => root.classList.add('has-3d'), () => gone);
           if (gone) stop?.();
           else dispose = stop;
         })

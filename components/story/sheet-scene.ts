@@ -16,13 +16,12 @@ import {
   Texture,
   Vector2,
   Vector3,
-  Vector4,
   WebGLRenderer,
 } from 'three';
 import { getDemo } from '@/content/demos';
+import { pixelRatio } from '@/lib/pixels';
 import { C } from '@/lib/tokens';
 import { fragmentShader, vertexShader } from './shaders';
-import { FOLDER, FOLDER_DEMOS } from './folder';
 import { buildStates, CELL_W, clamp01, INDEX, INFO, LABELS, mix, N, rgb, ROW_COUNT, ROWS, STATE_IDS, WALL_W, type TexId } from './states';
 import { buildMoves, LANDED, placeView, STOPS, type Frame, type Move, type View } from './timeline';
 
@@ -97,8 +96,6 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
     uUvB: { value: new Vector2() },
     uPulse: { value: 1 },
     uHover: { value: new Vector3() },
-    uCard: { value: new Vector4(-1e5, -1e5, 0, 0) },
-    uCardGap: { value: 60 },
   };
   const material = new ShaderMaterial({ vertexShader, fragmentShader, uniforms: u });
   const mesh = new Mesh(geometry, material);
@@ -147,15 +144,18 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
   // ---------- gambar demo, dimuat satu langkah di depan ----------
   const asked = new Set<TexId>();
   let gone = false;
+  let turn: Promise<unknown> = Promise.resolve();
   const load = async (id: TexId | undefined) => {
     if (!id || asked.has(id)) return;
     asked.add(id);
     const url =
-      id === 'app' ? getDemo('pos-evo')![small ? 'poster800' : 'poster'] : id === 'folder' ? FOLDER_DEMOS : screens.get(id)!.dataset[small ? 'small' : 'large']!;
+      id === 'app' ? getDemo('pos-evo')![small ? 'poster800' : 'poster'] : screens.get(id)!.dataset[small ? 'small' : 'large']!;
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`${url} ${res.status}`);
       const t = new Texture(await createImageBitmap(await res.blob(), { imageOrientation: 'flipY' }));
+      // satu gambar per giliran: beberapa gambar besar sekaligus terasa sebagai sentakan
+      await (turn = turn.then(() => new Promise((ok) => setTimeout(ok, 60))));
       if (gone) return;
       t.flipY = false;
       t.colorSpace = NoColorSpace;
@@ -170,18 +170,17 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
   };
 
   // ---------- keadaan ----------
-  const figure = root.querySelector<HTMLElement>('[data-figure]')!;
   const mail = root.querySelector<HTMLElement>('[data-mail]')!;
   const marks = [...root.querySelectorAll<HTMLElement>('[data-stop]')];
   const keys = marks.map((el) => el.dataset.stop!);
-  const cards = marks.map((el) => el.querySelector<HTMLElement>('.step-cell'));
+  const how = root.querySelector<HTMLElement>('#how')!;
+  const cover = root.querySelector<HTMLElement>('[data-stop="start"]')!;
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let vw = 1;
   let vh = 1;
   let ratio = 1;
   let stops: number[] = [];
   let moves: Move[] = [];
-  let cardBoxes: ({ x: number; y: number; w: number; h: number } | null)[] = [];
   let target = 0;
   let s = 0;
   let pulse = calm ? 1 : 0;
@@ -192,6 +191,7 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
   let last = 0;
   let visible = true;
   let ready = false;
+  let near = false;
 
   const progress = () => {
     const y = window.scrollY;
@@ -204,7 +204,7 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
     vw = canvas.clientWidth || 1;
     vh = canvas.clientHeight || 1;
     const wide = vw >= 900;
-    ratio = Math.min(window.devicePixelRatio, wide ? 2 : 1.75);
+    ratio = pixelRatio(vw, vh);
     renderer.setPixelRatio(ratio);
     renderer.setSize(vw, vh, false);
     const sy = window.scrollY;
@@ -218,9 +218,7 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
       const key = keys[i];
       const r = texts[i];
       const y = r.top + sy;
-      if (key === 'hero') return top;
-      if (key === 'showcase') return y;
-      if (key.startsWith('line-')) return y + r.height / 2 - vh * (wide ? 0.5 : 0.8);
+      if (key === 'start') return cover.getBoundingClientRect().bottom + sy - vh;
       const screen = screens.get(key as TexId)?.getBoundingClientRect();
       // mendarat begitu layarnya terlihat utuh, sebelum pengunjung mulai membaca
       if (screen) return screen.bottom + sy - (vh - tabs) + Math.min(24, vh * 0.03);
@@ -233,20 +231,6 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
     });
     for (let i = 1; i < stops.length; i++) stops[i] = Math.max(stops[i - 1] + 1, Math.min(stops[i], max - (stops.length - 1 - i)));
 
-    const fig = figure.getBoundingClientRect();
-    const fy = fig.top + sy - top;
-    // folder di tengah tempatnya, sedikit miring supaya tebalnya terlihat
-    const fw = (FOLDER.c1 - FOLDER.c0 + 1) * CELL_W;
-    const fh = FOLDER.r1 - FOLDER.r0 + 1;
-    const hero: View = {
-      k: Math.min((fig.width * 0.86) / fw, (fig.height * 0.86) / fh),
-      cx: fig.left + fig.width / 2,
-      cy: fy + fig.height / 2,
-      yaw: wide ? -0.16 : -0.1,
-      pitch: 0.1,
-      x: 0,
-      y: (ROWS - 1) / 2 - (FOLDER.r0 + FOLDER.r1) / 2,
-    };
     const m = mail.getBoundingClientRect();
     const strip: View = { k: m.height / 12, cx: m.left, cy: m.top + sy + m.height / 2, yaw: 0, pitch: 0, x: 0, y: 0, pinned: true };
     const onScreen = (el: HTMLElement): View => {
@@ -258,10 +242,7 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
       const place = STOPS[key].place;
       const screen = screens.get(key as TexId);
       if (screen) return onScreen(screen);
-      if (key === 'hero') return hero;
-      if (key === 'showcase' || key === 'line-1') return { k: wide ? vh / 17 : vw / 15, cx: vw * (wide ? 0.62 : 0.5), cy: vh * (wide ? 0.5 : 0.36), yaw: 0.42, pitch: 0.5, x: 3, y: 2 };
-      if (key === 'line-2') return { k: wide ? vh / 25 : vw / 21, cx: vw * (wide ? 0.62 : 0.5), cy: vh * (wide ? 0.5 : 0.36), yaw: -0.3, pitch: 0.16, x: -4, y: 7 };
-      if (key === 'line-3')
+      if (key === 'start')
         return { k: wide ? Math.min((vw * 0.58) / 64, (vh * 0.8) / ROWS) : (vw * 0.94) / 64, cx: vw * (wide ? 0.685 : 0.5), cy: vh * (wide ? 0.53 : 0.4), yaw: wide ? -0.2 * side : 0, pitch: wide ? 0.05 : 0, x: 0, y: 0 };
       if (!place) return strip;
       const clear = texts[i].top + sy - stops[i];
@@ -269,11 +250,6 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
       return placeView(place, f);
     });
     moves = buildMoves(keys, views, strip, vh);
-    cardBoxes = cards.map((el) => {
-      if (!el) return null;
-      const r = el.getBoundingClientRect();
-      return { x: r.left + r.width / 2, y: r.top + sy + r.height / 2, w: r.width / 2, h: r.height / 2 };
-    });
     target = progress();
     // dibaca scripts/*.cjs dan tes, supaya tidak menghitung ulang posisi yang sama
     root.dataset.stops = stops.map(Math.round).join(' ');
@@ -318,10 +294,10 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
     const tb = ib.tex && pictures.get(ib.tex);
     u.uTexA.value = ta ?? empty;
     u.uTexB.value = tb ?? empty;
-    for (const near of [moves[i - 1], m, moves[i + 1], moves[i + 2]]) {
-      if (near) {
-        void load(INFO[near.a].tex);
-        void load(INFO[near.b].tex);
+    for (const x of [moves[i - 1], m, moves[i + 1], moves[i + 2]]) {
+      if (x && near) {
+        void load(INFO[x.a].tex);
+        void load(INFO[x.b].tex);
       }
     }
     aim(m.va, m.vb, t * t * (3 - 2 * t));
@@ -330,11 +306,6 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
     screens.forEach((el, key) => {
       if (!el.dataset.landed && s >= keys.indexOf(key) - 1 + LANDED) el.dataset.landed = '';
     });
-
-    // kalimat yang sedang tampil: sel di sekitarnya dikosongkan
-    const n = cardBoxes[Math.round(s)] ?? cardBoxes[Math.ceil(s)] ?? cardBoxes[Math.floor(s)];
-    if (n) u.uCard.value.set(n.x * ratio, (vh - (n.y - window.scrollY)) * ratio, n.w * ratio, n.h * ratio);
-    u.uCardGap.value = Math.min(110, vw * 0.12) * ratio;
   };
 
 
@@ -352,6 +323,16 @@ export async function mountSheet(canvas: HTMLCanvasElement, onReady: () => void,
     tilt.x += (tilt.tx - tilt.x) * (1 - Math.exp(-dt * 5));
     tilt.y += (tilt.ty - tilt.y) * (1 - Math.exp(-dt * 5));
     if (hover.want === 0 && hover.on < 0.004) hover.on = 0;
+
+    // toko, dinding hasil, cerita POS, dan How I work menutupi layar: tidak ada yang perlu digambar. Gambar baru diunduh saat cerita POS hampir lewat
+    const rest = cover.getBoundingClientRect().bottom - vh;
+    near = rest < vh;
+    const room = how.getBoundingClientRect(); // How I work punya kanvasnya sendiri
+    if (ready && (rest >= 0 || (room.top <= 0 && room.bottom >= vh))) {
+      s = target;
+      if (near) pose(s);
+      return;
+    }
 
     u.uPulse.value = pulse;
     u.uHover.value.set(hover.x, hover.y, hover.on);

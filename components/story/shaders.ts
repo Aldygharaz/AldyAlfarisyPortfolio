@@ -83,8 +83,6 @@ uniform sampler2D uLabels;
 uniform sampler2D uTexA;
 uniform sampler2D uTexB;
 uniform vec3 uInk;
-uniform vec4 uCard;      // kotak kalimat di layar, piksel: pusat dan setengah ukuran
-uniform float uCardGap;
 varying vec4 vColor;
 varying vec3 vInfo;
 varying vec2 vLocal;
@@ -106,10 +104,7 @@ void main() {
     // teks tetap proporsional: kotak atlas persegi, sel 4:3
     vec2 uv = vec2(vLocal.x + 0.5, vLocal.y * 0.75 + 0.5);
     float a = texture2D(uLabels, (vec2(box.x, 7.0 - box.y) + uv) / 8.0).a;
-    // di sekitar kalimat, sel dikosongkan
-    vec2 away = max(abs(gl_FragCoord.xy - uCard.xy) - uCard.zw, 0.0);
-    float clear = smoothstep(uCardGap * 0.4, uCardGap, length(away));
-    col = mix(col, uInk, a * vInfo.y * clear);
+    col = mix(col, uInk, a * vInfo.y);
     vec2 d = (0.5 - abs(vLocal)) * vec2(${CELL_W.toFixed(5)}, 1.0);
     float w = 0.035 + fwidth(vLocal.y) * 0.5;
     float line = 1.0 - smoothstep(w * 0.5, w, min(d.x, d.y));

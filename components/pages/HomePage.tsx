@@ -16,10 +16,11 @@ export function HomePage({ lang }: { lang: Lang }) {
   return (
     <Shell lang={lang} page={{ kind: 'home' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(personJsonLd())} />
-      {/* Satu dinding sel menemani seluruh halaman. Urutannya dibaca dari data-stop (components/story/timeline.ts). */}
+      {/* Setelah toko dan dinding hasil, satu dinding sel menemani sisa halaman. Urutannya dibaca dari data-stop (components/story/timeline.ts). */}
       <div className="journey" data-journey>
         <div className="stage" aria-hidden="true"><SheetCanvas /></div>
-        <Story lang={lang}><Showcase lang={lang} /></Story>
+        <Story lang={lang} />
+        <Showcase lang={lang} />
         <Work lang={lang} />
         <HowIWork lang={lang} />
         <About {...ABOUT[lang]} />
