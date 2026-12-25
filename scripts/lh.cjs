@@ -11,6 +11,8 @@ for (const route of process.argv.slice(2)) {
     '"--chrome-flags=--headless=new --use-gl=angle --use-angle=d3d11 --ignore-gpu-blocklist --enable-gpu"'];
   // REAL=1: jaringan dan CPU benar-benar diperlambat, bukan dihitung dari simulasi
   if (process.env.REAL) args.push('--throttling-method=devtools');
+  // BLOCK='*/shop/*': 3D tidak pernah datang, seperti di jaringan yang sangat lambat
+  if (process.env.BLOCK) args.push(`"--blocked-url-patterns=${process.env.BLOCK}"`);
   if (process.env.PRESET) args.push(`--preset=${process.env.PRESET}`);
   execFileSync('npx', args, { shell: true, stdio: 'ignore', env: { ...process.env, CHROME_PATH: chromium.executablePath() } });
   const r = JSON.parse(fs.readFileSync(out, 'utf8'));
