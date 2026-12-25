@@ -50,7 +50,7 @@ export function Story({ lang }: { lang: Lang }) {
           tabs={[t.levelUp.all, ...t.levelUp.rooms]}
           cards={ROOMS.map((slug) => {
             const d = getDemo(slug)!;
-            return [`${routes.work(lang, slug)}#try`, d.moment!.title[lang], d.forWho[lang]];
+            return [`${routes.work(lang, slug)}#try`, d.problem[lang], d.forWho[lang]];
           })}
           cta={t.work.tryDemo}
           enter={t.levelUp.enter}

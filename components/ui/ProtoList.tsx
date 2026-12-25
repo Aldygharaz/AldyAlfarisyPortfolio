@@ -7,7 +7,7 @@ type Item = [slug: string, name: string, problem: string, forWho: string];
  * Galeri design prototype: layar desktop, layar HP di pojoknya, lalu masalahnya.
  * Komponen klien hanya supaya markup-nya tidak dikirim dua kali di data React: ukuran HTML beranda menentukan LCP di HP.
  */
-export function ProtoList({ items, forWho, kind, open }: { items: Item[]; forWho: string; kind: string; open: string }) {
+export function ProtoList({ items, forWho, open }: { items: Item[]; forWho: string; open: string }) {
   'use no memo'; // isinya tidak pernah berubah, jadi kode memo hanya memperbesar berkas halaman
   return (
     <ul className="proto-list">
@@ -24,7 +24,7 @@ export function ProtoList({ items, forWho, kind, open }: { items: Item[]; forWho
             <div className="proto-text">
               <p className="text-xl font-bold leading-snug md:text-2xl">{problem}</p>
               <p className="mt-2">{forWho} {who}</p>
-              <WorkTag slug={slug} name={name} kind={kind} />
+              <WorkTag slug={slug} name={name} />
               <a href={dir} aria-label={`${open}: ${name}`} className="more-link link">{open}</a>
             </div>
           </li>

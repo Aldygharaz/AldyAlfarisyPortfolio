@@ -13,13 +13,13 @@ Satu usaha kecil dibereskan. Hero, tiga ruangan, dan cara kerja memakai satu ben
    **Cerita POS** (awal bagian demo, pilihan Bos 25 Des 2026). Demo andalan, satu layar tanpa gulir tambahan: judul dan tombol di kiri, ruangan kasir dan satu sakelar internet di kanan (HP: bersusun). Sakelar ditekan: tanda internet dicoret, pelanggan tetap membayar, struk keluar. Ditekan lagi: penjualan yang menunggu terbang ke sheet. Versi pertama berupa empat adegan bergulir dan dibuang karena terlalu panjang; jangan kembali ke sana. Kalimat hero tetap soal spreadsheet, supaya situs tidak terbaca sebagai pembuat kasir saja.
 4. **Demo.** Tiga demo utama, satu per layar. Layar demo datang sebagai satu bidang utuh yang sedikit miring, lalu mendarat rata tepat di tempat tangkapan layar dan berganti jadi gambar HTML biasa. Sesudah itu diam. Sesudahnya tujuh design prototype (Tabwell, Tillkeep, Chatcart, RoomKeep, DoneYet, PayTally, Fundable) tanpa 3D: layar desktop dengan layar HP di pojok kanan bawahnya (garis `--ink` 2px), kolom kanan turun sedikit, masalahnya, untuk siapa, label "Design prototype". Tabwell selebar dua kolom karena paling kuat. Tiga sistem yang jalan disebut "Working demo", supaya tidak ada yang mengira prototype sudah jadi aplikasi.
 5. **Cara kerja.** Satu ruangan di samping kartunya, dibangun satu tahap per langkah: duduk bareng dengan kopi dan selembar sheet, denah biru digelar, perabot turun tepat di garis denahnya, lalu kunci diserahkan dan lampunya menyala. Empat langkah: panggilan gratis, scope tertulis, versi pertama dalam 3 hari dengan update harian, lalu diuji, diamankan, dan diserahkan dengan perbaikan bug 30 hari. Tanpa 3D: satu gambar per langkah. Menggantikan kotak-kotak Excel, pilihan Bos 25 Des 2026. Tidak pernah menyebut hitungan minggu (dijaga `check-copy`).
-6. **About.** Foto setengah badan dengan tangan terulur. Saat masuk layar, kisi sel putih di atasnya membuka dalam gelombang (sekali, sekitar 0,9 s), lalu garis sel terpilih muncul. Dinding mengecil di tempatnya. Isinya: cerita singkat, cara kerja dengan AI, empat janji "What you can count on" sebagai baris tabel bergaris 1px, fakta praktis (GMT+7, balas di hari yang sama), lalu bukti.
+6. **About.** Foto setengah badan dengan tangan terulur. Saat masuk layar, kisi sel putih di atasnya membuka dalam gelombang (sekali, sekitar 0,9 s), lalu garis sel terpilih muncul. Dinding mengecil di tempatnya. Isinya: cerita singkat, cara kerja dengan AI, empat janji "What you get" sebagai baris tabel bergaris 1px, fakta praktis (GMT+7, balas di hari yang sama), lalu bukti.
 7. **Sebelum Anda bertanya.** Lima jawaban di bidang `--head`: harga, lama pengerjaan, sesudah selesai, data lama, aplikasi jadi. Baris tabel bergaris, pertanyaan di kiri dan jawaban di kanan, semuanya terbuka tanpa klik. Tanpa angka harga. Tepat sebelum kontak, karena hal-hal inilah yang menahan orang menghubungi.
 8. **Kontak.** Semua sel menjadi satu baris, lalu masuk ke satu sel: Chat on WhatsApp. Email hanya tautan kecil.
 
 ## Cara demo dijelaskan
 Ukurannya: dalam 5 detik, orang yang belum tahu apa-apa bisa menjawab ini untuk siapa, apa gunanya, dan klik ke mana.
-- Urutan baca selalu sama: hasil (judul terbesar), untuk siapa, bukti di layar, satu tombol. Nama produk hanya keterangan kecil.
+- Urutan baca selalu sama: hasil (judul terbesar), untuk siapa, bukti di layar, masalahnya di Excel lalu hasilnya di aplikasi (dua baris pendek), satu tombol. Nama produk hanya keterangan kecil.
 - Gambar selalu datar dan berisi satu momen saat masalahnya beres, bukan dashboard. Satu kotak sorotan, satu kalimat di bawahnya.
 - Tombolnya satu, menuju tiga langkah dengan nama tombol asli di demo beserta artinya.
 - Label yang diterjemahkan selalu diberi keterangan di bawah gambar.
@@ -83,7 +83,7 @@ Sumber: `scripts/icons.mjs` menulis `public/icons.svg` dari Lucide (ISC) dan Boo
 | WhatsApp, LinkedIn, YouTube, GitHub | Logo aslinya, bentuknya tidak diubah |
 | Fakta About | Pin (lokasi), aksara (bahasa), WhatsApp, jam (balasan) |
 
-Sengaja tanpa ikon: cara kerja (sudah bernomor), judul bagian, "What you can count on", menu. Tidak pernah memakai bintang, petir, robot, atau roket.
+Sengaja tanpa ikon: cara kerja (sudah bernomor), judul bagian, "What you get", menu. Tidak pernah memakai bintang, petir, robot, atau roket.
 
 ## Foto
 Sumber: `photo/foto_formal_4x5.jpg` (green screen, tidak di-commit). `node scripts/photo.mjs` membuang latarnya dan menulis `public/photo/aldy-{800,520}.webp` (setengah badan tanpa latar). Dipakai hanya di About, di atas `--sky`. Foto selalu gambar HTML biasa, dengan atau tanpa 3D. Tanpa JavaScript atau dengan reduced motion, kisi sel tidak menutupi foto.

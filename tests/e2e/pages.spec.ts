@@ -33,7 +33,7 @@ test('home shows three working demos and seven design prototypes, each labeled',
   for (let i = 0; i < 3; i++) await expect(demos.nth(i)).toContainText('Working demo');
   const protos = page.locator('.proto');
   await expect(protos).toHaveCount(7);
-  for (let i = 0; i < 7; i++) await expect(protos.nth(i)).toContainText('Design prototype');
+  await expect(page.locator('#demo-more')).toContainText(/design prototypes/); // sekali untuk semuanya, tidak diulang di tiap karya
 });
 
 test('the wall after the rooms shows all ten works, each labeled and opening', async ({ page, request }) => {
@@ -94,8 +94,8 @@ test('each prototype opens with the bar back to the portfolio', async ({ page })
 
 test('hero promises, and how I work never counts in weeks', async ({ page }) => {
   for (const [route, promises] of [
-    ['/?no3d', ['First version in 3 days', 'Fixed scope in writing', '30 days of free bug fixes']],
-    ['/id?no3d', ['Versi pertama dalam 3 hari', 'Scope tertulis dan tetap', 'Perbaikan bug gratis 30 hari']],
+    ['/?no3d', ['First version in 3 days', 'Price and features in writing first', 'Free bug fixes for 30 days']],
+    ['/id?no3d', ['Versi pertama dalam 3 hari', 'Harga dan isinya tertulis di awal', 'Error diperbaiki gratis 30 hari']],
   ] as const) {
     await page.goto(route);
     const items = page.locator('#hero .hero-promises li');
@@ -107,7 +107,7 @@ test('hero promises, and how I work never counts in weeks', async ({ page }) => 
 });
 
 test('the questions before contact are answered in the open, in both languages', async ({ page }) => {
-  for (const [route, deposit, hosting] of [['/?no3d', /deposit/, /first year of hosting is included/], ['/id?no3d', /DP di awal/, /hosting tahun pertama sudah termasuk/]] as const) {
+  for (const [route, deposit, hosting] of [['/?no3d', /deposit/, /first year of hosting is included/], ['/id?no3d', /DP dulu/, /hosting tahun pertama sudah termasuk/]] as const) {
     await page.goto(route);
     const ask = page.locator('#ask');
     await expect(page.locator('#ask + #contact')).toHaveCount(1);

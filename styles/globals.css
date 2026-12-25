@@ -290,13 +290,14 @@
   line-height: 1;
   letter-spacing: -0.01em;
   text-wrap: balance;
+  white-space: pre-line; /* baris baru di teksnya: masalah dulu, lalu jawabannya */
 }
 .hero-sub {
-  max-width: 36rem;
+  max-width: 42rem;
   margin: 1.5rem auto 0;
   font-size: 1.125rem;
   line-height: 1.4;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .hero-ctas {
   display: flex;
@@ -373,6 +374,9 @@
 @media (min-width: 900px) {
   .hero {
     grid-template-rows: auto minmax(20rem, 1fr) auto;
+  }
+  .hero-copy {
+    max-width: 90rem; /* judul dua baris: masalah, lalu jawabannya */
   }
   .hero h1 {
     font-size: clamp(3rem, 4.6vw, 4.75rem);
@@ -1426,10 +1430,17 @@
   font-size: 1.125rem;
   line-height: 1.5556;
 }
-.demo-end > p:first-child {
+/* masalahnya di Excel, lalu hasilnya di aplikasi */
+.demo-end dl {
   max-width: 34ch;
   font-size: 1.125rem;
   line-height: 1.375;
+}
+.demo-end dt {
+  font-weight: 700;
+}
+.demo-end dd + dt {
+  margin-top: 0.75rem;
 }
 .contact h2 {
   max-width: 16ch;
@@ -1454,8 +1465,8 @@
     font-size: 1.25rem;
     line-height: 1.4;
   }
-  .demo-end > p:first-child {
-    font-size: 1.35rem;
+  .demo-end dl {
+    font-size: 1.25rem;
   }
   .contact-sub {
     font-size: 1.5rem;

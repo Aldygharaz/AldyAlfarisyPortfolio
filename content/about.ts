@@ -2,26 +2,26 @@
 export const ABOUT = {
   en: {
     about: {
-      title: "Who you'll work with",
+      title: 'Who does the work',
       paragraphs: [
-        "In 2019 I ran a small business selling dory fish and chips. Sales, profit and losses all went into my own Excel sheet, and keeping that up was the hard part. I know what it's like when the whole business lives in one file.",
-        'I studied economics and later built dashboards for overseas clients as a freelance analyst. Today I write the spec, design the data and test every screen. AI coding agents type the code, and I review and fix it before you see it.',
+        "In 2019 I sold dory fish and chips and did the books in Excel. Keeping them up to date was the hardest part, so I know what it's like when the whole business sits in one file.",
+        'I studied economics, then built dashboards for overseas clients as a freelance analyst. Now I build the apps. AI helps me type the code. I do the design, checking and testing myself.',
       ],
-      trustTitle: 'What you can count on',
+      trustTitle: 'What you get',
       trust: [
-        { title: 'One person, start to finish.', body: 'The person on the call is the person who builds and supports it.' },
-        { title: 'You own everything.', body: 'The code, the data and the accounts are in your name.' },
-        { title: 'Plain English.', body: 'No jargon. You see working screens, not reports.' },
-        { title: 'An honest no.', body: "If a better spreadsheet solves it, I'll tell you." },
+        { title: 'One person from start to finish.', body: 'You chat with the person who builds it and supports it.' },
+        { title: 'Everything is yours.', body: 'Code, data and accounts are in your name.' },
+        { title: 'Plain English.', body: 'You look at the app itself instead of technical reports.' },
+        { title: "I'll say if you don't need it.", body: "Sometimes a tidier spreadsheet is enough." },
       ],
-      factsTitle: 'Working with me',
+      factsTitle: 'Getting in touch',
       facts: ['Based in Indonesia (GMT+7)', 'Works in English', 'Talk on WhatsApp', 'Same-day replies on weekdays'],
       photoAlt: 'Aldy Alfarisy in a dark suit, holding out his hand',
     },
     proof: {
-      title: 'What I can show you',
+      title: 'What you can check',
       items: [
-        '3 working demos and 7 design prototypes',
+        '3 working demos and 7 designs, all open on this page',
         'Freelance analyst for overseas clients, 2023 to 2024',
         '3.4K subscribers on my YouTube channel',
       ],
@@ -31,26 +31,26 @@ export const ABOUT = {
   },
   id: {
     about: {
-      title: 'Siapa yang Anda ajak kerja',
+      title: 'Siapa yang mengerjakan',
       paragraphs: [
-        'Tahun 2019 saya berjualan fish and chips ikan dory. Transaksi, untung, dan rugi saya catat di sheet Excel sendiri, dan justru mencatatnya itu yang paling repot. Saya tahu rasanya kalau seluruh usaha hidup di satu file.',
-        'Saya kuliah ekonomi, lalu membuat dashboard untuk klien luar negeri sebagai analis freelance. Sekarang saya menulis spesifikasi, merancang data, dan menguji setiap layar. AI coding agent yang mengetik kodenya, lalu saya periksa dan perbaiki sebelum Anda lihat.',
+        'Tahun 2019 saya berjualan fish and chips ikan dory dan mencatat semuanya di Excel. Justru mencatatnya yang paling repot, jadi saya tahu rasanya kalau semua angka usaha ada di satu file.',
+        'Saya kuliah ekonomi, lalu membuat dashboard untuk klien luar negeri sebagai analis freelance. Sekarang saya membuat aplikasinya. Saya dibantu AI untuk mengetik kode. Rancangan, pemeriksaan, dan tesnya saya kerjakan sendiri.',
       ],
-      trustTitle: 'Yang bisa Anda pegang',
+      trustTitle: 'Yang Anda dapat',
       trust: [
-        { title: 'Satu orang dari awal sampai akhir.', body: 'Yang Anda ajak bicara adalah yang membangun dan merawatnya.' },
+        { title: 'Satu orang dari awal sampai akhir.', body: 'Anda ngobrol langsung dengan yang mengerjakan dan merawatnya.' },
         { title: 'Semuanya milik Anda.', body: 'Kode, data, dan akunnya atas nama Anda.' },
-        { title: 'Bahasa sehari-hari.', body: 'Tanpa istilah teknis. Anda melihat layar yang jalan, bukan laporan.' },
-        { title: 'Berani bilang tidak.', body: 'Kalau spreadsheet yang lebih rapi sudah cukup, saya akan bilang.' },
+        { title: 'Bahasa sehari-hari.', body: 'Anda melihat aplikasinya langsung, tanpa laporan teknis.' },
+        { title: 'Berani bilang tidak perlu.', body: 'Kadang Excel yang dirapikan saja sudah cukup.' },
       ],
-      factsTitle: 'Cara kerja sama',
-      facts: ['Berbasis di Indonesia (GMT+7)', 'Bahasa Indonesia atau Inggris', 'Ngobrol lewat WhatsApp', 'Dibalas di hari yang sama, hari kerja'],
+      factsTitle: 'Menghubungi saya',
+      facts: ['Di Indonesia, WIB (GMT+7)', 'Bahasa Indonesia atau Inggris', 'Ngobrol lewat WhatsApp', 'Hari kerja, dibalas di hari yang sama'],
       photoAlt: 'Aldy Alfarisy berjas gelap, mengulurkan tangan',
     },
     proof: {
-      title: 'Yang bisa saya tunjukkan',
+      title: 'Yang bisa Anda cek',
       items: [
-        '3 working demo dan 7 design prototype',
+        '3 demo yang jalan dan 7 desain, semuanya bisa dibuka di halaman ini',
         'Analis freelance untuk klien luar negeri, 2023 sampai 2024',
         '3,4 ribu subscriber di channel YouTube saya',
       ],
