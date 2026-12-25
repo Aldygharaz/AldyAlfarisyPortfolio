@@ -343,16 +343,10 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  animation: appear 500ms linear;
+  object-fit: contain; /* tanpa animasi muncul: browser baru mencatatnya setelah digambar ulang, dan LCP di HP jadi 4,9 s */
 }
 .story:has([data-ready]) .hero-figure img {
   visibility: hidden;
-}
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
 }
 /* begitu toko mulai membuka, ajakannya selesai dan tidak lewat di atas gambarnya */
 .hero-note {

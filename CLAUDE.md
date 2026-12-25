@@ -14,7 +14,7 @@ Situs portofolio LVL1000AI (Aldy Alfarisy). Tidak lagi memakai label "Applied AI
 9. Studi kasus tidak boleh mengklaim demo sudah punya fitur AI (belum ada).
 
 ## Anggaran performa (PLAN 8)
-HP: Performance ≥ 85 (Fase 1 tanpa 3D: ≥ 95), LCP < 2,5 s dengan elemen LCP = H1, CLS < 0,05, JS awal < 150 KB gzip, chunk 3D < 350 KB gzip.
+HP: Performance ≥ 85 (Fase 1 tanpa 3D: ≥ 95), LCP < 2,5 s dengan elemen LCP = H1 atau gambar toko di hero, CLS < 0,05, JS awal < 150 KB gzip, chunk 3D < 350 KB gzip.
 Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di keduanya.
 
 ## Perintah
@@ -54,6 +54,7 @@ Desktop: Performance ≥ 95, LCP < 1,5 s. Accessibility ≥ 98, SEO 100 di kedua
 - Dinding hasil (`components/sections/Showcase.tsx`) datang setelah tiga ruangan; yang pertama di `ORDER` tampil paling besar. Pemberhentian pertama scene sel (`start`) adalah akhir cerita POS. Karya baru harus masuk `ORDER` di file itu.
 - HTML beranda (brotli, dengan header) harus di bawah sekitar 14,6 KB, yaitu satu kiriman pertama jaringan. Lewat sedikit saja, LCP di HP naik 0,2 s. Ukur: `curl -s -o /dev/null -w "%{size_download}+%{size_header}" -H "Accept-Encoding: br" localhost:4173`.
 - JavaScript khusus beranda juga punya batas: di atas sekitar 9,5 KB terkompres, LCP di HP naik 0,15 s (diukur 22 Des 2026). Jadi komponen klien menerima teks satu bahasa lewat prop, bukan mengimpor kamus dua bahasa; komponen klien yang isinya tetap memakai `'use no memo'`; berkas kecil digabung lewat `minChunkSize` di `next.config.ts`. Halaman 404 ikut terkirim di data setiap halaman, jadi markup-nya dibuat ringkas (`.lost`) dan tetap komponen server.
+- Di HP, gambar toko di hero (`HeroShop.tsx`) bisa lebih luas dari judul, jadi dialah LCP-nya. Karena itu gambarnya ada langsung di HTML dan tanpa animasi muncul. Di PC masalah ini tersembunyi karena 3D datang cepat: ukur juga dengan 3D ditahan (`BLOCK='*/shop/*' node scripts/lh.cjs "/?3d"`) setiap kali judul atau teks hero berubah.
 - LCP di HP peka terhadap ukuran HTML beranda dan apa pun yang dimuat sebelum judul tercatat. Yang berat menunggu lewat `lib/after-title.ts`; daftar panjang dijadikan komponen klien (`ProtoList`, `ShowWall`, `ShopRooms`) supaya tidak dikirim dua kali.
 - Scene berhenti menggambar kalau tidak ada gulir atau kursor.
 - 3D baru disiapkan setelah font siap dan LCP tercatat (`SheetCanvas.tsx`), supaya elemen LCP tetap H1.
